@@ -174,3 +174,15 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | حذف‌شده | همهٔ ارجاع‌ها به fonts.googleapis/gstatic و preconnectها از ۴ صفحهٔ v2 |
 | تست | ۰ خطای فونت · Vazirmatn واقعاً اعمال شد (عرض عنوان با monospace فرق دارد) · ۰ ارجاع بیرونی |
 | نکته | خطاهای موقت فونت، اثر کش کهنه بود؛ بعد از reload صفر شد |
+
+## به‌روزرسانی ۲۰۲۶-۱۲-۰۴ · ۲۳:۵۰ ایران — نسخهٔ انگلیسی (v1.16)
+| مورد | مقدار |
+|---|---|
+| کامیت | `8831222` (main = origin/main) · تگ **v1.16** |
+| فایل | `site/v2/data/en.json` (۱۹۱ خط، همهٔ ۱۰ بخش) |
+| مکانیزم | ادغام عمیق en روی site.json + `dir=ltr` + `lang=en` |
+| دکمهٔ زبان | `#rcLangBtn` (`.rc-lang-btn` در `lang.css`) · انتخاب در `rc-lang` |
+| رشته‌های رابط | دیکشنری `UI` در render.js (فرم، سبد، ارز، اعداد) |
+| تست | EN: About/Resume/Works/Blog/Contact/Products ✓ · `$12`/`$16` ✓ · Cart/Place order/12 USD ✓ |
+| بازگشت | «فا» → RTL و فارسی سالم ✓ |
+| کش | `?v=116` روی CSS و JS برای شکستن کش |

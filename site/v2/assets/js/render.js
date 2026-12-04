@@ -205,17 +205,67 @@
 			'<div class="row grid-items border-line-v">' + items + '</div><div class="clear"></div></div>';
 	}
 
+	/* ---------- نظرات: کاروسل با همان کلاس‌های modules/testimonials.php ---------- */
 	function testimonials(s) {
-		var items = s.items.map(function (t) {
-			return '<div class="col col-d-12 col-t-12 col-m-12 border-line-v">' +
+		var slides = s.items.map(function (t) {
+			return '<div class="swiper-slide">' +
+				'<div class="col col-d-12 col-t-12 col-m-12 border-line-v">' +
 				'<div class="revs-item"><div class="text"><p>' + esc(t.text) + '</p></div>' +
-					'<div class="info"><div class="img"></div>' +
-						'<div class="name">' + esc(t.name) + '</div>' +
-						'<div class="company">' + esc(t.role) + '</div></div></div></div>';
+				'<div class="info">' + (t.image ? '<div class="img"><img src="' + esc(t.image) + '" alt="' + esc(t.name) + '" width="92" height="92" loading="lazy" decoding="async"></div>' : '<div class="img"></div>') +
+				'<div class="name">' + esc(t.name) + '</div>' +
+				'<div class="company">' + esc(t.role) + '</div></div></div></div></div>';
 		}).join('');
-		return '<div class="content testimonials" id="' + s.id + '">' +
-			'<h2 class="title">' + esc(s.title) + '</h2>' +
-			'<div class="row testimonial-items">' + items + '</div><div class="clear"></div></div>';
+		var dots = s.items.map(function (_, i) {
+			return '<span class="swiper-pagination-bullet' + (i === 0 ? ' swiper-pagination-bullet-active' : '') +
+				'" role="button" tabindex="0" aria-label="' + esc(String(i + 1)) + '"></span>';
+		}).join('');
+		return '<div class="content testimonials" id="' + esc(s.id) + '">' +
+			(s.title ? '<h2 class="title">' + esc(s.title) + '</h2>' : '') +
+			'<div class="revs-carousel">' +
+			'<div class="swiper-container" data-rc-carousel>' +
+			'<div class="swiper-wrapper">' + slides + '</div></div>' +
+			'<div class="swiper-pagination">' + dots + '</div>' +
+			'</div><div class="clear"></div></div>';
+	}
+
+	/* ---------- کاروسل: همان رفتار قالب (یک اسلاید، فاصله ۳۰، نقطه‌ها، چرخش خودکار) ---------- */
+	function initCarousels() {
+		document.querySelectorAll('[data-rc-carousel]').forEach(function (box) {
+			if (box.dataset.ready) return;
+			box.dataset.ready = '1';
+			var track = box.querySelector('.swiper-wrapper');
+			var slides = [].slice.call(track.children);
+			if (slides.length < 2) return;
+			var dots = [].slice.call((box.parentNode.querySelector('.swiper-pagination') || box).children);
+			var i = 0, timer = null;
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			function go(n) {
+				i = (n + slides.length) % slides.length;
+				track.style.transform = 'translateX(' + (-i * 100) + '%)';
+				dots.forEach(function (d, k) { d.classList.toggle('swiper-pagination-bullet-active', k === i); });
+			}
+			dots.forEach(function (d, k) {
+				d.addEventListener('click', function () { go(k); restart(); });
+				d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(k); restart(); } });
+			});
+			function restart() {
+				if (reduce) return;
+				clearInterval(timer);
+				timer = setInterval(function () { go(i + 1); }, 6000);
+			}
+			box.parentNode.addEventListener('mouseenter', function () { clearInterval(timer); });
+			box.parentNode.addEventListener('mouseleave', restart);
+			/* کشیدن با انگشت */
+			var x0 = null;
+			box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+			box.addEventListener('touchend', function (e) {
+				if (x0 === null) return;
+				var dx = e.changedTouches[0].clientX - x0;
+				if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+				x0 = null;
+			}, { passive: true });
+			restart();
+		});
 	}
 
 	function contact(s) {
@@ -470,11 +520,121 @@
 		cartBadge();
 	}
 
+	/* ---------- تعرفه: مارک‌آپ عین modules/pricing.php ---------- */
+	function pricing(s) {
+		var items = (s.items || []).map(function (p) {
+			var feats = (p.features || []).map(function (f) {
+				return '<li>' + esc(f) + '</li>';
+			}).join('');
+			return '<div class="col col-d-6 col-t-6 col-m-12 border-line-v">' +
+				'<div class="pricing-item' + (p.featured ? '' : ' disable') + '">' +
+				(p.icon ? '<div class="icon"><span class="icon-img ' + esc(p.icon) + '"></span></div>' : '') +
+				'<div class="name">' + esc(p.name) + '</div>' +
+				'<div class="amount"><span class="dollar">' + esc(p.currency || '$') + '</span>' +
+				'<span class="number">' + esc(p.price) + '</span>' +
+				'<span class="period">' + esc(p.period || '') + '</span></div>' +
+				(feats ? '<ul class="feature-list">' + feats + '</ul>' : '') +
+				(p.url ? '<div class="lnks"><a class="lnk" href="' + esc(p.url) + '">' +
+					'<span class="text">' + esc(p.cta || T('addCart')) + '</span>' +
+					'<span class="ion ion-ios-arrow-forward"></span></a></div>' : '') +
+				'</div></div>';
+		}).join('');
+		return '<div class="content pricing" id="' + esc(s.id) + '">' +
+			(s.title ? '<h2 class="title">' + esc(s.title) + '</h2>' : '') +
+			'<div class="row pricing-items border-line-v">' + items + '</div>' +
+			'<div class="clear"></div></div>';
+	}
+
+	/* ---------- نقل‌قول: مارک‌آپ عین modules/quote.php ---------- */
+	function quote(s) {
+		return '<div class="content quote" id="' + esc(s.id) + '">' +
+			(s.title ? '<h2 class="title">' + esc(s.title) + '</h2>' : '') +
+			'<div class="row"><div class="col col-d-12 col-t-12 col-m-12 border-line-v">' +
+			'<div class="revs-item">' +
+			(s.text ? '<div class="text">' + esc(s.text) + '</div>' : '') +
+			'<div class="user">' +
+			(s.image ? '<div class="img"><img src="' + esc(s.image) + '" alt="' + esc(s.name || '') + '" loading="lazy" decoding="async"></div>' : '') +
+			'<div class="info">' +
+			(s.name ? '<div class="name">' + esc(s.name) + '</div>' : '') +
+			(s.subname ? '<div class="company">' + esc(s.subname) + '</div>' : '') +
+			'</div></div></div></div></div><div class="clear"></div></div>';
+	}
+
+	/* ---------- مشتریان: مارک‌آپ عین modules/clients.php ---------- */
+	function clients(s) {
+		var items = (s.items || []).map(function (c) {
+			return '<div class="col col-d-3 col-t-3 col-m-6 border-line-v">' +
+				'<div class="client-item"><div class="image">' +
+				'<a target="_blank" rel="noopener" href="' + esc(c.url || '#') + '">' +
+				(c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.name || '') + '" loading="lazy" decoding="async">' : '') +
+				'</a></div></div></div>';
+		}).join('');
+		return '<div class="content clients" id="' + esc(s.id) + '">' +
+			(s.title ? '<h2 class="title">' + esc(s.title) + '</h2>' : '') +
+			'<div class="row client-items">' + items + '<div class="clear"></div></div></div>';
+	}
+
+	/* ---------- متن آزاد: مارک‌آپ عین modules/text.php ---------- */
+	function customText(s) {
+		var body = (s.paragraphs || []).map(function (p) {
+			return '<p>' + esc(p) + '</p>';
+		}).join('');
+		return '<div class="content custom-text" id="' + esc(s.id) + '">' +
+			(s.title ? '<h2 class="title">' + esc(s.title) + '</h2>' : '') +
+			'<div class="row border-line-v">' +
+			'<div class="col col-m-12 col-t-12 col-d-12">' +
+			'<div class="post-box single-post-text blog-content">' + body + '</div>' +
+			'</div></div></div>';
+	}
+
+	/* ---------- لایت‌باکس نمونه‌کار (کلاس‌های mfp همان CSS قالب، بدون jQuery) ---------- */
+	function initLightbox() {
+		if (el('rcLb')) return;
+		var wrap = document.createElement('div');
+		wrap.className = 'mfp-bg mfp-ready';
+		wrap.id = 'rcLb';
+		wrap.hidden = true;
+		wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.9)';
+		wrap.innerHTML =
+			'<button type="button" class="mfp-close" aria-label="بستن"' +
+			' style="position:absolute;top:16px;inset-inline-end:20px;font-size:34px;line-height:1;' +
+			'background:none;border:0;color:#fff;cursor:pointer">×</button>' +
+			'<div class="mfp-figure" style="max-width:92vw;max-height:88vh">' +
+			'<img class="mfp-img" alt="" style="max-width:92vw;max-height:88vh;display:block"></div>';
+		document.body.appendChild(wrap);
+		var img = wrap.querySelector('.mfp-img');
+		function close() {
+			wrap.hidden = true;
+			wrap.style.display = 'none';
+			document.documentElement.style.overflow = '';
+			img.removeAttribute('src');
+		}
+		wrap.addEventListener('click', function (e) {
+			if (e.target === wrap || e.target.classList.contains('mfp-close')) close();
+		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && !wrap.hidden) close();
+		});
+		document.addEventListener('click', function (e) {
+			var a = e.target.closest && e.target.closest('a.has-popup-image');
+			if (!a) return;
+			var href = a.getAttribute('href');
+			if (!href || href === '#') return;
+			e.preventDefault();
+			img.src = href;
+			img.alt = (a.querySelector('img') && a.querySelector('img').alt) || '';
+			wrap.hidden = false;
+			wrap.style.display = 'flex';
+			document.documentElement.style.overflow = 'hidden';
+		});
+	}
+
 	var RENDER = {
 		about: about, services: services, facts: facts,
 		history: history, skills: skills, portfolio: portfolio,
 		testimonials: testimonials, contact: contact,
-		blog: blog, products: products
+		blog: blog, products: products,
+		pricing: pricing, quote: quote, clients: clients, text: customText
 	};
 
 	/* ---------- تعامل‌ها ---------- */
@@ -656,6 +816,8 @@
 		initMode();
 		initForm();
 		initNav();
+		initLightbox();
+		initCarousels();
 		cartMount();
 	}
 

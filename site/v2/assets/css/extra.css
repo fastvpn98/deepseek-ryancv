@@ -155,3 +155,74 @@ textarea:focus-visible {
 .card-started .profile .image img{
   border-radius: 6px;
 }
+/* ============================================================
+   کاروسل نظرات — همان کلاس‌های swiper قالب، بدون کتابخانه
+   قالب از Swiper استفاده می‌کند؛ چون فقط یک ویجت لازم دارد،
+   همین چیدمان را با CSS می‌سازیم و ۱۴۰KB جاوااسکریپت لود نمی‌کنیم.
+   ============================================================ */
+.revs-carousel .swiper-container {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+}
+
+.revs-carousel .swiper-wrapper {
+	display: flex;
+	align-items: stretch;
+	transition: transform .55s cubic-bezier(.22, .61, .36, 1);
+	will-change: transform;
+}
+
+.revs-carousel .swiper-slide {
+	flex: 0 0 100%;
+	max-width: 100%;
+}
+
+/* در RTL حرکت باید برعکس باشد */
+html[dir="rtl"] .revs-carousel .swiper-wrapper {
+	flex-direction: row;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.revs-carousel .swiper-wrapper { transition: none; }
+}
+
+/* نقطه‌های صفحه‌بندی */
+.revs-carousel .swiper-pagination {
+	display: flex;
+	justify-content: center;
+	gap: 9px;
+	margin-top: 18px;
+}
+
+.revs-carousel .swiper-pagination-bullet {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, .18);
+	cursor: pointer;
+	transition: background .25s, transform .25s;
+}
+
+.revs-carousel .swiper-pagination-bullet:hover { transform: scale(1.25); }
+
+.revs-carousel .swiper-pagination-bullet-active {
+	background: var(--accent);
+}
+
+body.theme-style-dark .revs-carousel .swiper-pagination-bullet {
+	background: rgba(255, 255, 255, .25);
+}
+
+body.theme-style-dark .revs-carousel .swiper-pagination-bullet-active {
+	background: var(--accent);
+}
+
+/* تصویر گوینده */
+.content.testimonials .revs-item .info .img img {
+	width: 92px;
+	height: 92px;
+	border-radius: 50%;
+	object-fit: cover;
+	display: block;
+}
