@@ -1,0 +1,18 @@
+# کش استاتیک روی لبه — فایل‌ها بدون هش نام دارند، پس کش کوتاه و بازاعتبارسنجی پس‌زمینه‌ای
+/v2/assets/css/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/v2/assets/js/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/v2/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/v2/assets/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/v2/data/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+/api/*
+  Cache-Control: no-store
