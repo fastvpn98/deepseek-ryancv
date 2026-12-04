@@ -68,7 +68,7 @@
           '<span class="date">' + esc(p.date || '') + '</span>' +
           (p.category ? '<span class="tag">' + esc(p.category) + '</span>' : '') +
         '</div>' +
-        (p.image ? '<div class="blog-image"><img src="../' + esc(p.image.replace(/^\.?\//, '')) + '" alt="' + esc(p.title) + '"></div>' : '') +
+        (p.image ? '<div class="blog-image"><img src="../' + esc(p.image.replace(/^\.?\//, '')) + '" alt="' + esc(p.title) + '" decoding="async"></div>' : '') +
         '<div class="blog-content">' + paras + '</div>' +
         (nav ? '<div class="post-nav">' + nav + '</div>' : '') +
       '</div>';

@@ -45,7 +45,7 @@
 		   سایدبار در این چیدمان به ریل باریک جمع می‌شود، پس h1 آن دیده نمی‌شد؛
 		   تنها h1 صفحه در کارت شروع است. */
 		el('header-profile').innerHTML =
-			(v.photo ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
+			(v.photo ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></a></div>' : '') +
 			'<div class="title">' + esc(v.title) + '</div>' +
 			'<div class="subtitle">' + esc(v.subtitles[0]) + '</div>';
 
@@ -70,8 +70,8 @@
 
 		el('vcard').innerHTML =
 			'<div class="profile-content">' +
-				(v.background ? '<div class="slide"><img class="slide-img" src="' + esc(v.background) + '" alt="' + esc(v.title) + '"></div>' : '') +
-				(v.photo && !v.background ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
+				(v.background ? '<div class="slide"><img class="slide-img" src="' + esc(v.background) + '" alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></div>' : '') +
+				(v.photo && !v.background ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></a></div>' : '') +
 				'<h1 class="title">' + esc(v.title) + '</h1>' +
 				'<div class="subtitle subtitle-typed"><div class="typing-title">' +
 					v.subtitles.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
@@ -164,7 +164,7 @@
 			return '<div class="col col-d-6 col-t-6 col-m-12 border-line-h grid-item" data-cat="' + esc(it.category) + '">' +
 				'<div class="box-item">' +
 					'<div class="image"><a href="' + esc(it.image) + '" class="has-popup-image">' +
-						'<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '">' +
+						'<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
 						'<span class="info"><span class="ion ion-ios-eye"></span></span></a></div>' +
 					'<div class="desc"><div class="category">' + esc(it.category) + '</div>' +
 						'<div class="name">' + esc(it.title) + '</div></div>' +
@@ -224,7 +224,7 @@
 			var slug = 'bf-' + (p.slug || ('post-' + i));
 			return '<div class="col ' + cols + ' grid-item ' + esc(slug) + '">' +
 				'<div class="box-item"><div id="post-' + (i + 1) + '" class="post">' +
-				'<div class="image"><a href="' + esc(p.url || '#') + '"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '"></a></div>' +
+				'<div class="image"><a href="' + esc(p.url || '#') + '"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a></div>' +
 				'<div class="desc">' +
 				'<a href="' + esc(p.url || '#') + '"><span class="date">' + esc(p.date) + '</span></a>' +
 				'<a href="' + esc(p.url || '#') + '" class="name">' + esc(p.title) + '</a>' +
@@ -244,7 +244,7 @@
 		var items = (s.items || []).map(function (p) {
 			return '<li class="product">' +
 				'<a href="' + esc(p.url || '#') + '" class="woocommerce-LoopProduct-link">' +
-				(p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' : '') +
+				(p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '') +
 				'<h2 class="woocommerce-loop-product__title">' + esc(p.name) + '</h2>' +
 				'<span class="price"><span class="woocommerce-Price-amount amount"><bdi>' + esc(p.price) + '</bdi></span></span>' +
 				'</a>' +
@@ -429,6 +429,64 @@
 		} catch (e) { /* داده ساختاریافته اختیاری است */ }
 	}
 
+	/* ---------- رنگ‌آمیزی صفحه با دادهٔ نهایی ---------- */
+	function paint(data) {
+		renderHeader(data);
+		renderVcard(data);
+		el('sections').innerHTML = data.sections.map(function (s) {
+			var fn = RENDER[s.type];
+			return fn ? fn(s) : '';
+		}).join('');
+		animateCounters();
+		initFilters();
+		initMode();
+		initForm();
+		initNav();
+	}
+
+	/* ---------- ادغام پرسونای دمو با محتوا ---------- */
+	function applyDemo(data) {
+		var slug = (function () {
+			try { return localStorage.getItem('rc-theme') || 'default'; } catch (e) { return 'default'; }
+		})();
+		if (!slug || slug === 'default') return Promise.resolve(data);
+		return fetch('data/demos.json', { cache: 'no-cache' })
+			.then(function (r) { return r.ok ? r.json() : []; })
+			.then(function (list) {
+				var d = (list || []).filter(function (x) { return x.slug === slug; })[0];
+				if (!d) return data;
+				data.vcard.title = d.name;
+				data.vcard.subtitles = d.subtitles;
+				data.sections.forEach(function (sec) {
+					if (sec.type === 'services') {
+						sec.items = d.services.map(function (it, i) {
+							var base = (sec.items && sec.items[i]) || {};
+							return { icon: base.icon || 'ion ion-ios-color-wand', title: it.title, text: it.text };
+						});
+					}
+					if (sec.type === 'skills') {
+						/* دو ستون مهارت: نیمی از فهرست در هر گروه */
+						var half = Math.ceil(d.skills.length / 2);
+						sec.groups = [
+							{ title: (sec.groups && sec.groups[0] && sec.groups[0].title) || 'تخصص', items: d.skills.slice(0, half) },
+							{ title: (sec.groups && sec.groups[1] && sec.groups[1].title) || 'ابزار', items: d.skills.slice(half) }
+						].filter(function (g) { return g.items.length; });
+					}
+					if (sec.type === 'portfolio') {
+						var cats = [];
+						sec.items = d.works.map(function (w, i) {
+							var base = (sec.items && sec.items[i]) || {};
+							if (cats.indexOf(w.cat) === -1) cats.push(w.cat);
+							return { title: w.title, category: w.cat, image: base.image, url: base.url || '#' };
+						});
+						if (cats.length) sec.filters = ['همه'].concat(cats);
+					}
+				});
+				document.title = d.name + ' — ' + d.subtitles[0];
+				return data;
+			});
+	}
+
 	/* ---------- اجرا ---------- */
 
 	/* ترتیب بارگذاری محتوا:
@@ -471,18 +529,8 @@
 			if (data.accent && !themed) document.documentElement.style.setProperty('--rc-accent', data.accent);
 			if (data.vcard && data.vcard.title && !(data.seo && data.seo.title)) document.title = data.vcard.title + ' — ' + (data.vcard.subtitles[0] || '');
 
-			renderHeader(data);
-			renderVcard(data);
-			el('sections').innerHTML = data.sections.map(function (s) {
-				var fn = RENDER[s.type];
-				return fn ? fn(s) : '';
-			}).join('');
-
-			animateCounters();
-			initFilters();
-			initMode();
-			initForm();
-			initNav();
+			/* محتوای اختصاصی دمو: هر تم، پرسونای خودش را دارد (data/demos.json) */
+			applyDemo(data).then(paint).catch(function () { paint(data); });
 		})
 		.catch(function (err) {
 			el('sections').innerHTML = '<div class="content about"><p>خطا در بارگذاری محتوا: ' + esc(err.message) + '</p></div>';
