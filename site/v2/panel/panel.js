@@ -222,6 +222,63 @@
   }
 
   /* ---------- ساخت ویرایشگر ---------- */
+  /* ---------- ابزار بخش‌ها: جابه‌جایی، حذف، افزودن ---------- */
+  var SEC_TYPES = ['about', 'services', 'facts', 'pricing', 'history', 'skills', 'portfolio', 'quote', 'clients', 'blog', 'testimonials', 'contact', 'products', 'text'];
+  var SEC_TITLES = { about: 'درباره من', services: 'خدمات', facts: 'شمارنده‌ها', pricing: 'تعرفه', history: 'رزومه', skills: 'مهارت‌ها', portfolio: 'نمونه‌کارها', quote: 'نقل‌قول', clients: 'مشتریان', blog: 'بلاگ', testimonials: 'نظر مشتریان', contact: 'تماس', products: 'محصولات', text: 'متن آزاد' };
+
+  /* پیش‌نمایش باید ترتیب جدید را نشان دهد؛ چون سایت از localStorage می‌خواند، ترتیب فعلی به‌عنوان پیش‌نویس نوشته می‌شود */
+  function draft() {
+    try { localStorage.setItem(LS_CONTENT, JSON.stringify(S.data)); } catch (e) { }
+    if (typeof reloadPreview === 'function') reloadPreview();
+  }
+
+  function moveSection(i, dir) {
+    var a = S.data.sections, j = i + dir;
+    if (j < 0 || j >= a.length) return;
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+    markDirty(); build(); draft();
+  }
+
+  function delSection(i) {
+    if (!confirm('بخش «' + ((S.data.sections[i].title || S.data.sections[i].type)) + '» حذف شود؟')) return;
+    S.data.sections.splice(i, 1);
+    markDirty(); build(); draft();
+  }
+
+  function addSection(type) {
+    S.data.sections.push({ type: type, id: type + '-' + Date.now().toString(36).slice(-4), title: SEC_TITLES[type] || type, items: [] });
+    markDirty(); build(); draft();
+  }
+
+  function sectionTools(i, details) {
+    var sm = details.querySelector('summary');
+    var box = el('span', 'sec-tools');
+    [['↑', -1], ['↓', 1]].forEach(function (pair) {
+      var b = el('button', 'mini', pair[0]);
+      b.type = 'button';
+      b.title = pair[1] < 0 ? 'یک پله بالا' : 'یک پله پایین';
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); moveSection(i, pair[1]); });
+      box.appendChild(b);
+    });
+    var d = el('button', 'mini danger', '✕');
+    d.type = 'button';
+    d.title = 'حذف بخش';
+    d.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); delSection(i); });
+    box.appendChild(d);
+    sm.appendChild(box);
+  }
+
+  function addSectionBar(host) {
+    var wrap = el('div', 'sec-add');
+    var sel = el('select');
+    SEC_TYPES.forEach(function (t) { var o = el('option', null, SEC_TITLES[t] || t); o.value = t; sel.appendChild(o); });
+    var b = el('button', 'mini', '+ افزودن بخش');
+    b.type = 'button';
+    b.addEventListener('click', function () { addSection(sel.value); });
+    wrap.appendChild(sel); wrap.appendChild(b);
+    host.appendChild(wrap);
+  }
+
   function build() {
     var host = $('#editor');
     host.innerHTML = '';
@@ -233,8 +290,11 @@
       if (rootKey === 'sections' && Array.isArray(val)) {
         val.forEach(function (sec, i) {
           var t = (sec.title || sec.type || 'بخش') + ' — ' + (i + 1);
-          host.appendChild(group(t, objBody(sec, [rootKey, i]), sec.type || '', i < 2));
+          var g = group(t, objBody(sec, [rootKey, i]), sec.type || '', i < 2);
+          sectionTools(i, g);
+          host.appendChild(g);
         });
+        addSectionBar(host);
         return;
       }
       host.appendChild(group(ROOT[rootKey], objBody(val, [rootKey]), '', rootKey === 'vcard'));

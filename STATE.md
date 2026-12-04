@@ -249,3 +249,13 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | سرریز | ۰ در هر دو |
 | باگ CSS | یک سلکتور ناتمام (`.content.works .filter-menu`) کل قواعد LTR را به‌صورت descendant می‌بلعید — پیدا شد با CSSOM |
 | درس | `getComputedStyle` روی عناصر positioned مقدار used می‌دهد؛ برای دیدن قاعدهٔ واقعی باید CSSOM را خواند |
+
+## ۲۰۲۶-۱۲-۰۵ ۰۲:۱۵ ایران — v1.23: انتخاب تصویر از کتابخانه
+| مورد | مقدار |
+|---|---|
+| فیلد تصویری | **۲۲** (photo, background, image در نمونه‌کار/بلاگ/محصولات/نظرها) |
+| رفتار | دکمهٔ «انتخاب» → مودال کتابخانه → کلیک روی تصویر → نشانی در فیلد |
+| تست کامل | upload → pick → input `/media/mx9j77sk-avatar-test.png` → ذخیره در localStorage ✓ |
+| کتابخانهٔ خالی | پیام «هنوز تصویری بارگذاری نشده» ✓ |
+| پاک‌سازی | تصویر تست حذف · کلیدهای owner/published/updatedAt و media:index از KV پاک شد · `/api/status` → claimed:false |
+| نکته | آپلود رسانه فقط بعد از یک بار انتشار محتوا مجاز است (owner ثبت شده باشد) |
