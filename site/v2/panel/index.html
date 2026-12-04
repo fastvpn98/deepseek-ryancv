@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="panel-extra.css">
 </head>
 <body>
 
@@ -30,6 +31,8 @@
 <nav class="tabs" id="tabs">
   <button data-tab="themes" class="on" type="button">تم‌ها</button>
   <button data-tab="content" type="button">محتوا</button>
+  <button data-tab="look" type="button">ظاهر و SEO</button>
+  <button data-tab="history" type="button">تاریخچه</button>
   <button data-tab="data" type="button">داده و خروجی</button>
 </nav>
 
@@ -49,6 +52,46 @@
       <p>همهٔ متن‌ها از اینجا ویرایش می‌شوند. تغییرات با «ذخیره» اعمال می‌شود.</p>
     </div>
     <div id="editor"></div>
+  </section>
+
+  <section class="pane" id="pane-look">
+    <div class="pane-head">
+      <h2>ظاهر و SEO</h2>
+      <p>حالت رنگی سایت و اطلاعاتی که موتورهای جستجو می‌بینند.</p>
+    </div>
+
+    <div class="grp open">
+      <div class="g-head"><span class="g-icon">◐</span><span class="g-title">حالت ظاهری</span></div>
+      <div class="g-body">
+        <div class="skin-row" id="skinRow">
+          <button class="skincard on" data-skin="light" type="button"><i class="sw-light"></i>روشن</button>
+          <button class="skincard" data-skin="dark" type="button"><i class="sw-dark"></i>تاریک</button>
+          <button class="skincard" data-skin="classic" type="button"><i class="sw-classic"></i>کلاسیک</button>
+        </div>
+        <p class="hint">تاریک و کلاسیک از فایل‌های <code>dark.css</code> و <code>classic.css</code> خود قالب استفاده می‌کنند.</p>
+      </div>
+    </div>
+
+    <div class="grp open">
+      <div class="g-head"><span class="g-icon">⌕</span><span class="g-title">SEO و اشتراک‌گذاری</span></div>
+      <div class="g-body">
+        <div class="f"><label>عنوان صفحه <small>title</small></label><input id="seoTitle" type="text" maxlength="70"></div>
+        <div class="f"><label>توضیح متا <small>description</small></label><textarea id="seoDesc" rows="3" maxlength="180"></textarea></div>
+        <p class="hint" id="seoCount">۰ / ۱۸۰</p>
+        <div class="f"><label>تصویر اشتراک‌گذاری <small>og:image</small></label><input id="seoImage" type="text" placeholder="assets/img/..."></div>
+        <div class="f"><label>نشانی کانونیکال <small>canonical</small></label><input id="seoUrl" type="text" placeholder="https://example.com/"></div>
+        <label class="chk"><input id="seoIndex" type="checkbox"> اجازهٔ ایندکس شدن توسط موتورهای جستجو</label>
+        <p class="hint">داده ساختاریافتهٔ <code>schema.org/Person</code> خودکار از نام، عنوان و شبکه‌های اجتماعی ساخته می‌شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-history">
+    <div class="pane-head">
+      <h2>تاریخچهٔ نسخه‌ها</h2>
+      <p>هر بار «ذخیره» یک نسخه ساخته می‌شود. ۲۰ نسخهٔ آخر نگه داشته می‌شود.</p>
+    </div>
+    <div class="hist" id="histList"></div>
   </section>
 
   <section class="pane" id="pane-data">

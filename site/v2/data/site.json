@@ -3,6 +3,14 @@
   "accent": "#78cc6d",
   "lang": "fa",
   "dir": "rtl",
+  "skin": "light",
+  "seo": {
+    "title": "آرش نیک‌پور — طراح محصول و توسعه‌دهندهٔ فرانت‌اند",
+    "description": "رزومهٔ حرفه‌ای آرش نیک‌پور: طراحی محصول، توسعهٔ فرانت‌اند و نمونه‌کارهای واقعی. تجربه، مهارت‌ها و راه‌های تماس.",
+    "image": "assets/img/man5_big.jpeg",
+    "url": "https://deepseek-ryancv.javad98pn.workers.dev/v2/",
+    "index": true
+  },
   "vcard": {
     "title": "آرش نیک‌پور",
     "subtitles": [
@@ -299,6 +307,45 @@
       ]
     },
     {
+      "type": "blog",
+      "id": "blog",
+      "title": "بلاگ",
+      "cols": 6,
+      "items": [
+        {
+          "title": "چطور یک سیستم طراحی را از صفر بسازیم",
+          "slug": "design-system",
+          "date": "۱۲ آذر ۱۴۰۴",
+          "category": "طراحی",
+          "excerpt": "یک سیستم طراحی خوب از رنگ و فونت شروع نمی‌شود؛ از تصمیم‌هایی شروع می‌شود که نمی‌خواهی دوباره بگیری.",
+          "image": "assets/img/blog1.jpeg",
+          "url": "#post-design-system"
+        },
+        {
+          "title": "سرعت سایت: چیزی که کاربر حس می‌کند",
+          "slug": "performance",
+          "date": "۴ آذر ۱۴۰۴",
+          "category": "توسعه",
+          "excerpt": "کاربر عدد Lighthouse را نمی‌بیند؛ فقط می‌بیند بعد از کلیک، صفحه آمد یا نیامد.",
+          "image": "assets/img/blog2.jpeg",
+          "url": "#post-performance"
+        },
+        {
+          "title": "تایپوگرافی فارسی در رابط کاربری",
+          "slug": "typography",
+          "date": "۲۱ آبان ۱۴۰۴",
+          "category": "تایپوگرافی",
+          "excerpt": "فاصلهٔ خط، ارتفاع اعداد و کشیدگی حروف فارسی، سه چیزی که طراحی لاتین هیچ‌وقت به تو نمی‌گوید.",
+          "image": "assets/img/blog3.jpeg",
+          "url": "#post-typography"
+        }
+      ],
+      "more": {
+        "text": "همهٔ نوشته‌ها",
+        "url": "#blog"
+      }
+    },
+    {
       "type": "testimonials",
       "id": "testimonials",
       "title": "نظر مشتریان",
@@ -339,6 +386,46 @@
           "label": "۰۲۱ ۰۰۰ ۰۰۰۰"
         }
       ]
+    },
+    {
+      "type": "products",
+      "id": "products",
+      "title": "محصولات",
+      "columns": 2,
+      "items": [
+        {
+          "name": "تی‌شرت RyanCV",
+          "price": "۱۸۹٬۰۰۰ تومان",
+          "image": "assets/img/t-shirt-with-logo-1-300x300.jpg",
+          "url": "#product-tshirt",
+          "cta": "افزودن به سبد"
+        },
+        {
+          "name": "پولوشرت RyanCV",
+          "price": "۲۴۹٬۰۰۰ تومان",
+          "image": "assets/img/polo-2-300x300.jpg",
+          "url": "#product-polo",
+          "cta": "افزودن به سبد"
+        },
+        {
+          "name": "کلاه بافت RyanCV",
+          "price": "۱۴۹٬۰۰۰ تومان",
+          "image": "assets/img/beanie-with-logo-1-300x300.jpg",
+          "url": "#product-beanie",
+          "cta": "افزودن به سبد"
+        },
+        {
+          "name": "هودی زیپ‌دار RyanCV",
+          "price": "۴۲۹٬۰۰۰ تومان",
+          "image": "assets/img/hoodie-with-zipper-2-300x300.jpg",
+          "url": "#product-hoodie",
+          "cta": "افزودن به سبد"
+        }
+      ],
+      "more": {
+        "text": "همهٔ محصولات",
+        "url": "#products"
+      }
     }
   ]
 }

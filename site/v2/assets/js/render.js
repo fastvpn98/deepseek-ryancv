@@ -18,21 +18,13 @@
 
 	function renderHeader(data) {
 		var v = data.vcard;
-		var social = (v.social || []).map(function (s) {
-			return '<a href="' + esc(s.url) + '" aria-label="social"><i class="' + esc(s.icon) + '"></i></a>';
-		}).join('');
-		var buttons = (v.buttons || []).map(function (b) {
-			return '<a class="lnk' + (b.style === 'solid' ? ' solid-style' : '') + '" href="' + esc(b.url) + '">' +
-				'<span class="text">' + esc(b.text) + '</span>' +
-				'<span class="ion ' + esc(b.icon) + '"></span></a>';
-		}).join('');
 
+		/* مطابق header.php قالب: پروفایل سایدبار فقط عکس، عنوان و زیرعنوان دارد.
+		   شبکه‌های اجتماعی و دکمه‌ها فقط در کارت شروع (#home-card) هستند. */
 		el('header-profile').innerHTML =
 			(v.photo ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
 			'<div class="title">' + esc(v.title) + '</div>' +
-			'<div class="subtitle">' + esc(v.subtitles[0]) + '</div>' +
-			(social ? '<div class="social">' + social + '</div>' : '') +
-			(buttons ? '<div class="lnks">' + buttons + '</div>' : '');
+			'<div class="subtitle">' + esc(v.subtitles[0]) + '</div>';
 
 		el('top-menu').innerHTML = '<nav class="rc-rail" aria-label="منوی اصلی">' + data.menu.map(function (m, i) {
 			return '<a href="' + esc(m.href) + '"' + (i === 0 ? ' class="on"' : '') + '>' +
@@ -202,10 +194,52 @@
 			'</div><div class="clear"></div></div>';
 	}
 
+	/* ---------- بلاگ: مارک‌آپ عین content-post.php ---------- */
+	function blog(s) {
+		var cols = s.cols === 12 ? 'col-d-12 col-t-12 col-m-12' : 'col-d-6 col-t-6 col-m-12';
+		var items = (s.items || []).map(function (p, i) {
+			var slug = 'bf-' + (p.slug || ('post-' + i));
+			return '<div class="col ' + cols + ' grid-item ' + esc(slug) + '">' +
+				'<div class="box-item"><div id="post-' + (i + 1) + '" class="post">' +
+				'<div class="image"><a href="' + esc(p.url || '#') + '"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '"></a></div>' +
+				'<div class="desc">' +
+				'<a href="' + esc(p.url || '#') + '"><span class="date">' + esc(p.date) + '</span></a>' +
+				'<a href="' + esc(p.url || '#') + '" class="name">' + esc(p.title) + '</a>' +
+				(p.category ? '<div class="category"><span class="category-name">' + esc(p.category) + '</span></div>' : '') +
+				(p.excerpt ? '<div class="text">' + esc(p.excerpt) + '</div>' : '') +
+				'</div></div></div></div>';
+		}).join('');
+		return '<div class="content blog" id="' + esc(s.id) + '">' +
+			'<h2 class="title">' + esc(s.title) + '</h2>' +
+			'<div class="row border-line-v">' + items + '<div class="clear"></div></div>' +
+			(s.more ? '<div class="bts bts-center"><a class="lnk" href="' + esc(s.more.url) + '"><span class="text">' + esc(s.more.text) + '</span></a></div>' : '') +
+			'</div>';
+	}
+
+	/* ---------- محصولات: مارک‌آپ ووکامرس با wc-custom.css قالب ---------- */
+	function products(s) {
+		var items = (s.items || []).map(function (p) {
+			return '<li class="product">' +
+				'<a href="' + esc(p.url || '#') + '" class="woocommerce-LoopProduct-link">' +
+				(p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' : '') +
+				'<h2 class="woocommerce-loop-product__title">' + esc(p.name) + '</h2>' +
+				'<span class="price"><span class="woocommerce-Price-amount amount"><bdi>' + esc(p.price) + '</bdi></span></span>' +
+				'</a>' +
+				'<a href="' + esc(p.url || '#') + '" class="button product_type_simple add_to_cart_button">' + esc(p.cta || 'افزودن به سبد') + '</a>' +
+				'</li>';
+		}).join('');
+		return '<div class="content shops woocommerce" id="' + esc(s.id) + '">' +
+			'<h2 class="title">' + esc(s.title) + '</h2>' +
+			'<ul class="products columns-' + (s.columns || 2) + ' row border-line-v">' + items + '<div class="clear"></div></ul>' +
+			(s.more ? '<div class="bts bts-center"><a class="button" href="' + esc(s.more.url) + '">' + esc(s.more.text) + '</a></div>' : '') +
+			'</div>';
+	}
+
 	var RENDER = {
 		about: about, services: services, facts: facts,
 		history: history, skills: skills, portfolio: portfolio,
-		testimonials: testimonials, contact: contact
+		testimonials: testimonials, contact: contact,
+		blog: blog, products: products
 	};
 
 	/* ---------- تعامل‌ها ---------- */
@@ -278,6 +312,100 @@
 		});
 	}
 
+	/* ---------- ظاهر: روشن / تاریک / کلاسیک ---------- */
+
+	function applySkin(defaultSkin) {
+		var skin = localStorage.getItem('rc-skin') || defaultSkin || 'light';
+
+		/* قالب واقعی: theme_ui → dark.css + کلاس theme-style-dark؛ theme_style=1 → classic.css + theme-style-classic */
+		var dark = skin === 'dark';
+		var classic = skin === 'classic';
+
+		document.body.classList.toggle('theme-style-dark', dark);
+		document.body.classList.toggle('body-style-dark', dark);
+		document.body.classList.toggle('theme-style-classic', classic);
+
+		function setCss(id, href) {
+			var old = document.getElementById(id);
+			if (!href) { if (old) old.remove(); return; }
+			if (old && old.getAttribute('href') === href) return;
+			if (old) old.remove();
+			var l = document.createElement('link');
+			l.id = id;
+			l.rel = 'stylesheet';
+			l.href = href;
+			document.head.appendChild(l);
+		}
+		setCss('skinDark', dark ? 'assets/css/dark.css' : null);
+		setCss('skinClassic', classic ? 'assets/css/classic.css' : null);
+	}
+
+	/* ---------- SEO ---------- */
+
+	function meta(name, content, prop) {
+		if (!content) return;
+		var sel = prop ? 'meta[property="' + name + '"]' : 'meta[name="' + name + '"]';
+		var m = document.head.querySelector(sel);
+		if (!m) {
+			m = document.createElement('meta');
+			m.setAttribute(prop ? 'property' : 'name', name);
+			document.head.appendChild(m);
+		}
+		m.setAttribute('content', content);
+	}
+
+	function applySeo(data) {
+		var s = data.seo || {};
+		var v = data.vcard || {};
+		var title = s.title || (v.title ? v.title + ' — ' + (v.subtitles || [])[0] : document.title);
+		if (title) document.title = title;
+
+		var desc = s.description || '';
+		if (desc) meta('description', desc);
+		meta('robots', s.index === false ? 'noindex, nofollow' : 'index, follow');
+
+		/* Open Graph و توییتر */
+		meta('og:type', 'profile', true);
+		meta('og:title', title, true);
+		meta('og:description', desc, true);
+		if (s.image) meta('og:image', s.image, true);
+		if (s.url) meta('og:url', s.url, true);
+		meta('twitter:card', s.image ? 'summary_large_image' : 'summary');
+		meta('twitter:title', title);
+		meta('twitter:description', desc);
+
+		if (s.url) {
+			var link = document.head.querySelector('link[rel="canonical"]');
+			if (!link) {
+				link = document.createElement('link');
+				link.rel = 'canonical';
+				document.head.appendChild(link);
+			}
+			link.href = s.url;
+		}
+
+		/* داده ساختاریافته */
+		try {
+			var ld = {
+				'@context': 'https://schema.org',
+				'@type': 'Person',
+				name: v.title || '',
+				jobTitle: (v.subtitles || [])[0] || '',
+				description: desc,
+				url: s.url || location.origin,
+				image: s.image || v.photo || '',
+				sameAs: (v.social || []).map(function (x) { return x.url; }).filter(function (u) { return u && u !== '#'; })
+			};
+			var old = document.getElementById('ldjson');
+			if (old) old.remove();
+			var sc = document.createElement('script');
+			sc.type = 'application/ld+json';
+			sc.id = 'ldjson';
+			sc.textContent = JSON.stringify(ld);
+			document.head.appendChild(sc);
+		} catch (e) { /* داده ساختاریافته اختیاری است */ }
+	}
+
 	/* ---------- اجرا ---------- */
 
 	fetch('data/site.json', { cache: 'no-cache' })
@@ -294,10 +422,12 @@
 
 			document.documentElement.lang = data.lang || 'fa';
 			document.documentElement.dir = data.dir || 'rtl';
+			applySkin(data.skin);
+			applySeo(data);
 			/* اگر تمی انتخاب شده باشد، رنگ فقط از فایل تم می‌آید؛ site.json تنها برای حالت بدون تم است */
 			var themed = !!document.querySelector('link[href*="assets/css/themes/"]');
 			if (data.accent && !themed) document.documentElement.style.setProperty('--rc-accent', data.accent);
-			if (data.vcard && data.vcard.title) document.title = data.vcard.title + ' — ' + (data.vcard.subtitles[0] || '');
+			if (data.vcard && data.vcard.title && !(data.seo && data.seo.title)) document.title = data.vcard.title + ' — ' + (data.vcard.subtitles[0] || '');
 
 			renderHeader(data);
 			renderVcard(data);
