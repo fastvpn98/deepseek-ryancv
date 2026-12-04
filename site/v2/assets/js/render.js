@@ -883,6 +883,21 @@ var fa = function (n) {
 		if (localStorage.getItem('rc-lang') === 'en') LANG = 'en';
 	} catch (e) { /* حالت خصوصی */ }
 
+	/* جهت و فایل RTL: فارسی → rtl.css قالب، انگلیسی → بدون آن (چیدمان اصلی قالب که LTR است) */
+	function applyDir() {
+		var fa = LANG === 'fa';
+		document.documentElement.lang = LANG;
+		document.documentElement.dir = fa ? 'rtl' : 'ltr';
+		var old = document.getElementById('rtlCss');
+		if (fa) {
+			if (!old) {
+				var l = document.createElement('link');
+				l.id = 'rtlCss'; l.rel = 'stylesheet'; l.href = 'assets/css/rtl.css?v=126';
+				document.head.appendChild(l);
+			}
+		} else if (old) { old.remove(); }
+	}
+
 	function mountLangBtn() {
 		if (el('rcLangBtn')) return;
 		var b = document.createElement('button');
@@ -893,7 +908,9 @@ var fa = function (n) {
 		b.title = T('langTitle');
 		b.setAttribute('aria-label', T('langTitle'));
 		b.addEventListener('click', function () {
-			try { localStorage.setItem('rc-lang', LANG === 'fa' ? 'en' : 'fa'); } catch (e) { }
+			LANG = LANG === 'fa' ? 'en' : 'fa';
+			try { localStorage.setItem('rc-lang', LANG); } catch (e) { }
+			applyDir();
 			window.location.reload();
 		});
 		document.body.appendChild(b);

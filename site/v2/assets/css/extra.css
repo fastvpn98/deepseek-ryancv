@@ -241,8 +241,19 @@ body.theme-style-dark, body.body-style-dark { --accent-text: var(--accent); }
 .content .sub-title,
 .pricing-item .price small { color: var(--accent-text); }
 
-/* همان کلاس‌ها با اولویت بالاتر از قالب اصلی */
-.content.works .filter-menu 
-
 /* حالت فعال فیلتر: رنگ تنها نشانه نباشد */
 
+
+/* ---------- LTR: چیدمان انگلیسی ----------
+   قالب اصلی LTR است و rtl.css آن را برمی‌گرداند؛ پس وقتی rtl.css بارگذاری نمی‌شود،
+   فقط باید ریل ناوبری و لایه‌های خودمان آینه شوند. */
+[dir="ltr"] .rc-rail { right: auto !important; left: 16px !important; }
+[dir="ltr"] .rc-lang-btn { right: auto !important; left: 16px !important; }
+[dir="ltr"] .content .title,
+[dir="ltr"] .content p,
+[dir="ltr"] .info-list,
+[dir="ltr"] .revs-item { text-align: left; }
+[dir="ltr"] .card-wrap { direction: ltr; }
+
+/* فیلتر فعال: رنگ تنها نشانه نباشد */
+.content.works .filter-menu .f_btn.active { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
