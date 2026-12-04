@@ -432,7 +432,97 @@
     });
   });
 
+  /* ---------- انتشار در سرور (KV) ---------- */
+  var LS_PUBKEY = 'rc-pubkey';
+
+  function pubInfo(msg) {
+    var el = $('#pubInfo');
+    if (el) el.textContent = msg;
+  }
+
+  function getKey() {
+    var v = ($('#pubKey') && $('#pubKey').value ? $('#pubKey').value : '').trim();
+    return v || (localStorage.getItem(LS_PUBKEY) || '');
+  }
+
+  function genKey() {
+    var bytes = new Uint8Array(24);
+    crypto.getRandomValues(bytes);
+    var key = Array.prototype.map.call(bytes, function (b) {
+      return b.toString(16).padStart(2, '0');
+    }).join('');
+    localStorage.setItem(LS_PUBKEY, key);
+    if ($('#pubKey')) $('#pubKey').value = key;
+    pubInfo('کلید ساخته شد و در همین مرورگر ذخیره شد. برای دستگاه دیگر، همین کلید را کپی کن.');
+    toast('کلید انتشار ساخته شد');
+  }
+
+  function copyKey() {
+    var key = getKey();
+    if (!key) { toast('اول کلید بساز'); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(key).then(function () { toast('کلید کپی شد'); });
+    else toast('کپی ممکن نشد');
+  }
+
+  function publish() {
+    var key = getKey();
+    if (key.length < 16) { toast('کلید انتشار لازم است — دکمهٔ «ساخت کلید» را بزن'); return; }
+    localStorage.setItem(LS_PUBKEY, key);
+    pubInfo('در حال انتشار…');
+    fetch('/api/content', {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json', 'x-publish-key': key },
+      body: JSON.stringify(S.data),
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { pubInfo('انتشار نشد: ' + (res.j.error || res.status)); toast('انتشار نشد'); return; }
+        pushHistory('انتشار روی سرور');
+        pubInfo('منتشر شد · ' + fa(res.j.sections) + ' بخش · ' + new Date(res.j.updatedAt).toLocaleString('fa-IR'));
+        toast('روی سرور منتشر شد');
+      }).catch(function () { pubInfo('شبکه در دسترس نیست'); toast('انتشار نشد'); });
+  }
+
+  function publishLoad() {
+    pubInfo('در حال خواندن از سرور…');
+    fetch('/api/content', { cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j || !res.j.sections) { pubInfo('محتوایی روی سرور نیست'); toast('چیزی برای بارگذاری نیست'); return; }
+        S.data = res.j;
+        localStorage.setItem(LS_CONTENT, JSON.stringify(S.data));
+        build();
+        reloadPreview();
+        pubInfo('از سرور بارگذاری شد · ' + fa(res.j.sections.length) + ' بخش');
+        toast('محتوای سرور بارگذاری شد');
+      }).catch(function () { pubInfo('شبکه در دسترس نیست'); });
+  }
+
+  function publishStatus() {
+    fetch('/api/status', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        pubInfo(j.claimed
+          ? 'سایت ثبت شده است' + (j.updatedAt ? ' · آخرین انتشار: ' + new Date(j.updatedAt).toLocaleString('fa-IR') : '')
+          : 'هنوز چیزی منتشر نشده — اولین انتشار، کلید فعلی را ثبت می‌کند');
+      }).catch(function () { pubInfo('وضعیت خوانده نشد'); });
+  }
+
   $('#btnSave').addEventListener('click', save);
+  $('#btnPublish').addEventListener('click', publish);
+  $('#btnGenKey').addEventListener('click', genKey);
+  $('#btnCopyKey').addEventListener('click', copyKey);
+  $('#btnPubSave').addEventListener('click', publish);
+  $('#btnPubLoad').addEventListener('click', publishLoad);
+  $('#btnPubCheck').addEventListener('click', publishStatus);
+  (function initPub() {
+    var k = localStorage.getItem(LS_PUBKEY);
+    if (k && $('#pubKey')) $('#pubKey').value = k;
+    if ($('#pubKey')) $('#pubKey').addEventListener('change', function () {
+      var v = $('#pubKey').value.trim();
+      if (v) localStorage.setItem(LS_PUBKEY, v);
+    });
+    publishStatus();
+  })();
   $('#btnReset').addEventListener('click', reset);
   $('#btnDownload').addEventListener('click', download);
 

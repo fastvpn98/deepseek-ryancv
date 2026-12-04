@@ -24,7 +24,8 @@
   <div class="actions">
     <a class="btn ghost" href="../" target="_blank" rel="noopener">مشاهدهٔ سایت ↗</a>
     <button class="btn ghost" id="btnReset" type="button">بازنشانی</button>
-    <button class="btn solid" id="btnSave" type="button">ذخیره</button>
+    <button class="btn ghost" id="btnSave" type="button">ذخیره</button>
+    <button class="btn solid" id="btnPublish" type="button">انتشار روی سرور</button>
   </div>
 </header>
 
@@ -107,6 +108,24 @@
       </label>
     </div>
     <p class="hint" id="sizeInfo"></p>
+
+    <div class="grp open">
+      <div class="g-head"><span class="g-icon">☁</span><span class="g-title">انتشار در سرور</span></div>
+      <div class="g-body">
+        <p class="hint">با انتشار، محتوا روی سرور ذخیره می‌شود و سایت روی هر دستگاهی همین را نشان می‌دهد. کلید انتشار فقط در همین مرورگر ساخته و نگه داشته می‌شود.</p>
+        <div class="row">
+          <input id="pubKey" type="text" spellcheck="false" placeholder="کلید انتشار">
+          <button class="btn ghost" id="btnGenKey" type="button">ساخت کلید</button>
+          <button class="btn ghost" id="btnCopyKey" type="button">کپی</button>
+        </div>
+        <div class="row">
+          <button class="btn solid" id="btnPubSave" type="button">انتشار</button>
+          <button class="btn ghost" id="btnPubLoad" type="button">بارگذاری از سرور</button>
+          <button class="btn ghost" id="btnPubCheck" type="button">وضعیت</button>
+        </div>
+        <p class="hint" id="pubInfo">—</p>
+      </div>
+    </div>
     <details class="raw">
       <summary>نمایش خام JSON</summary>
       <textarea id="rawJson" spellcheck="false"></textarea>

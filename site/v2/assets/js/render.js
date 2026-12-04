@@ -408,8 +408,27 @@
 
 	/* ---------- اجرا ---------- */
 
-	fetch('data/site.json', { cache: 'no-cache' })
-		.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+	/* ترتیب بارگذاری محتوا:
+	   ۱) محتوای منتشرشده روی سرور (KV) — برای همهٔ بازدیدکنندگان
+	   ۲) فایل data/site.json
+	   ۳) محتوای ذخیره‌شده در همین مرورگر (فقط برای نویسنده در پنل) */
+	function loadServer() {
+		return fetch('/api/content', { cache: 'no-store' })
+			.then(function (r) { return r.ok ? r.json() : null; })
+			.catch(function () { return null; });
+	}
+
+	function loadFile() {
+		return fetch('data/site.json', { cache: 'no-cache' })
+			.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+	}
+
+	loadServer()
+		.then(function (srv) {
+			if (srv && srv.sections && srv.sections.length) return srv;
+			return loadFile();
+		})
+		.catch(function () { return loadFile(); })
 		.then(function (data) {
 			/* اولویت با محتوای ذخیره‌شده در پنل (همان مرورگر) است */
 			try {

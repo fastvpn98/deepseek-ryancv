@@ -6,3 +6,8 @@ compatibility_date = "2026-11-01"
 directory = "./site"
 binding = "ASSETS"
 not_found_handling = "404-page"
+
+# محتوای منتشرشده: JSON سایت در KV
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "b460606d94694c60b0c31e70e076b1b4"

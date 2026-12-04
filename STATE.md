@@ -90,3 +90,17 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 - تأیید زنده (همه ۲۰۰): `/` · `/v2/` · `/v2/themes/` · تم `app-developer.css` · `/panel` · `/rtl/` · `site.json`.
 - وضعیت: F0+F1+F2 تمام · F3 (پنل v2) شروع نشده.
 - گیت‌هاب برای این بات در دسترس نیست؛ برای پوش از توکن Vault ("GitHub token") با `git push https://x-access-token:$TOKEN@...` استفاده شد.
+
+## به‌روزرسانی ۲۰۲۶-۱۲-۰۴ · ۲۱:۳۰ ایران — F3 تمام شد
+| مورد | مقدار |
+|---|---|
+| کامیت | `9ca1e9c` (main = origin/main) |
+| تگ | **v1.6** (پوش شد) |
+| بخش‌های سایت | ۱۰ (about, services, facts, history, skills, portfolio, **blog**, testimonials, contact, **products**) |
+| پنل | ۵ تب: تم‌ها (۲۵) · محتوا · ظاهر و SEO · تاریخچه · داده و خروجی |
+| ظاهر | روشن/تاریک/کلاسیک با **خودِ** dark.css و classic.css قالب (`theme-style-dark body-style-dark`) |
+| SEO | title/description/og:image/canonical/noindex + schema.org/Person |
+| تاریخچه | ۲۰ نسخه در localStorage با دانلود JSON |
+| تست زنده | dark: body `#26262d`، کارت `#31313a` ✓ · تاریخچه ۱ رکورد ✓ · ذخیره ✓ |
+
+**مانده (F4 به بعد):** ذخیره‌سازی سمت سرور (D1+R2) · آپلود رسانه · خروجی ZIP · بلاگ تک‌مطلب · سبد خرید واقعی · چارچوب diff بصری.
