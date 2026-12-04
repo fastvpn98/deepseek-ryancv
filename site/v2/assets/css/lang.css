@@ -1,0 +1,62 @@
+/* ============================================================
+   lang.css — دکمهٔ تغییر زبان و تنظیمات حالت انگلیسی
+   این فایل بعد از bundle-index.css بارگذاری می‌شود تا برنده باشد.
+   ============================================================ */
+
+.rc-lang-btn {
+	position: fixed;
+	top: 18px;
+	inset-inline-end: 18px;
+	z-index: 120;
+	min-width: 46px;
+	height: 34px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 99px;
+	background: rgba(255, 255, 255, .18);
+	color: #fff;
+	font: 600 12.5px/1 "Poppins", "Vazirmatn", sans-serif;
+	letter-spacing: .4px;
+	cursor: pointer;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	transition: background .2s ease, transform .2s ease;
+}
+
+.rc-lang-btn:hover {
+	background: rgba(255, 255, 255, .3);
+	transform: translateY(-1px);
+}
+
+.rc-lang-btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+/* در حالت انگلیسی، متن‌ها چپ‌چین و اعداد لاتین می‌شوند.
+   چیدمان کارت‌ها دست‌نخورده می‌ماند تا فایل RTL قالب بازنویسی نشود. */
+html[dir="ltr"] body {
+	direction: ltr;
+}
+
+html[dir="ltr"] .content .title,
+html[dir="ltr"] .content p,
+html[dir="ltr"] .content .text-box {
+	text-align: left;
+}
+
+html[dir="ltr"] .info-list ul li .label,
+html[dir="ltr"] .info-list ul li .value {
+	direction: ltr;
+}
+
+html[dir="ltr"] .card-started .profile .title {
+	font-family: "Poppins", "Vazirmatn", sans-serif;
+}
+
+@media (max-width: 991px) {
+	.rc-lang-btn {
+		top: 12px;
+		inset-inline-end: 12px;
+	}
+}

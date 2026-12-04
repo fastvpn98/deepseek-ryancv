@@ -16,6 +16,35 @@
 		return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
 	};
 
+	/* ---------- زبان: رشته‌های ثابت رابط ---------- */
+	var UI = {
+		fa: {
+			name: 'نام', email: 'ایمیل', message: 'پیام', send: 'ارسال پیام',
+			all: 'همه', addCart: 'افزودن به سبد', cart: 'سبد خرید',
+			empty: 'سبد خرید خالی است.', remove: 'حذف', order: 'ثبت سفارش',
+			orderSubject: 'سفارش از سایت', total: 'جمع کل', currency: 'تومان',
+			fillAll: 'همهٔ فیلدها را کامل کنید.',
+			sent: 'پیام ثبت شد (نسخهٔ آزمایشی — ارسال واقعی در فاز بک‌اند).',
+			langBtn: 'EN', langTitle: 'تغییر زبان به انگلیسی'
+		},
+		en: {
+			name: 'Name', email: 'Email', message: 'Message', send: 'Send message',
+			all: 'All', addCart: 'Add to cart', cart: 'Cart',
+			empty: 'Your cart is empty.', remove: 'Remove', order: 'Place order',
+			orderSubject: 'Order from the website', total: 'Total', currency: 'USD',
+			fillAll: 'Please fill in all fields.',
+			sent: 'Message recorded (demo — real delivery comes with the backend).',
+			langBtn: 'فا', langTitle: 'Switch language to Persian'
+		}
+	};
+	var LANG = 'fa';
+	var T = function (k) {
+		var t = UI[LANG] || UI.fa;
+		return t[k] != null ? t[k] : UI.fa[k];
+	};
+	/* عدد فارسی فقط در حالت فارسی */
+	var num = function (n) { return LANG === 'fa' ? fa(n) : String(n); };
+
 	/* نام خوانا برای صفحه‌خوان از روی کلاس آیکون (fa-github → GitHub) */
 	var SOCIAL_NAMES = {
 		github: 'GitHub', twitter: 'توییتر', dribbble: 'دریبل', spotify: 'اسپاتیفای',
@@ -202,14 +231,14 @@
 					'<div class="contact_form">' +
 						'<form id="contactForm" novalidate>' +
 							'<div class="row">' +
-								'<div class="col col-d-6 col-t-12 col-m-12"><label for="cf-name">نام</label>' +
+								'<div class="col col-d-6 col-t-12 col-m-12"><label for="cf-name">' + esc(T('name')) + '</label>' +
 									'<input id="cf-name" name="name" type="text" required></div>' +
-								'<div class="col col-d-6 col-t-12 col-m-12"><label for="cf-email">ایمیل</label>' +
+								'<div class="col col-d-6 col-t-12 col-m-12"><label for="cf-email">' + esc(T('email')) + '</label>' +
 									'<input id="cf-email" name="email" type="email" required></div>' +
-								'<div class="col col-d-12 col-t-12 col-m-12"><label for="cf-msg">پیام</label>' +
+								'<div class="col col-d-12 col-t-12 col-m-12"><label for="cf-msg">' + esc(T('message')) + '</label>' +
 									'<textarea id="cf-msg" name="message" rows="5" required></textarea></div>' +
 							'</div>' +
-							'<button type="submit" class="button">ارسال پیام</button>' +
+							'<button type="submit" class="button">' + esc(T('send')) + '</button>' +
 							'<p class="form-msg" id="formMsg" role="status"></p>' +
 						'</form>' +
 					'</div>' +
@@ -251,7 +280,7 @@
 				'<button type="button" class="button product_type_simple add_to_cart_button" data-cart' +
 					' data-id="' + esc(p.id || p.name) + '" data-name="' + esc(p.name) + '"' +
 					' data-price="' + esc(p.price) + '" data-image="' + esc(p.image || '') + '">' +
-					esc(p.cta || 'افزودن به سبد') + '</button>' +
+					esc(p.cta || T('addCart')) + '</button>' +
 				'</li>';
 		}).join('');
 		return '<div class="content shops woocommerce" id="' + esc(s.id) + '">' +
@@ -265,11 +294,13 @@
 	var CART_KEY = 'rc-cart';
 
 	function faDigits(n) {
-		return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+		/* در حالت انگلیسی رقم لاتین می‌ماند */
+		return LANG === 'fa' ? num(n) : String(n);
 	}
 	function money(n) {
-		/* جداکنندهٔ هزارگان روی رقم‌های لاتین زده می‌شود، بعد به فارسی تبدیل می‌شود */
-		return faDigits(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+		/* جداکنندهٔ هزارگان: فارسی «٬» و انگلیسی «,» */
+		var sep = LANG === 'fa' ? '٬' : ',';
+		return faDigits(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep));
 	}
 	function priceNum(s) {
 		var t = String(s == null ? '' : s)
@@ -310,7 +341,7 @@
 		}
 		if (!body) return;
 		if (!a.length) {
-			body.innerHTML = '<p class="rc-cart-empty">سبد خرید خالی است.</p>';
+			body.innerHTML = '<p class="rc-cart-empty">' + esc(T('empty')) + '</p>';
 		} else {
 			body.innerHTML = a.map(function (it, i) {
 				return '<div class="rc-cart-item">' +
@@ -319,16 +350,16 @@
 					'<strong>' + esc(it.name) + '</strong>' +
 					'<span class="rc-cart-price">' + esc(it.price) + '</span>' +
 					'<div class="rc-cart-qty">' +
-					'<button type="button" data-q="-1" data-i="' + i + '" aria-label="کاهش">−</button>' +
-					'<span>' + faDigits(it.q) + '</span>' +
-					'<button type="button" data-q="1" data-i="' + i + '" aria-label="افزایش">+</button>' +
+					'<button type="button" data-q="-1" data-i="' + i + '" aria-label="' + esc(T('remove')) + '">−</button>' +
+					'<span>' + num(it.q) + '</span>' +
+					'<button type="button" data-q="1" data-i="' + i + '" aria-label="' + esc(T('addCart')) + '">+</button>' +
 					'</div></div>' +
-					'<button type="button" class="rc-cart-del" data-del="' + i + '" aria-label="حذف">✕</button>' +
+					'<button type="button" class="rc-cart-del" data-del="' + i + '" aria-label="' + esc(T('remove')) + '">✕</button>' +
 					'</div>';
 			}).join('');
 		}
 		var sum = a.reduce(function (n, it) { return n + (it.priceNum || 0) * (it.q || 0); }, 0);
-		if (total) total.innerHTML = money(sum) + ' تومان';
+		if (total) total.innerHTML = money(sum) + ' ' + esc(T('currency'));
 	}
 
 	function cartOpen(open) {
@@ -356,9 +387,9 @@
 		if (!a.length) return;
 		var sum = a.reduce(function (n, it) { return n + (it.priceNum || 0) * (it.q || 0); }, 0);
 		var lines = a.map(function (it) {
-			return '• ' + it.name + ' × ' + faDigits(it.q) + ' — ' + it.price;
+			return '• ' + it.name + ' × ' + num(it.q) + ' — ' + it.price;
 		});
-		lines.push('', 'مجموع: ' + money(sum) + ' تومان');
+		lines.push('', T('total') + ': ' + money(sum) + ' ' + T('currency'));
 		var to = '';
 		var d = window.__rcData;
 		if (d) {
@@ -375,7 +406,7 @@
 		}
 		/* encodeURI نه encodeURIComponent: @ باید در نشانی mailto خام بماند */
 		var href = 'mailto:' + encodeURI(to) +
-			'?subject=' + encodeURIComponent('سفارش از سایت') +
+			'?subject=' + encodeURIComponent(T('orderSubject')) +
 			'&body=' + encodeURIComponent(lines.join('\n'));
 		/* برای بررسی و اشکال‌زدایی، آخرین سفارش ساخته‌شده روی خود دکمه می‌ماند */
 		var btn = el('rcCartOrder');
@@ -388,15 +419,15 @@
 		var wrap = document.createElement('div');
 		wrap.className = 'rc-cart-wrap';
 		wrap.innerHTML =
-			'<button type="button" class="rc-cart-btn" id="rcCartBtn" aria-label="سبد خرید">' +
+			'<button type="button" class="rc-cart-btn" id="rcCartBtn" aria-label="' + esc(T('cart')) + '">' +
 			'<span class="ion ion-ios-cart"></span><b id="rcCartCount" hidden>۰</b></button>' +
 			'<div class="rc-cart-back" id="rcCartBack" hidden></div>' +
-			'<aside class="rc-cart" id="rcCart" aria-label="سبد خرید" hidden>' +
-			'<header><strong>سبد خرید</strong>' +
-			'<button type="button" class="rc-cart-x" id="rcCartClose" aria-label="بستن">✕</button></header>' +
+			'<aside class="rc-cart" id="rcCart" aria-label="' + esc(T('cart')) + '" hidden>' +
+			'<header><strong>' + esc(T('cart')) + '</strong>' +
+			'<button type="button" class="rc-cart-x" id="rcCartClose" aria-label="' + esc(T('remove')) + '">✕</button></header>' +
 			'<div class="rc-cart-body" id="rcCartBody"></div>' +
-			'<footer><div>مجموع: <b id="rcCartTotal">۰ تومان</b></div>' +
-			'<button type="button" class="button" id="rcCartOrder">ثبت سفارش</button></footer>' +
+			'<footer><div>' + esc(T('total')) + ': <b id="rcCartTotal">۰</b></div>' +
+			'<button type="button" class="button" id="rcCartOrder">' + esc(T('order')) + '</button></footer>' +
 			'</aside>';
 		document.body.appendChild(wrap);
 
@@ -499,8 +530,8 @@
 		form.addEventListener('submit', function (ev) {
 			ev.preventDefault();
 			var msg = el('formMsg');
-			if (!form.checkValidity()) { msg.textContent = 'همهٔ فیلدها را کامل کنید.'; return; }
-			msg.textContent = 'پیام ثبت شد (نسخهٔ آزمایشی — ارسال واقعی در فاز بک‌اند).';
+			if (!form.checkValidity()) { msg.textContent = T('fillAll'); return; }
+			msg.textContent = T('sent');
 			form.reset();
 		});
 	}
@@ -663,7 +694,7 @@
 							if (cats.indexOf(w.cat) === -1) cats.push(w.cat);
 							return { title: w.title, category: w.cat, image: base.image, url: base.url || '#' };
 						});
-						if (cats.length) sec.filters = ['همه'].concat(cats);
+						if (cats.length) sec.filters = [T('all')].concat(cats);
 					}
 				});
 				document.title = d.name + ' — ' + d.subtitles[0];
@@ -672,6 +703,47 @@
 	}
 
 	/* ---------- اجرا ---------- */
+
+	/* زبان: پیش‌فرض فارسی؛ انتخاب کاربر در localStorage می‌ماند */
+	try {
+		if (localStorage.getItem('rc-lang') === 'en') LANG = 'en';
+	} catch (e) { /* حالت خصوصی */ }
+
+	function mountLangBtn() {
+		if (el('rcLangBtn')) return;
+		var b = document.createElement('button');
+		b.type = 'button';
+		b.id = 'rcLangBtn';
+		b.className = 'rc-lang-btn';
+		b.textContent = T('langBtn');
+		b.title = T('langTitle');
+		b.setAttribute('aria-label', T('langTitle'));
+		b.addEventListener('click', function () {
+			try { localStorage.setItem('rc-lang', LANG === 'fa' ? 'en' : 'fa'); } catch (e) { }
+			window.location.reload();
+		});
+		document.body.appendChild(b);
+	}
+
+	function loadEn() {
+		return fetch('data/en.json', { cache: 'no-cache' })
+			.then(function (r) { return r.ok ? r.json() : null; })
+			.catch(function () { return null; });
+	}
+
+	/* ادغام انگلیسی روی فارسی: کلیدهای en بر base می‌نشینند، آرایه‌ها به‌ترتیب ایندکس */
+	function mergeDeep(base, over) {
+		if (Array.isArray(base) && Array.isArray(over)) {
+			return over.map(function (o, i) { return mergeDeep(base[i], o); });
+		}
+		if (base && over && typeof base === 'object' && typeof over === 'object') {
+			var out = {};
+			Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+			Object.keys(over).forEach(function (k) { out[k] = mergeDeep(base[k], over[k]); });
+			return out;
+		}
+		return over === undefined || over === null ? base : over;
+	}
 
 	/* ترتیب بارگذاری محتوا:
 	   ۱) محتوای منتشرشده روی سرور (KV) — برای همهٔ بازدیدکنندگان
@@ -687,6 +759,8 @@
 		return fetch('data/site.json', { cache: 'no-cache' })
 			.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 	}
+
+	mountLangBtn();
 
 	loadServer()
 		.then(function (srv) {
@@ -704,6 +778,16 @@
 				}
 			} catch (e) { /* دادهٔ خراب: نسخهٔ فایل */ }
 
+			if (LANG !== 'en') return data;
+			return loadEn().then(function (en) {
+				if (!en) return data;
+				var merged = mergeDeep(data, en);
+				merged.lang = 'en';
+				merged.dir = 'ltr';
+				return merged;
+			});
+		})
+		.then(function (data) {
 			document.documentElement.lang = data.lang || 'fa';
 			document.documentElement.dir = data.dir || 'rtl';
 			applySkin(data.skin);
@@ -714,9 +798,12 @@
 			if (data.vcard && data.vcard.title && !(data.seo && data.seo.title)) document.title = data.vcard.title + ' — ' + (data.vcard.subtitles[0] || '');
 
 			/* محتوای اختصاصی دمو: هر تم، پرسونای خودش را دارد (data/demos.json) */
+			/* در حالت انگلیسی پرسونای فارسی دمو اعمال نمی‌شود */
+			if (LANG === 'en') { paint(data); return; }
 			applyDemo(data).then(paint).catch(function () { paint(data); });
 		})
 		.catch(function (err) {
-			el('sections').innerHTML = '<div class="content about"><p>خطا در بارگذاری محتوا: ' + esc(err.message) + '</p></div>';
+			var pre = LANG === 'en' ? 'Could not load content: ' : 'خطا در بارگذاری محتوا: ';
+			el('sections').innerHTML = '<div class="content about"><p>' + esc(pre + err.message) + '</p></div>';
 		});
 })();

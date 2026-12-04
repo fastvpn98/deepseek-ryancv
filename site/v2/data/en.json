@@ -1,0 +1,191 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "seo": {
+    "title": "Arash Nikpour — Product Designer & Front-end Developer",
+    "description": "Portfolio of Arash Nikpour: product design, front-end engineering and real case studies. Experience, skills and ways to get in touch."
+  },
+  "vcard": {
+    "title": "Arash Nikpour",
+    "subtitles": ["Product Designer", "Front-end Developer", "Photographer"],
+    "buttons": [
+      { "text": "Download CV", "icon": "ion ion-ios-cloud-download", "url": "#", "style": "solid" },
+      { "text": "Contact me", "icon": "ion ion-ios-email", "url": "#contact" }
+    ]
+  },
+  "menu": [
+    { "label": "About", "href": "#about", "icon": "ion-ios-person" },
+    { "label": "Resume", "href": "#history", "icon": "ion-ios-bookmarks" },
+    { "label": "Works", "href": "#works", "icon": "ion-ios-albums" },
+    { "label": "Blog", "href": "#blog", "icon": "ion-ios-paper" },
+    { "label": "Contact", "href": "#contact", "icon": "ion-ios-chatbubbles" },
+    { "label": "Products", "href": "#products", "icon": "ion-ios-cart" }
+  ],
+  "sections": [
+    {
+      "type": "about",
+      "id": "about",
+      "title": "About Me",
+      "text": "I am a product designer and front-end developer with more than ten years of experience building interfaces that are both beautiful and fast. I started out in interface design and today I focus mostly on design systems, accessibility and web performance.",
+      "info": [
+        { "label": "Age:", "value": "32" },
+        { "label": "Country:", "value": "Iran" },
+        { "label": "City:", "value": "Tehran" },
+        { "label": "Status:", "value": "Available for work" }
+      ]
+    },
+    {
+      "type": "services",
+      "id": "services",
+      "title": "Services",
+      "items": [
+        { "icon": "ion ion-ios-color-wand", "title": "Interface Design", "text": "UI and UX design for web and mobile, from wireframes to a complete, documented design system." },
+        { "icon": "ion ion-ios-monitor", "title": "Front-end Development", "text": "Faithful implementation of the design in HTML, CSS and JavaScript: responsive, accessible and fast." },
+        { "icon": "ion ion-ios-speedometer", "title": "Performance Optimisation", "text": "Shorter load times, better Core Web Vitals and a lighter page that keeps users on the site." },
+        { "icon": "ion ion-ios-search", "title": "Technical SEO", "text": "Clean markup, structured data and a crawlable structure so search engines find and understand you." }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "facts",
+      "items": [
+        { "value": "120", "suffix": "+", "label": "Projects delivered" },
+        { "value": "10", "suffix": "", "label": "Years of experience" },
+        { "value": "48", "suffix": "", "label": "Happy clients" },
+        { "value": "15", "suffix": "", "label": "Design awards" }
+      ]
+    },
+    {
+      "type": "history",
+      "id": "history",
+      "title": "Resume",
+      "blocks": [
+        {
+          "title": "Experience",
+          "items": [
+            { "date": "2022 — now", "title": "Head of Product Design", "place": "Noor Studio", "text": "Leading a team of four, building a shared design system and redesigning the client dashboard, which lifted conversion by 30%." },
+            { "date": "2018 — 2022", "title": "Senior Product Designer", "place": "Raya", "text": "Owned the design of the payments product end to end, from research to release, and cut the onboarding flow from nine steps to four." },
+            { "date": "2014 — 2018", "title": "UI Designer", "place": "Freelance", "text": "Designed and shipped more than forty marketing sites and dashboards for startups and small businesses." }
+          ]
+        },
+        {
+          "title": "Education",
+          "items": [
+            { "date": "2014 — 2016", "title": "MA, Industrial Design", "place": "University of Tehran", "text": "Thesis: designing the user experience of public services." },
+            { "date": "2010 — 2014", "title": "BA, Visual Communication", "place": "University of Tehran", "text": "Typography, editorial design and the fundamentals of visual systems." }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "id": "skills",
+      "title": "Skills",
+      "groups": [
+        {
+          "title": "Design",
+          "items": [
+            { "name": "Interface design", "value": 95 },
+            { "name": "User experience", "value": 88 },
+            { "name": "Design systems", "value": 92 },
+            { "name": "Prototyping", "value": 86 }
+          ]
+        },
+        {
+          "title": "Development",
+          "items": [
+            { "name": "HTML and CSS", "value": 96 },
+            { "name": "JavaScript", "value": 84 },
+            { "name": "Accessibility", "value": 80 },
+            { "name": "Performance", "value": 82 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "portfolio",
+      "id": "works",
+      "title": "Works",
+      "filters": ["All", "Design", "Development", "Photography"],
+      "items": [
+        { "title": "Store admin panel", "category": "Design", "image": "assets/img/work1.jpeg" },
+        { "title": "Banking mobile app", "category": "Design", "image": "assets/img/work2.jpeg" },
+        { "title": "Construction company website", "category": "Development", "image": "assets/img/work3.jpeg" },
+        { "title": "Studio portrait series", "category": "Photography", "image": "assets/img/work4.jpeg" },
+        { "title": "Noor design system", "category": "Design", "image": "assets/img/work5.jpeg" },
+        { "title": "Coffee online shop", "category": "Development", "image": "assets/img/work6.jpeg" }
+      ]
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "title": "Blog",
+      "items": [
+        {
+          "title": "How to build a design system from scratch",
+          "slug": "design-system",
+          "date": "3 Dec 2026",
+          "category": "Design",
+          "excerpt": "A good design system starts with colour and type, but it only survives if it is documented and enforced.",
+          "image": "assets/img/blog1.jpeg",
+          "url": "post/?p=design-system",
+          "body": ["A design system is not a colour palette in a Figma file. It is the contract between design and engineering about how the product looks, moves and behaves, written down where both sides can read it.", "Start with the smallest set that is genuinely reusable: colour roles rather than colour names, a type scale, spacing steps and three or four elevation levels. Everything else can wait until a real screen needs it.", "Document decisions, not just values. The reason a button is 44 pixels tall matters more than the number, because the next person will want to change it.", "Finally, wire the tokens into code so the system cannot drift. If the design file and the CSS disagree, the code wins and the document becomes a lie."]
+        },
+        {
+          "title": "Web performance is what users feel",
+          "slug": "performance",
+          "date": "25 Nov 2026",
+          "category": "Development",
+          "excerpt": "Users never see a Lighthouse score; they feel whether the page answers them or keeps them waiting.",
+          "image": "assets/img/blog2.jpeg",
+          "url": "post/?p=performance",
+          "body": ["A perfect score on a synthetic test is not the goal. The goal is that a person on a mid-range phone, on a slow connection, gets a usable page within a second or two.", "Measure with real data first: field metrics tell you what people actually experience, lab metrics only tell you what a machine experienced in a quiet room.", "The biggest wins are rarely clever. Ship less JavaScript, serve fonts locally, cache at the edge and stop loading images nobody scrolls to.", "Then protect those wins with a budget. A performance number that is not enforced in review will be gone in three months."]
+        },
+        {
+          "title": "Persian typography in interfaces",
+          "slug": "typography",
+          "date": "12 Nov 2026",
+          "category": "Typography",
+          "excerpt": "Line height, numeral shape and letter stretching decide whether Persian text reads smoothly or fights the eye.",
+          "image": "assets/img/blog3.jpeg",
+          "url": "post/?p=typography",
+          "body": ["Persian needs more vertical room than Latin. A line height that looks generous in English often feels cramped in Persian, because of descenders and stacked diacritics.", "Choose numeral style deliberately. Persian digits read naturally in prose, but inside tables, prices and code Latin digits align better and compare faster.", "Keep letter-spacing at zero. Stretching Persian breaks the joined letterforms and turns a word into disconnected pieces.", "Test with real paragraphs, never with lorem ipsum. Persian placeholder text hides exactly the problems you are trying to find."]
+        }
+      ],
+      "more": { "text": "All posts", "url": "post/?p=design-system" }
+    },
+    {
+      "type": "testimonials",
+      "id": "testimonials",
+      "title": "Testimonials",
+      "items": [
+        { "text": "Working with Arash was the best design collaboration I have had. He asks the questions nobody else thinks to ask, and then delivers something simpler than the brief.", "name": "Sara Kaviani", "role": "Product Manager, Noor" },
+        { "text": "What he handed over was both beautiful and fast. The page went from four seconds to under one, and support tickets about the checkout dropped with it.", "name": "Mohammad Rezaei", "role": "Founder, Raya" },
+        { "text": "He has a deep understanding of users. Several of his suggestions changed our roadmap for the better, and he explained each one in plain language.", "name": "Negar Ahmadi", "role": "Marketing Director" }
+      ]
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "title": "Contact",
+      "text": "Write to me about work or advice; I usually reply in less than one working day.",
+      "items": [
+        { "icon": "ion ion-ios-location", "label": "Tehran, Iran" },
+        { "icon": "ion ion-ios-email", "label": "hello@example.com" },
+        { "icon": "ion ion-ios-telephone", "label": "+98 21 0000 0000" }
+      ]
+    },
+    {
+      "type": "products",
+      "id": "products",
+      "title": "Products",
+      "items": [
+        { "name": "RyanCV T-shirt", "price": "$12", "image": "assets/img/t-shirt-with-logo-1-300x300.jpg", "url": "#product-tshirt", "cta": "Add to cart" },
+        { "name": "RyanCV Polo", "price": "$16", "image": "assets/img/polo-2-300x300.jpg", "url": "#product-polo", "cta": "Add to cart" },
+        { "name": "RyanCV Beanie", "price": "$9", "image": "assets/img/beanie-with-logo-1-300x300.jpg", "url": "#product-beanie", "cta": "Add to cart" },
+        { "name": "RyanCV Zip Hoodie", "price": "$28", "image": "assets/img/hoodie-with-logo-2-300x300.jpg", "url": "#product-hoodie", "cta": "Add to cart" }
+      ],
+      "more": { "text": "All products", "url": "#products" }
+    }
+  ]
+}
