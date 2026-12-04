@@ -1,0 +1,46 @@
+/* صفحهٔ تک‌مطلب — روی style.css قالب، فقط چیدمان این صفحه */
+html, body.rtl { height: auto; min-height: 100%; }
+body.rtl { background: #50a3a2; padding: 28px 16px 56px; }
+
+.post-page { max-width: 940px; margin: 0 auto; }
+
+.post-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 18px;
+}
+.post-bar .lnk { background: #fff; }
+
+.card-post { float: none; width: 100%; height: auto; }
+.card-post .profile.no-photo { padding: 30px 34px 26px; }
+.card-post .profile .title { font-size: 26px; }
+.card-post .profile .subtitle { font-size: 14px; color: #888; margin-top: 4px; }
+.card-post .card-inner { position: relative; height: auto; }
+
+.post-body { padding: 6px 2px 10px; }
+.post-body .h-title { font-size: 24px; line-height: 1.6; margin: 0 0 14px; color: #31313a; }
+.post-body .blog-detail {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid #eee;
+  font-size: 13px; color: #999;
+}
+.post-body .blog-detail .tag {
+  background: #f3f5f4; color: #6a7a74; border-radius: 99px; padding: 3px 11px; font-size: 12px;
+}
+.post-body .blog-image { margin: 0 0 22px; border-radius: 6px; overflow: hidden; }
+.post-body .blog-image img { display: block; width: 100%; height: auto; }
+.post-body .blog-content { font-size: 15px; line-height: 2.05; color: #5a6672; }
+.post-body .blog-content p { margin: 0 0 16px; }
+.post-body .blog-content h3 { font-size: 17px; color: #31313a; margin: 26px 0 10px; }
+
+.post-loading { color: #9aa6b0; font-size: 14px; }
+.post-nav {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: space-between; margin-top: 26px; padding-top: 20px; border-top: 1px solid #eee;
+}
+
+@media (max-width: 700px) {
+  body.rtl { padding: 16px 10px 40px; }
+  .card-post .profile.no-photo { padding: 22px 20px 20px; }
+  .post-body .h-title { font-size: 20px; }
+  .post-body .blog-content { font-size: 14px; line-height: 1.95; }
+}

@@ -21,7 +21,7 @@ async function handleContent(request, env) {
   if (request.method === 'GET') {
     const raw = await env.CONTENT.get(KEY_PUBLISHED);
     const updatedAt = await env.CONTENT.get('updatedAt');
-    if (!raw) return json({ exists: false, updatedAt: null }, 404);
+    if (!raw) return json({ exists: false, updatedAt: null });
     return new Response(raw, {
       headers: {
         'content-type': 'application/json; charset=utf-8',
