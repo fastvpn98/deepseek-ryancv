@@ -33,6 +33,7 @@
   <button data-tab="themes" class="on" type="button">تم‌ها</button>
   <button data-tab="content" type="button">محتوا</button>
   <button data-tab="look" type="button">ظاهر و SEO</button>
+  <button data-tab="media" type="button">رسانه</button>
   <button data-tab="history" type="button">تاریخچه</button>
   <button data-tab="data" type="button">داده و خروجی</button>
 </nav>
@@ -85,6 +86,20 @@
         <p class="hint">داده ساختاریافتهٔ <code>schema.org/Person</code> خودکار از نام، عنوان و شبکه‌های اجتماعی ساخته می‌شود.</p>
       </div>
     </div>
+  </section>
+
+  <section class="pane" id="pane-media">
+    <div class="pane-head">
+      <h2>رسانه</h2>
+      <p>تصویر پروفایل، نمونه‌کارها و بلاگ را اینجا بارگذاری کن. نشانی فایل بعد از بارگذاری آمادهٔ کپی است.</p>
+    </div>
+    <div class="drop" id="drop">
+      <input type="file" id="mediaInput" accept="image/*" multiple hidden>
+      <button class="btn solid" id="btnPick" type="button">انتخاب تصویر</button>
+      <p class="hint">یا فایل را همین‌جا رها کن · jpg, png, webp, avif, gif, svg · حداکثر ۴ مگابایت</p>
+      <p class="hint" id="mediaMsg">—</p>
+    </div>
+    <div class="media-grid" id="mediaGrid"></div>
   </section>
 
   <section class="pane" id="pane-history">
@@ -151,5 +166,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="panel.js"></script>
+<script src="panel-media.js"></script>
 </body>
 </html>

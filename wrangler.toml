@@ -1,3 +1,4 @@
+
 name = "deepseek-ryancv"
 main = "worker.js"
 compatibility_date = "2026-11-01"
@@ -11,3 +12,8 @@ not_found_handling = "404-page"
 [[kv_namespaces]]
 binding = "CONTENT"
 id = "b460606d94694c60b0c31e70e076b1b4"
+
+# رسانه (تصاویر) — R2 روی این اکانت فعال نیست، پس روی KV
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "768677e1c9914f3bb0dffc8a4110c6a9"
