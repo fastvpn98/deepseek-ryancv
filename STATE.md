@@ -209,3 +209,13 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | مکانیزم | `data/imgset.js` + `attrs()` در render.js → srcset/sizes · فالبک: jpg اصلی |
 | ابزار | `/data/work/.tools/sharp` + `conv.js` + `imgsrcset.js` |
 | تست | webp=۱۷ · خراب=۰ · ۱۴ بخش · پنل/مطلب ۲۰۰ |
+
+## ۲۰۲۶-۱۲-۰۵ ۰۱:۱۰ ایران — v1.19: فونت آیکون
+| مورد | مقدار |
+|---|---|
+| کامیت / تگ | `6b54498` · **v1.19** |
+| Ionicons | ۱۸۴KB (ttf) → **۴.۶KB woff2** با ۲۷ گلیف (subset-font) |
+| پیش‌بارگذاری | Vazirmatn 400 (arabic + latin) |
+| باگ | ۳ نام آیکون ناموجود بود (`ion-ios-mail/send/chatbubbles`) → `email/paper-airplane/chatbubble` |
+| تست | ۳۶ آیکون · صفر آیکون خالی · فونت ۵KB دانلود شد |
+| وزن صفحه | ۱۱۳۵KB (css 486 · fonts 328 · img 255 · js 63) |

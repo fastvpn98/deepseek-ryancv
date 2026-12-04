@@ -226,3 +226,23 @@ body.theme-style-dark .revs-carousel .swiper-pagination-bullet-active {
 	object-fit: cover;
 	display: block;
 }
+
+/* ---------- دسترس‌پذیری: رنگ اکسنت برای متن ----------
+   در دموی اصلی، متن‌های کوچک با رنگ اکسنت روی کارت سفید نوشته می‌شوند (کنتراست ۱.۹۷ — رد WCAG AA).
+   برای متن یک نسخهٔ تیره‌تر ساخته می‌شود؛ روی تم تیره همان اکسنت می‌ماند چون پس‌زمینه تیره است. */
+:root { --accent-text: color-mix(in srgb, var(--accent) 55%, #0d0d0d); }
+body.theme-style-dark, body.body-style-dark { --accent-text: var(--accent); }
+
+.header .profile .subtitle,
+.content.works .box-item .desc .category,
+.content.works .filter-menu .f_btn.active,
+.content .post .date,
+.info-list .label,
+.content .sub-title,
+.pricing-item .price small { color: var(--accent-text); }
+
+/* همان کلاس‌ها با اولویت بالاتر از قالب اصلی */
+.content.works .filter-menu 
+
+/* حالت فعال فیلتر: رنگ تنها نشانه نباشد */
+
