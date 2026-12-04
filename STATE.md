@@ -296,3 +296,10 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | بقیه | nosniff · strict-origin-when-cross-origin · SAMEORIGIN · Permissions-Policy خالی |
 | تست | سایت (۱۴ بخش، ۲۱ تصویر، ۳۹ آیکون) · پنل (۷ تب، ۲۵ تم، iframe) · تک‌مطلب — **۰ نقض** |
 | API | `/api/status` ۲۰۰ · `/api/media` ۲۰۰ · `/api/contact` ۴۰۱ بدون کلید (درست) |
+
+## ۲۰۲۶-۱۲-۰۵ ۰۳:۳۰ ایران — v1.29: SEO پایه
+| مورد | مقدار |
+|---|---|
+| robots.txt | Allow همه · Disallow panel و api · Sitemap |
+| sitemap.xml | ۵ نشانی (خانه، گالری تم، ۳ تک‌مطلب) · application/xml |
+| تست | هر دو ۲۰۰ با content-type درست |

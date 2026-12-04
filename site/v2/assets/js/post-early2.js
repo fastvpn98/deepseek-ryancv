@@ -1,0 +1,1 @@
+(function(){try{var l=localStorage.getItem('rc-lang')||'fa';document.querySelectorAll('[data-fa][data-en]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)||e.textContent;});}catch(e){}})();
