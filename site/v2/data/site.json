@@ -1,0 +1,344 @@
+{
+  "theme": "default",
+  "accent": "#78cc6d",
+  "lang": "fa",
+  "dir": "rtl",
+  "vcard": {
+    "title": "آرش نیک‌پور",
+    "subtitles": [
+      "طراح محصول",
+      "توسعه‌دهندهٔ فرانت‌اند",
+      "عکاس"
+    ],
+    "photo": "assets/img/man5_big.jpeg",
+    "background": "assets/img/man5_big.jpeg",
+    "social": [
+      {
+        "icon": "fab fa-dribbble",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-twitter",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-github",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-spotify",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-linkedin-in",
+        "url": "#"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "دانلود رزومه",
+        "icon": "ion ion-ios-cloud-download",
+        "url": "#",
+        "style": "solid"
+      },
+      {
+        "text": "تماس با من",
+        "icon": "ion ion-ios-send",
+        "url": "#contact",
+        "style": "border"
+      }
+    ]
+  },
+  "menu": [
+    {
+      "label": "درباره من",
+      "href": "#about",
+      "icon": "ion-ios-person"
+    },
+    {
+      "label": "رزومه",
+      "href": "#history",
+      "icon": "ion-ios-bookmarks"
+    },
+    {
+      "label": "نمونه‌کارها",
+      "href": "#works",
+      "icon": "ion-ios-briefcase"
+    },
+    {
+      "label": "بلاگ",
+      "href": "#blog",
+      "icon": "ion-ios-paper"
+    },
+    {
+      "label": "تماس",
+      "href": "#contact",
+      "icon": "ion-ios-mail"
+    },
+    {
+      "label": "محصولات",
+      "href": "#products",
+      "icon": "ion-ios-cart"
+    }
+  ],
+  "sections": [
+    {
+      "type": "about",
+      "id": "about",
+      "title": "درباره من",
+      "text": "من طراح محصول و توسعه‌دهندهٔ فرانت‌اند هستم با بیش از ده سال تجربه در ساختن رابط‌های کاربری که هم زیبا باشند و هم سریع. کارم را با طراحی رابط شروع کردم و امروز بیشتر روی سیستم‌های طراحی، دسترس‌پذیری و کارایی وب تمرکز دارم.",
+      "info": [
+        {
+          "label": "سن:",
+          "value": "۳۲"
+        },
+        {
+          "label": "کشور:",
+          "value": "ایران"
+        },
+        {
+          "label": "شهر:",
+          "value": "تهران"
+        },
+        {
+          "label": "وضعیت:",
+          "value": "آزاد برای همکاری"
+        }
+      ]
+    },
+    {
+      "type": "services",
+      "id": "services",
+      "title": "خدمات",
+      "items": [
+        {
+          "icon": "ion ion-ios-color-wand",
+          "title": "طراحی رابط",
+          "text": "طراحی رابط و تجربهٔ کاربری برای وب و موبایل، از وایرفریم تا پروتوتایپ قابل تست."
+        },
+        {
+          "icon": "ion ion-ios-monitor",
+          "title": "توسعهٔ فرانت‌اند",
+          "text": "پیاده‌سازی دقیق طرح با HTML، CSS و جاوااسکریپت؛ سریع، دسترس‌پذیر و واکنش‌گرا."
+        },
+        {
+          "icon": "ion ion-ios-speedometer",
+          "title": "بهینه‌سازی کارایی",
+          "text": "کاهش زمان بارگذاری، بهبود Core Web Vitals و کاهش حجم جاوااسکریپت."
+        },
+        {
+          "icon": "ion ion-ios-camera",
+          "title": "عکاسی",
+          "text": "عکاسی پرتره و محصول با نور طبیعی برای برندها و پورتفولیو."
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "facts",
+      "items": [
+        {
+          "value": 1240,
+          "suffix": "+",
+          "label": "پروژهٔ موفق"
+        },
+        {
+          "value": 12,
+          "suffix": "",
+          "label": "سال تجربه"
+        },
+        {
+          "value": 86,
+          "suffix": "",
+          "label": "مشتری راضی"
+        },
+        {
+          "value": 18,
+          "suffix": "",
+          "label": "جایزه و تقدیر"
+        }
+      ]
+    },
+    {
+      "type": "history",
+      "id": "history",
+      "title": "رزومه",
+      "blocks": [
+        {
+          "title": "تجربهٔ کاری",
+          "items": [
+            {
+              "date": "۱۴۰۱ — اکنون",
+              "title": "سرپرست تیم طراحی محصول",
+              "place": "استودیو نور",
+              "text": "رهبری تیم چهارنفره، ساخت سیستم طراحی مشترک و بازطراحی پنل مشتریان با ۳۰٪ افزایش نرخ تبدیل."
+            },
+            {
+              "date": "۱۳۹۸ — ۱۴۰۱",
+              "title": "طراح ارشد رابط کاربری",
+              "place": "آژانس دیجیتال رایا",
+              "text": "طراحی بیش از ۲۰ وب‌سایت شرکتی و اپلیکیشن موبایل؛ مسئول استانداردهای دسترس‌پذیری."
+            },
+            {
+              "date": "۱۳۹۵ — ۱۳۹۸",
+              "title": "طراح رابط کاربری",
+              "place": "استارتاپ پیام‌رسان",
+              "text": "طراحی جریان ثبت‌نام و گفت‌وگو برای بیش از یک میلیون کاربر."
+            }
+          ]
+        },
+        {
+          "title": "تحصیلات",
+          "items": [
+            {
+              "date": "۱۳۹۳ — ۱۳۹۵",
+              "title": "کارشناسی ارشد طراحی صنعتی",
+              "place": "دانشگاه تهران",
+              "text": "پایان‌نامه: طراحی تجربهٔ کاربری برای خدمات عمومی."
+            },
+            {
+              "date": "۱۳۸۹ — ۱۳۹۳",
+              "title": "کارشناسی گرافیک",
+              "place": "دانشگاه هنر",
+              "text": "تمرکز روی تایپوگرافی و طراحی نشریه."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "id": "skills",
+      "title": "مهارت‌ها",
+      "groups": [
+        {
+          "title": "طراحی",
+          "items": [
+            {
+              "name": "طراحی رابط کاربری",
+              "value": 95
+            },
+            {
+              "name": "طراحی تجربهٔ کاربری",
+              "value": 88
+            },
+            {
+              "name": "سیستم طراحی",
+              "value": 82
+            },
+            {
+              "name": "تایپوگرافی",
+              "value": 78
+            }
+          ]
+        },
+        {
+          "title": "توسعه",
+          "items": [
+            {
+              "name": "HTML و CSS",
+              "value": 96
+            },
+            {
+              "name": "جاوااسکریپت",
+              "value": 84
+            },
+            {
+              "name": "دسترس‌پذیری",
+              "value": 80
+            },
+            {
+              "name": "کارایی وب",
+              "value": 76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "portfolio",
+      "id": "works",
+      "title": "نمونه‌کارها",
+      "filters": [
+        "همه",
+        "طراحی",
+        "توسعه",
+        "عکاسی"
+      ],
+      "items": [
+        {
+          "title": "پنل مدیریت فروشگاه",
+          "category": "طراحی",
+          "image": "assets/img/work1.jpeg"
+        },
+        {
+          "title": "اپلیکیشن موبایل بانک",
+          "category": "طراحی",
+          "image": "assets/img/work2.jpeg"
+        },
+        {
+          "title": "وب‌سایت شرکت ساختمانی",
+          "category": "توسعه",
+          "image": "assets/img/work3.jpeg"
+        },
+        {
+          "title": "پرترهٔ استودیویی",
+          "category": "عکاسی",
+          "image": "assets/img/work4.jpeg"
+        },
+        {
+          "title": "سیستم طراحی نور",
+          "category": "طراحی",
+          "image": "assets/img/work5.jpeg"
+        },
+        {
+          "title": "فروشگاه آنلاین قهوه",
+          "category": "توسعه",
+          "image": "assets/img/work6.jpeg"
+        }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "id": "testimonials",
+      "title": "نظر مشتریان",
+      "items": [
+        {
+          "text": "کار با آرش بهترین تجربهٔ همکاری طراحی ما بود؛ دقیق، منظم و کاملاً پیگیر جزئیات.",
+          "name": "سارا کاویانی",
+          "role": "مدیر محصول، نور"
+        },
+        {
+          "text": "طرحی که تحویل داد هم زیبا بود هم سریع. سرعت سایت ما دو برابر شد.",
+          "name": "محمد رضایی",
+          "role": "بنیان‌گذار، رایا"
+        },
+        {
+          "text": "درک عمیقی از کاربر دارد؛ چند پیشنهادش مسیر محصول ما را عوض کرد.",
+          "name": "نگار احمدی",
+          "role": "مدیر بازاریابی"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "title": "تماس",
+      "text": "برای همکاری یا مشاوره پیام بدهید؛ معمولاً کمتر از یک روز کاری پاسخ می‌دهم.",
+      "items": [
+        {
+          "icon": "ion ion-ios-location",
+          "label": "تهران، ایران"
+        },
+        {
+          "icon": "ion ion-ios-email",
+          "label": "hello@example.com"
+        },
+        {
+          "icon": "ion ion-ios-telephone",
+          "label": "۰۲۱ ۰۰۰ ۰۰۰۰"
+        }
+      ]
+    }
+  ]
+}

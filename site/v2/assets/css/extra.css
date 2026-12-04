@@ -1,0 +1,92 @@
+/* ============================================================
+   RyanCV v2 — لایهٔ اضافی روی style.css اصلی قالب
+   فقط چیزهایی که قالب ندارد: فونت فارسی، تنظیم RTL، متغیر رنگ
+   ============================================================ */
+
+:root {
+	--rc-accent: #78cc6d;
+	--rc-font-fa: "Vazirmatn", "Poppins", Tahoma, sans-serif;
+	--rc-font-en: "Poppins", "Vazirmatn", sans-serif;
+}
+
+/* فونت فارسی روی همهٔ عناصر */
+body,
+input, textarea, select, button,
+.title, .subtitle, .text-box, .info-list, .lnk, .button,
+.content .title, .content p, .content li, .content a {
+	font-family: var(--rc-font-fa);
+}
+
+/* اعداد و کدها لاتین بمانند */
+.code, code, pre, .price b, .num {
+	font-family: var(--rc-font-en);
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+/* رنگ اکسنت قابل تغییر (هر دمو از پریست خودش ست می‌کند) */
+.accent-color,
+.content .title:after,
+.lnk:hover .ion,
+.lnk:hover .fa {
+	color: var(--rc-accent);
+}
+
+/* در RTL عنوان‌ها کمی جمع‌تر */
+html[dir="rtl"] .content .title {
+	letter-spacing: 0;
+}
+
+html[dir="rtl"] .text-box p,
+html[dir="rtl"] .info-list li {
+	line-height: 1.95;
+}
+
+/* تصویر پروفایل گرد و تمیز */
+.card-started .profile .image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* منو در حالت موبایل */
+@media (max-width: 991px) {
+	.header .top-menu { display: none; }
+	.header .top-menu.opened { display: block; }
+}
+
+/* بدون جاوااسکریپت قالب، کارت‌ها باید دیده شوند */
+.card-inner { opacity: 1; }
+.card-inner.animated { animation: none; }
+
+/* اسکرول محتوا: قالب این را با اسکریپت خودش می‌کند، ما با CSS */
+.card-inner { overflow: hidden; }
+.card-wrap {
+	height: 100%;
+	overflow-y: auto;
+	overflow-x: hidden;
+	scrollbar-width: thin;
+	scrollbar-color: #cfd6d3 transparent;
+	-webkit-overflow-scrolling: touch;
+}
+.card-wrap::-webkit-scrollbar { width: 6px; }
+.card-wrap::-webkit-scrollbar-thumb { background: #cfd6d3; border-radius: 99px; }
+
+/* منوی خالی بالای صفحه لازم نیست */
+.top-menu:empty { display: none; }
+
+/* آیکون منو کنار متن */
+.main-menu-fixed .main-menu ul li a .ion { font-size: 17px; }
+
+/* دسترس‌پذیری: فوکوس واضح */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--rc-accent);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

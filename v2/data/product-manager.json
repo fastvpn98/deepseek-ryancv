@@ -1,0 +1,2825 @@
+{
+    "name": "product-manager",
+    "data": [
+        {
+            "option_id": "574",
+            "option_name": "_options_blog_categories",
+            "option_value": "field_5b81b6d930cb9",
+            "autoload": "no"
+        },
+        {
+            "option_id": "575",
+            "option_name": "_options_blog_cols",
+            "option_value": "field_666b9ec02ef63",
+            "autoload": "no"
+        },
+        {
+            "option_id": "576",
+            "option_name": "_options_blog_excerpt",
+            "option_value": "field_5b81b7ca30cba",
+            "autoload": "no"
+        },
+        {
+            "option_id": "577",
+            "option_name": "_options_blog_excerpt_full",
+            "option_value": "field_661f09aec644e",
+            "autoload": "no"
+        },
+        {
+            "option_id": "578",
+            "option_name": "_options_blog_featured_img",
+            "option_value": "field_5b81b84430cbb",
+            "autoload": "no"
+        },
+        {
+            "option_id": "579",
+            "option_name": "_options_blog_grid_gradient",
+            "option_value": "field_65ca7b8a0b989",
+            "autoload": "no"
+        },
+        {
+            "option_id": "580",
+            "option_name": "_options_blog_grid_skin",
+            "option_value": "field_65ca7cfe0b98a",
+            "autoload": "no"
+        },
+        {
+            "option_id": "14878",
+            "option_name": "_options_blog_layout",
+            "option_value": "field_69d334fb60c52",
+            "autoload": "off"
+        },
+        {
+            "option_id": "581",
+            "option_name": "_options_blog_post_subtitle",
+            "option_value": "field_5beb2c5cda438",
+            "autoload": "no"
+        },
+        {
+            "option_id": "582",
+            "option_name": "_options_blog_related",
+            "option_value": "field_640b3ca9da52e",
+            "autoload": "no"
+        },
+        {
+            "option_id": "583",
+            "option_name": "_options_blog_subtitle",
+            "option_value": "field_5b81b67430cb8",
+            "autoload": "no"
+        },
+        {
+            "option_id": "584",
+            "option_name": "_options_cart_disable",
+            "option_value": "field_63f628564fb79",
+            "autoload": "no"
+        },
+        {
+            "option_id": "585",
+            "option_name": "_options_custom_css",
+            "option_value": "field_5b75d8a199a5b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2381",
+            "option_name": "_options_custom_fonts",
+            "option_value": "field_69af2334e55be",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2524",
+            "option_name": "_options_custom_fonts_0_font_name",
+            "option_value": "field_69af2432e55c1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2526",
+            "option_name": "_options_custom_fonts_0_font_weight",
+            "option_value": "field_69af2579e55c3",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2522",
+            "option_name": "_options_custom_fonts_0_upload_font",
+            "option_value": "field_69af271dc2a47",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2518",
+            "option_name": "_options_custom_fonts_0_upload_font_0_font_file",
+            "option_value": "field_69af2352e55bf",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2520",
+            "option_name": "_options_custom_fonts_0_upload_font_0_font_format",
+            "option_value": "field_69af2457e55c2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3467",
+            "option_name": "_options_custom_fonts_0_upload_font_1_font_file",
+            "option_value": "field_69af2352e55bf",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3469",
+            "option_name": "_options_custom_fonts_0_upload_font_1_font_format",
+            "option_value": "field_69af2457e55c2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "586",
+            "option_name": "_options_custom_js",
+            "option_value": "field_5b75d8b999a5c",
+            "autoload": "no"
+        },
+        {
+            "option_id": "587",
+            "option_name": "_options_disable_api",
+            "option_value": "field_5daa2f6aa80b9",
+            "autoload": "no"
+        },
+        {
+            "option_id": "588",
+            "option_name": "_options_fa_version",
+            "option_value": "field_61b8f0f4e054f",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2271",
+            "option_name": "_options_font_file",
+            "option_value": "field_69af0d79516ad",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2269",
+            "option_name": "_options_font_type",
+            "option_value": "field_69af0d87516ae",
+            "autoload": "off"
+        },
+        {
+            "option_id": "589",
+            "option_name": "_options_footer_bgcolor",
+            "option_value": "field_63fcbf7630500",
+            "autoload": "no"
+        },
+        {
+            "option_id": "590",
+            "option_name": "_options_footer_content",
+            "option_value": "field_63fcbf38304ff",
+            "autoload": "no"
+        },
+        {
+            "option_id": "591",
+            "option_name": "_options_hamburger_enabled",
+            "option_value": "field_65ccedd51cd2f",
+            "autoload": "no"
+        },
+        {
+            "option_id": "592",
+            "option_name": "_options_heading_color",
+            "option_value": "field_5b68d5d8665da",
+            "autoload": "no"
+        },
+        {
+            "option_id": "593",
+            "option_name": "_options_heading_color_dark",
+            "option_value": "field_640f43c06f019",
+            "autoload": "no"
+        },
+        {
+            "option_id": "594",
+            "option_name": "_options_heading_font_family",
+            "option_value": "field_5b68cfc4906fc",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2273",
+            "option_name": "_options_heading_font_family_custom",
+            "option_value": "field_69af0e31516af",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2300",
+            "option_name": "_options_heading_font_file",
+            "option_value": "field_69af0d79516ad",
+            "autoload": "off"
+        },
+        {
+            "option_id": "595",
+            "option_name": "_options_heading_font_line",
+            "option_value": "field_63fa49a30773f",
+            "autoload": "no"
+        },
+        {
+            "option_id": "596",
+            "option_name": "_options_heading_font_size",
+            "option_value": "field_5b68d2bdef00b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2298",
+            "option_name": "_options_heading_font_type",
+            "option_value": "field_69af0d87516ae",
+            "autoload": "off"
+        },
+        {
+            "option_id": "597",
+            "option_name": "_options_heading_font_weight",
+            "option_value": "field_62cf024555970",
+            "autoload": "no"
+        },
+        {
+            "option_id": "598",
+            "option_name": "_options_heading_let_color",
+            "option_value": "field_63fcaf959e2f4",
+            "autoload": "no"
+        },
+        {
+            "option_id": "599",
+            "option_name": "_options_heading_let_color_dark",
+            "option_value": "field_640f43d36f01b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "600",
+            "option_name": "_options_icons_type",
+            "option_value": "field_62c68ce508bf1",
+            "autoload": "no"
+        },
+        {
+            "option_id": "601",
+            "option_name": "_options_layout_type",
+            "option_value": "field_62c5d3f21dabc",
+            "autoload": "no"
+        },
+        {
+            "option_id": "27909",
+            "option_name": "_options_menu_color",
+            "option_value": "field_69f131e7145e2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27911",
+            "option_name": "_options_menu_color_dark",
+            "option_value": "field_69f132aa145e4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "602",
+            "option_name": "_options_menu_icon_size",
+            "option_value": "field_65a1bef4156b4",
+            "autoload": "no"
+        },
+        {
+            "option_id": "603",
+            "option_name": "_options_menu_type",
+            "option_value": "field_62c5ef95e5178",
+            "autoload": "no"
+        },
+        {
+            "option_id": "604",
+            "option_name": "_options_mobile_vcard",
+            "option_value": "field_5bec8b62d390d",
+            "autoload": "no"
+        },
+        {
+            "option_id": "605",
+            "option_name": "_options_onepage",
+            "option_value": "field_5bc9149ea45bf",
+            "autoload": "no"
+        },
+        {
+            "option_id": "606",
+            "option_name": "_options_p404_content",
+            "option_value": "field_5d0ea7aed4e7b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "607",
+            "option_name": "_options_popup_btn_target",
+            "option_value": "field_65cb90e34bab6",
+            "autoload": "no"
+        },
+        {
+            "option_id": "608",
+            "option_name": "_options_popup_elementor",
+            "option_value": "field_62c95d4e0b545",
+            "autoload": "no"
+        },
+        {
+            "option_id": "7701",
+            "option_name": "_options_portfolio_featured",
+            "option_value": "field_69c04b19d25e1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "11802",
+            "option_name": "_options_portfolio_grid",
+            "option_value": "field_69cd9510c7e70",
+            "autoload": "off"
+        },
+        {
+            "option_id": "11804",
+            "option_name": "_options_portfolio_grid_skin",
+            "option_value": "field_69cd9513c7e71",
+            "autoload": "off"
+        },
+        {
+            "option_id": "609",
+            "option_name": "_options_portfolio_icons",
+            "option_value": "field_65ca2843aa435",
+            "autoload": "no"
+        },
+        {
+            "option_id": "13845",
+            "option_name": "_options_portfolio_layout",
+            "option_value": "field_69d2107b1d70d",
+            "autoload": "off"
+        },
+        {
+            "option_id": "610",
+            "option_name": "_options_portfolio_qv",
+            "option_value": "field_5c9b5ace134ea",
+            "autoload": "no"
+        },
+        {
+            "option_id": "611",
+            "option_name": "_options_portfolio_single",
+            "option_value": "field_5bee34ca48ef0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "612",
+            "option_name": "_options_preloader_bgcolor",
+            "option_value": "field_62c954da257f7",
+            "autoload": "no"
+        },
+        {
+            "option_id": "613",
+            "option_name": "_options_preloader_bgcolor_d",
+            "option_value": "field_6660d5c3e22d0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "614",
+            "option_name": "_options_preloader_hide",
+            "option_value": "field_5daa11c0673ad",
+            "autoload": "no"
+        },
+        {
+            "option_id": "615",
+            "option_name": "_options_preloader_text",
+            "option_value": "field_664d8c1661b52",
+            "autoload": "no"
+        },
+        {
+            "option_id": "616",
+            "option_name": "_options_preloader_type",
+            "option_value": "field_5daa19a3673ae",
+            "autoload": "no"
+        },
+        {
+            "option_id": "3801",
+            "option_name": "_options_profile_btn_bg_color",
+            "option_value": "field_676803d8614cb",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1367",
+            "option_name": "_options_profile_btn_color",
+            "option_value": "field_67680393614ca",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1369",
+            "option_name": "_options_profile_btn_color_dark",
+            "option_value": "field_69ad1ff722ae7",
+            "autoload": "off"
+        },
+        {
+            "option_id": "617",
+            "option_name": "_options_profile_btn_font_letter",
+            "option_value": "field_665cfb225a5d7",
+            "autoload": "no"
+        },
+        {
+            "option_id": "618",
+            "option_name": "_options_profile_btn_font_size",
+            "option_value": "field_665cfb105a5d5",
+            "autoload": "no"
+        },
+        {
+            "option_id": "619",
+            "option_name": "_options_profile_btn_font_transform",
+            "option_value": "field_665cfb1b5a5d6",
+            "autoload": "no"
+        },
+        {
+            "option_id": "620",
+            "option_name": "_options_profile_btn_font_weight",
+            "option_value": "field_665cfb015a5d4",
+            "autoload": "no"
+        },
+        {
+            "option_id": "621",
+            "option_name": "_options_profile_color",
+            "option_value": "field_6647ac429a8f3",
+            "autoload": "no"
+        },
+        {
+            "option_id": "622",
+            "option_name": "_options_profile_color_dark",
+            "option_value": "field_6647ac5f9a8f4",
+            "autoload": "no"
+        },
+        {
+            "option_id": "830",
+            "option_name": "_options_profile_subtitle_color",
+            "option_value": "field_67687721c5ffa",
+            "autoload": "off"
+        },
+        {
+            "option_id": "834",
+            "option_name": "_options_profile_subtitle_color_dark",
+            "option_value": "field_67687751c5ffb",
+            "autoload": "off"
+        },
+        {
+            "option_id": "623",
+            "option_name": "_options_ryan_cursor",
+            "option_value": "field_62c952ff2f02a",
+            "autoload": "no"
+        },
+        {
+            "option_id": "624",
+            "option_name": "_options_scroll_type",
+            "option_value": "field_663d04af4a79b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "25783",
+            "option_name": "_options_sidebar_btn_logo",
+            "option_value": "field_69b3f0e7bd4e7",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3674",
+            "option_name": "_options_sidebar_btn_text",
+            "option_value": "field_69b3f0e7bd4e7",
+            "autoload": "off"
+        },
+        {
+            "option_id": "17685",
+            "option_name": "_options_sidebar_btn_url",
+            "option_value": "field_69d8b2e2f9b29",
+            "autoload": "off"
+        },
+        {
+            "option_id": "625",
+            "option_name": "_options_sidebar_disable",
+            "option_value": "field_5b74a0eb27c4c",
+            "autoload": "no"
+        },
+        {
+            "option_id": "17683",
+            "option_name": "_options_sidebar_disable_copy",
+            "option_value": "field_69d8b2abf9b28",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25781",
+            "option_name": "_options_sidebar_disable_popup",
+            "option_value": "field_69d8b2abf9b28",
+            "autoload": "off"
+        },
+        {
+            "option_id": "626",
+            "option_name": "_options_simple_vcard",
+            "option_value": "field_5cb0c69578340",
+            "autoload": "no"
+        },
+        {
+            "option_id": "832",
+            "option_name": "_options_social_color",
+            "option_value": "field_6767fc31c0db1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "836",
+            "option_name": "_options_social_color_dark",
+            "option_value": "field_6767fcd9c0db2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "627",
+            "option_name": "_options_social_share",
+            "option_value": "field_5c9b53c33fe16",
+            "autoload": "no"
+        },
+        {
+            "option_id": "628",
+            "option_name": "_options_social_size",
+            "option_value": "field_62c6bf5a021df",
+            "autoload": "no"
+        },
+        {
+            "option_id": "629",
+            "option_name": "_options_sticky_menu",
+            "option_value": "field_5bc924b819f83",
+            "autoload": "no"
+        },
+        {
+            "option_id": "630",
+            "option_name": "_options_subtitles_font_letter",
+            "option_value": "field_663cd248def9d",
+            "autoload": "no"
+        },
+        {
+            "option_id": "631",
+            "option_name": "_options_subtitles_font_size",
+            "option_value": "field_62c6bf13021de",
+            "autoload": "no"
+        },
+        {
+            "option_id": "632",
+            "option_name": "_options_subtitles_font_transform",
+            "option_value": "field_663671a71cc1c",
+            "autoload": "no"
+        },
+        {
+            "option_id": "633",
+            "option_name": "_options_subtitles_font_weight",
+            "option_value": "field_63fa43d7db8f9",
+            "autoload": "no"
+        },
+        {
+            "option_id": "634",
+            "option_name": "_options_switcher_ui",
+            "option_value": "field_63f628094fb78",
+            "autoload": "no"
+        },
+        {
+            "option_id": "635",
+            "option_name": "_options_text_color",
+            "option_value": "field_5b68d617665db",
+            "autoload": "no"
+        },
+        {
+            "option_id": "636",
+            "option_name": "_options_text_color_dark",
+            "option_value": "field_640f43cf6f01a",
+            "autoload": "no"
+        },
+        {
+            "option_id": "637",
+            "option_name": "_options_text_font_family",
+            "option_value": "field_5b68d188906fd",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2513",
+            "option_name": "_options_text_font_family_custom",
+            "option_value": "field_69af392ae3823",
+            "autoload": "off"
+        },
+        {
+            "option_id": "638",
+            "option_name": "_options_text_font_line",
+            "option_value": "field_63fa49de07740",
+            "autoload": "no"
+        },
+        {
+            "option_id": "639",
+            "option_name": "_options_text_font_size",
+            "option_value": "field_5b68d31eef00c",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2501",
+            "option_name": "_options_text_font_type",
+            "option_value": "field_69af3e5c542a0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "640",
+            "option_name": "_options_text_font_weight",
+            "option_value": "field_63fa436bdb8f8",
+            "autoload": "no"
+        },
+        {
+            "option_id": "641",
+            "option_name": "_options_theme_animation",
+            "option_value": "field_5beb571f79fae",
+            "autoload": "no"
+        },
+        {
+            "option_id": "642",
+            "option_name": "_options_theme_bg",
+            "option_value": "field_5beb5d2d9bb11",
+            "autoload": "no"
+        },
+        {
+            "option_id": "8563",
+            "option_name": "_options_theme_bg_abstract_three_bgcolor",
+            "option_value": "field_65b6dcadc59ca",
+            "autoload": "off"
+        },
+        {
+            "option_id": "8565",
+            "option_name": "_options_theme_bg_abstract_three_bgcolor_d",
+            "option_value": "field_65b6dcd1c59cb",
+            "autoload": "off"
+        },
+        {
+            "option_id": "8561",
+            "option_name": "_options_theme_bg_abstract_three_color",
+            "option_value": "field_65b6dc95c59c9",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22526",
+            "option_name": "_options_theme_bg_blured_bgcolor",
+            "option_value": "field_62c88ad4e3344",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22534",
+            "option_name": "_options_theme_bg_blured_bgcolor_dark",
+            "option_value": "field_6482fe57908df",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22528",
+            "option_name": "_options_theme_bg_blured_figure_color1",
+            "option_value": "field_62c88b0ee3345",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22536",
+            "option_name": "_options_theme_bg_blured_figure_color1_dark",
+            "option_value": "field_6482fe5c908e0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22530",
+            "option_name": "_options_theme_bg_blured_figure_color2",
+            "option_value": "field_62c88b31e3346",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22538",
+            "option_name": "_options_theme_bg_blured_figure_color2_dark",
+            "option_value": "field_6482fe63908e1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22532",
+            "option_name": "_options_theme_bg_blured_figure_color3",
+            "option_value": "field_62c88b33e3347",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22540",
+            "option_name": "_options_theme_bg_blured_figure_color3_dark",
+            "option_value": "field_6482fe68908e2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24535",
+            "option_name": "_options_theme_bg_boxes_bgcolor",
+            "option_value": "field_62c8ad9ed6bed",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24539",
+            "option_name": "_options_theme_bg_boxes_bgcolor_dark",
+            "option_value": "field_64836d673b593",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24537",
+            "option_name": "_options_theme_bg_boxes_color",
+            "option_value": "field_62c8adc2d6bee",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24541",
+            "option_name": "_options_theme_bg_boxes_color_dark",
+            "option_value": "field_64836d933b594",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1266",
+            "option_name": "_options_theme_bg_color",
+            "option_value": "field_5beb6bbf11c8b",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1268",
+            "option_name": "_options_theme_bg_color_dark",
+            "option_value": "field_62c80d27f9f88",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3828",
+            "option_name": "_options_theme_bg_cyber_bgcolor",
+            "option_value": "field_62c8a462f0968",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3832",
+            "option_name": "_options_theme_bg_cyber_bgcolor_dark",
+            "option_value": "field_648300c810435",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3830",
+            "option_name": "_options_theme_bg_cyber_linecolor",
+            "option_value": "field_62c8a48ef0969",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3834",
+            "option_name": "_options_theme_bg_cyber_linecolor_dark",
+            "option_value": "field_648301ec7310f",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1462",
+            "option_name": "_options_theme_bg_cybergrid_color1",
+            "option_value": "field_6481f89cf8b20",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1470",
+            "option_name": "_options_theme_bg_cybergrid_color1_dark",
+            "option_value": "field_6481f90cf8b21",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1464",
+            "option_name": "_options_theme_bg_cybergrid_color2",
+            "option_value": "field_6481f934f8b23",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1472",
+            "option_name": "_options_theme_bg_cybergrid_color2_dark",
+            "option_value": "field_6481f926f8b22",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1466",
+            "option_name": "_options_theme_bg_cybergrid_color3",
+            "option_value": "field_6482221a552bb",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1474",
+            "option_name": "_options_theme_bg_cybergrid_color3_dark",
+            "option_value": "field_6482222e552bc",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1468",
+            "option_name": "_options_theme_bg_cybergrid_color4",
+            "option_value": "field_648218eb29f35",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1476",
+            "option_name": "_options_theme_bg_cybergrid_color4_dark",
+            "option_value": "field_648218f029f36",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1478",
+            "option_name": "_options_theme_bg_cybergrid_color5_dark",
+            "option_value": "field_648221ae552b9",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22848",
+            "option_name": "_options_theme_bg_cybergrid_three_color1",
+            "option_value": "field_69e558f9f08b8",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22850",
+            "option_name": "_options_theme_bg_cybergrid_three_color1_dark",
+            "option_value": "field_69e5582bf08b7",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1444",
+            "option_name": "_options_theme_bg_cybergrid_two_color_lines",
+            "option_value": "field_66a80a26edf27",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1450",
+            "option_name": "_options_theme_bg_cybergrid_two_color_lines_dark",
+            "option_value": "field_66a900003d35c",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1440",
+            "option_name": "_options_theme_bg_cybergrid_two_color1",
+            "option_value": "field_66a80a64edf2e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1446",
+            "option_name": "_options_theme_bg_cybergrid_two_color1_dark",
+            "option_value": "field_66a80a3dedf2a",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1442",
+            "option_name": "_options_theme_bg_cybergrid_two_color2",
+            "option_value": "field_66a80a5dedf2d",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1448",
+            "option_name": "_options_theme_bg_cybergrid_two_color2_dark",
+            "option_value": "field_66a80a34edf29",
+            "autoload": "off"
+        },
+        {
+            "option_id": "15178",
+            "option_name": "_options_theme_bg_digital_bgcolor",
+            "option_value": "field_63ff803b14512",
+            "autoload": "off"
+        },
+        {
+            "option_id": "15180",
+            "option_name": "_options_theme_bg_digital_bgcolor_dark",
+            "option_value": "field_648702f7259dd",
+            "autoload": "off"
+        },
+        {
+            "option_id": "15182",
+            "option_name": "_options_theme_bg_digital_color",
+            "option_value": "field_64870328259df",
+            "autoload": "off"
+        },
+        {
+            "option_id": "5953",
+            "option_name": "_options_theme_bg_image",
+            "option_value": "field_5beb557079fac",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3837",
+            "option_name": "_options_theme_bg_matrix_bgcolor",
+            "option_value": "field_62c8ad7ed7bed",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3841",
+            "option_name": "_options_theme_bg_matrix_bgcolor_dark",
+            "option_value": "field_6483700ed6c43",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3839",
+            "option_name": "_options_theme_bg_matrix_color",
+            "option_value": "field_62c8adc7d7bee",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3843",
+            "option_name": "_options_theme_bg_matrix_color_dark",
+            "option_value": "field_6483702dd6c44",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22555",
+            "option_name": "_options_theme_bg_ocean_color",
+            "option_value": "field_63fd378effddd",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22559",
+            "option_name": "_options_theme_bg_ocean_color_dark",
+            "option_value": "field_6486fe0eb8fed",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22557",
+            "option_name": "_options_theme_bg_ocean_color2",
+            "option_value": "field_63fd37acffdde",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22561",
+            "option_name": "_options_theme_bg_ocean_color2_dark",
+            "option_value": "field_6486fe10b8fee",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22544",
+            "option_name": "_options_theme_bg_perspective_color1",
+            "option_value": "field_62c886626f3ae",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22548",
+            "option_name": "_options_theme_bg_perspective_color1_dark",
+            "option_value": "field_6482fc944fc71",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22546",
+            "option_name": "_options_theme_bg_perspective_color2",
+            "option_value": "field_62c886806f3af",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22550",
+            "option_name": "_options_theme_bg_perspective_color2_dark",
+            "option_value": "field_6482fc914fc70",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24926",
+            "option_name": "_options_theme_bg_planet_bgcolor",
+            "option_value": "field_69eb041c1cae1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24928",
+            "option_name": "_options_theme_bg_planet_bgcolor_d",
+            "option_value": "field_69eb044c1cae2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27278",
+            "option_name": "_options_theme_bg_planet_bgcolor2",
+            "option_value": "field_69efd52696628",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27280",
+            "option_name": "_options_theme_bg_planet_bgcolor2_d",
+            "option_value": "field_69efd53596629",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24930",
+            "option_name": "_options_theme_bg_planet_color",
+            "option_value": "field_69eb037e1cadf",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24932",
+            "option_name": "_options_theme_bg_planet_lines_color",
+            "option_value": "field_69eb03ec1cae0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24691",
+            "option_name": "_options_theme_bg_tetris_color",
+            "option_value": "field_62c833b9fe52b",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24693",
+            "option_name": "_options_theme_bg_tetris_color_dark",
+            "option_value": "field_6482f8be058f2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24695",
+            "option_name": "_options_theme_bg_tetris_color1",
+            "option_value": "field_62c83418fe52c",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24697",
+            "option_name": "_options_theme_bg_tetris_color2",
+            "option_value": "field_62c83e1ffe52d",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24699",
+            "option_name": "_options_theme_bg_tetris_color3",
+            "option_value": "field_62c83e36fe52e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "643",
+            "option_name": "_options_theme_bg_type",
+            "option_value": "field_5beb53bf79fa8",
+            "autoload": "no"
+        },
+        {
+            "option_id": "25825",
+            "option_name": "_options_theme_bg_vaporwave_bgcolor",
+            "option_value": "field_69eb075cc761d",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25827",
+            "option_name": "_options_theme_bg_vaporwave_bgcolor_d",
+            "option_value": "field_69eb0763c761e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25829",
+            "option_name": "_options_theme_bg_vaporwave_color1",
+            "option_value": "field_69eb076ac761f",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25831",
+            "option_name": "_options_theme_bg_vaporwave_color2",
+            "option_value": "field_69eb076fc7620",
+            "autoload": "off"
+        },
+        {
+            "option_id": "644",
+            "option_name": "_options_theme_bg_video_bg",
+            "option_value": "field_66452650290aa",
+            "autoload": "no"
+        },
+        {
+            "option_id": "645",
+            "option_name": "_options_theme_bg_video_bg_d",
+            "option_value": "field_66452518290a9",
+            "autoload": "no"
+        },
+        {
+            "option_id": "24505",
+            "option_name": "_options_theme_bg_waves_bgcolor",
+            "option_value": "field_62c8aae67fe94",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24511",
+            "option_name": "_options_theme_bg_waves_bgcolor_dark",
+            "option_value": "field_648348f0ab0c1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24507",
+            "option_name": "_options_theme_bg_waves_color1",
+            "option_value": "field_62c8ab2c7fe95",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24513",
+            "option_name": "_options_theme_bg_waves_color1_dark",
+            "option_value": "field_648348f4ab0c2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24509",
+            "option_name": "_options_theme_bg_waves_color2",
+            "option_value": "field_62c8ab837fe96",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24515",
+            "option_name": "_options_theme_bg_waves_color2_dark",
+            "option_value": "field_648348f8ab0c3",
+            "autoload": "off"
+        },
+        {
+            "option_id": "646",
+            "option_name": "_options_theme_color",
+            "option_value": "field_5b68d509665d9",
+            "autoload": "no"
+        },
+        {
+            "option_id": "647",
+            "option_name": "_options_theme_container_height",
+            "option_value": "field_65958bb54e41c",
+            "autoload": "no"
+        },
+        {
+            "option_id": "648",
+            "option_name": "_options_theme_container_width",
+            "option_value": "field_65281a1032732",
+            "autoload": "no"
+        },
+        {
+            "option_id": "649",
+            "option_name": "_options_theme_style",
+            "option_value": "field_5bf6a3372280a",
+            "autoload": "no"
+        },
+        {
+            "option_id": "650",
+            "option_name": "_options_theme_type",
+            "option_value": "field_647f7531afa86",
+            "autoload": "no"
+        },
+        {
+            "option_id": "651",
+            "option_name": "_options_theme_type_size",
+            "option_value": "field_64885d89ff28f",
+            "autoload": "no"
+        },
+        {
+            "option_id": "652",
+            "option_name": "_options_theme_ui",
+            "option_value": "field_5bf64250c9820",
+            "autoload": "no"
+        },
+        {
+            "option_id": "653",
+            "option_name": "_options_theme_ui_dark",
+            "option_value": "field_62c81635a38a6",
+            "autoload": "no"
+        },
+        {
+            "option_id": "654",
+            "option_name": "_options_theme_ui_light",
+            "option_value": "field_62c81607a38a5",
+            "autoload": "no"
+        },
+        {
+            "option_id": "655",
+            "option_name": "_options_title_font_letter",
+            "option_value": "field_663cd485def9e",
+            "autoload": "no"
+        },
+        {
+            "option_id": "656",
+            "option_name": "_options_title_font_size",
+            "option_value": "field_62c6be9f021dd",
+            "autoload": "no"
+        },
+        {
+            "option_id": "657",
+            "option_name": "_options_title_font_transform",
+            "option_value": "field_663674051cc1d",
+            "autoload": "no"
+        },
+        {
+            "option_id": "658",
+            "option_name": "_options_title_font_weight",
+            "option_value": "field_62cf02205596f",
+            "autoload": "no"
+        },
+        {
+            "option_id": "659",
+            "option_name": "_options_titles_circles",
+            "option_value": "field_63ffb9908ee0a",
+            "autoload": "no"
+        },
+        {
+            "option_id": "660",
+            "option_name": "_options_vcard_bg",
+            "option_value": "field_5bb0d92348dd3",
+            "autoload": "no"
+        },
+        {
+            "option_id": "3795",
+            "option_name": "_options_vcard_bg_blur",
+            "option_value": "field_65b99fb299da2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1533",
+            "option_name": "_options_vcard_bg_images",
+            "option_value": "field_62c800d414db3",
+            "autoload": "off"
+        },
+        {
+            "option_id": "9784",
+            "option_name": "_options_vcard_bg_light",
+            "option_value": "field_69c87a3e75497",
+            "autoload": "off"
+        },
+        {
+            "option_id": "661",
+            "option_name": "_options_vcard_bg_type",
+            "option_value": "field_5e91db8845899",
+            "autoload": "no"
+        },
+        {
+            "option_id": "662",
+            "option_name": "_options_vcard_bts",
+            "option_value": "field_5bb0ebd1519a0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "663",
+            "option_name": "_options_vcard_bts_0_icon",
+            "option_value": "field_5bb10b833eace",
+            "autoload": "no"
+        },
+        {
+            "option_id": "664",
+            "option_name": "_options_vcard_bts_0_text",
+            "option_value": "field_5bb10b753eacd",
+            "autoload": "no"
+        },
+        {
+            "option_id": "665",
+            "option_name": "_options_vcard_bts_0_url",
+            "option_value": "field_5bb10b923eacf",
+            "autoload": "no"
+        },
+        {
+            "option_id": "666",
+            "option_name": "_options_vcard_bts_1_icon",
+            "option_value": "field_5bb10b833eace",
+            "autoload": "no"
+        },
+        {
+            "option_id": "667",
+            "option_name": "_options_vcard_bts_1_text",
+            "option_value": "field_5bb10b753eacd",
+            "autoload": "no"
+        },
+        {
+            "option_id": "668",
+            "option_name": "_options_vcard_bts_1_url",
+            "option_value": "field_5bb10b923eacf",
+            "autoload": "no"
+        },
+        {
+            "option_id": "669",
+            "option_name": "_options_vcard_bts_glitch",
+            "option_value": "field_647f6ca63cc10",
+            "autoload": "no"
+        },
+        {
+            "option_id": "670",
+            "option_name": "_options_vcard_bts_style",
+            "option_value": "field_62c69117d46e0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "1854",
+            "option_name": "_options_vcard_description",
+            "option_value": "field_69ae3df95f00a",
+            "autoload": "off"
+        },
+        {
+            "option_id": "671",
+            "option_name": "_options_vcard_img_layout",
+            "option_value": "field_62c5bfc693f1b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "672",
+            "option_name": "_options_vcard_layout",
+            "option_value": "field_647f64b5c41e9",
+            "autoload": "no"
+        },
+        {
+            "option_id": "673",
+            "option_name": "_options_vcard_photo",
+            "option_value": "field_5bb0de38020c0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "674",
+            "option_name": "_options_vcard_photo_radius",
+            "option_value": "field_62d335511f38b",
+            "autoload": "no"
+        },
+        {
+            "option_id": "675",
+            "option_name": "_options_vcard_photo_size",
+            "option_value": "field_65cb6addaa284",
+            "autoload": "no"
+        },
+        {
+            "option_id": "676",
+            "option_name": "_options_vcard_social",
+            "option_value": "field_5bb0de8264445",
+            "autoload": "no"
+        },
+        {
+            "option_id": "677",
+            "option_name": "_options_vcard_social_0_icon",
+            "option_value": "field_5bb0de9a64446",
+            "autoload": "no"
+        },
+        {
+            "option_id": "678",
+            "option_name": "_options_vcard_social_0_url",
+            "option_value": "field_5bb0dec864447",
+            "autoload": "no"
+        },
+        {
+            "option_id": "679",
+            "option_name": "_options_vcard_social_1_icon",
+            "option_value": "field_5bb0de9a64446",
+            "autoload": "no"
+        },
+        {
+            "option_id": "680",
+            "option_name": "_options_vcard_social_1_url",
+            "option_value": "field_5bb0dec864447",
+            "autoload": "no"
+        },
+        {
+            "option_id": "681",
+            "option_name": "_options_vcard_social_2_icon",
+            "option_value": "field_5bb0de9a64446",
+            "autoload": "no"
+        },
+        {
+            "option_id": "682",
+            "option_name": "_options_vcard_social_2_url",
+            "option_value": "field_5bb0dec864447",
+            "autoload": "no"
+        },
+        {
+            "option_id": "683",
+            "option_name": "_options_vcard_social_3_icon",
+            "option_value": "field_5bb0de9a64446",
+            "autoload": "no"
+        },
+        {
+            "option_id": "684",
+            "option_name": "_options_vcard_social_3_url",
+            "option_value": "field_5bb0dec864447",
+            "autoload": "no"
+        },
+        {
+            "option_id": "685",
+            "option_name": "_options_vcard_social_style",
+            "option_value": "field_663a1cb4bf8d8",
+            "autoload": "no"
+        },
+        {
+            "option_id": "686",
+            "option_name": "_options_vcard_subtitle",
+            "option_value": "field_5bb0de7364444",
+            "autoload": "no"
+        },
+        {
+            "option_id": "687",
+            "option_name": "_options_vcard_subtitle_cursor",
+            "option_value": "field_65afe55e2b63d",
+            "autoload": "no"
+        },
+        {
+            "option_id": "688",
+            "option_name": "_options_vcard_subtitle_glitch",
+            "option_value": "field_647f6c483cc0f",
+            "autoload": "no"
+        },
+        {
+            "option_id": "689",
+            "option_name": "_options_vcard_subtitle_pos",
+            "option_value": "field_663a223f55581",
+            "autoload": "no"
+        },
+        {
+            "option_id": "690",
+            "option_name": "_options_vcard_subtitle_type",
+            "option_value": "field_5bf25dce1fc31",
+            "autoload": "no"
+        },
+        {
+            "option_id": "691",
+            "option_name": "_options_vcard_subtitles",
+            "option_value": "field_5bf25e291fc33",
+            "autoload": "no"
+        },
+        {
+            "option_id": "692",
+            "option_name": "_options_vcard_subtitles_0_text",
+            "option_value": "field_5bf25e451fc34",
+            "autoload": "no"
+        },
+        {
+            "option_id": "693",
+            "option_name": "_options_vcard_subtitles_1_text",
+            "option_value": "field_5bf25e451fc34",
+            "autoload": "no"
+        },
+        {
+            "option_id": "694",
+            "option_name": "_options_vcard_subtitles_2_text",
+            "option_value": "field_5bf25e451fc34",
+            "autoload": "no"
+        },
+        {
+            "option_id": "696",
+            "option_name": "_options_vcard_title",
+            "option_value": "field_5bb0de5464443",
+            "autoload": "no"
+        },
+        {
+            "option_id": "697",
+            "option_name": "options_blog_categories",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "698",
+            "option_name": "options_blog_cols",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "699",
+            "option_name": "options_blog_excerpt",
+            "option_value": "1",
+            "autoload": "no"
+        },
+        {
+            "option_id": "700",
+            "option_name": "options_blog_excerpt_full",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "701",
+            "option_name": "options_blog_featured_img",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "702",
+            "option_name": "options_blog_grid_gradient",
+            "option_value": "1",
+            "autoload": "no"
+        },
+        {
+            "option_id": "703",
+            "option_name": "options_blog_grid_skin",
+            "option_value": "4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "14877",
+            "option_name": "options_blog_layout",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "704",
+            "option_name": "options_blog_post_subtitle",
+            "option_value": "Blog Post",
+            "autoload": "no"
+        },
+        {
+            "option_id": "705",
+            "option_name": "options_blog_related",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "706",
+            "option_name": "options_blog_subtitle",
+            "option_value": "Latest Posts",
+            "autoload": "no"
+        },
+        {
+            "option_id": "707",
+            "option_name": "options_cart_disable",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "708",
+            "option_name": "options_custom_css",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2380",
+            "option_name": "options_custom_fonts",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2523",
+            "option_name": "options_custom_fonts_0_font_name",
+            "option_value": "Clesmont",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2525",
+            "option_name": "options_custom_fonts_0_font_weight",
+            "option_value": "400",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2521",
+            "option_name": "options_custom_fonts_0_upload_font",
+            "option_value": "2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2517",
+            "option_name": "options_custom_fonts_0_upload_font_0_font_file",
+            "option_value": "2423",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2519",
+            "option_name": "options_custom_fonts_0_upload_font_0_font_format",
+            "option_value": "truetype",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3466",
+            "option_name": "options_custom_fonts_0_upload_font_1_font_file",
+            "option_value": "2990",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3468",
+            "option_name": "options_custom_fonts_0_upload_font_1_font_format",
+            "option_value": "opentype",
+            "autoload": "off"
+        },
+        {
+            "option_id": "709",
+            "option_name": "options_custom_js",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "710",
+            "option_name": "options_disable_api",
+            "option_value": "1",
+            "autoload": "no"
+        },
+        {
+            "option_id": "711",
+            "option_name": "options_fa_version",
+            "option_value": "1",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2270",
+            "option_name": "options_font_file",
+            "option_value": "2423",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2268",
+            "option_name": "options_font_type",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "712",
+            "option_name": "options_footer_bgcolor",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "713",
+            "option_name": "options_footer_content",
+            "option_value": "© 2026 RyanCV is Proudly Powered by <a href=\"https://bslthemes.com\" target=\"_blank\" rel=\"noopener\">bslthemes</a>",
+            "autoload": "off"
+        },
+        {
+            "option_id": "714",
+            "option_name": "options_hamburger_enabled",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "715",
+            "option_name": "options_heading_color",
+            "option_value": "#323232",
+            "autoload": "off"
+        },
+        {
+            "option_id": "716",
+            "option_name": "options_heading_color_dark",
+            "option_value": "#e0e0e0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "717",
+            "option_name": "options_heading_font_family",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2272",
+            "option_name": "options_heading_font_family_custom",
+            "option_value": "Clesmont",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2299",
+            "option_name": "options_heading_font_file",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "718",
+            "option_name": "options_heading_font_line",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "719",
+            "option_name": "options_heading_font_size",
+            "option_value": "20",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2297",
+            "option_name": "options_heading_font_type",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "720",
+            "option_name": "options_heading_font_weight",
+            "option_value": "400",
+            "autoload": "off"
+        },
+        {
+            "option_id": "721",
+            "option_name": "options_heading_let_color",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "722",
+            "option_name": "options_heading_let_color_dark",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "723",
+            "option_name": "options_icons_type",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "724",
+            "option_name": "options_layout_type",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27908",
+            "option_name": "options_menu_color",
+            "option_value": "#ffffff",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27910",
+            "option_name": "options_menu_color_dark",
+            "option_value": "#ffffff",
+            "autoload": "off"
+        },
+        {
+            "option_id": "725",
+            "option_name": "options_menu_icon_size",
+            "option_value": "18",
+            "autoload": "off"
+        },
+        {
+            "option_id": "726",
+            "option_name": "options_menu_type",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "727",
+            "option_name": "options_mobile_vcard",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "728",
+            "option_name": "options_onepage",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "729",
+            "option_name": "options_p404_content",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "730",
+            "option_name": "options_popup_btn_target",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "731",
+            "option_name": "options_popup_elementor",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "7700",
+            "option_name": "options_portfolio_featured",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "11801",
+            "option_name": "options_portfolio_grid",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "11803",
+            "option_name": "options_portfolio_grid_skin",
+            "option_value": "4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "732",
+            "option_name": "options_portfolio_icons",
+            "option_value": "1",
+            "autoload": "no"
+        },
+        {
+            "option_id": "13844",
+            "option_name": "options_portfolio_layout",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "733",
+            "option_name": "options_portfolio_qv",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "734",
+            "option_name": "options_portfolio_single",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "735",
+            "option_name": "options_preloader_bgcolor",
+            "option_value": "#c6cfd8",
+            "autoload": "no"
+        },
+        {
+            "option_id": "736",
+            "option_name": "options_preloader_bgcolor_d",
+            "option_value": "#121212",
+            "autoload": "off"
+        },
+        {
+            "option_id": "737",
+            "option_name": "options_preloader_hide",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "738",
+            "option_name": "options_preloader_text",
+            "option_value": "Loading",
+            "autoload": "no"
+        },
+        {
+            "option_id": "739",
+            "option_name": "options_preloader_type",
+            "option_value": "blurred",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3800",
+            "option_name": "options_profile_btn_bg_color",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1366",
+            "option_name": "options_profile_btn_color",
+            "option_value": "#323232",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1368",
+            "option_name": "options_profile_btn_color_dark",
+            "option_value": "#a5a5a5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "740",
+            "option_name": "options_profile_btn_font_letter",
+            "option_value": "1.5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "741",
+            "option_name": "options_profile_btn_font_size",
+            "option_value": "12",
+            "autoload": "off"
+        },
+        {
+            "option_id": "742",
+            "option_name": "options_profile_btn_font_transform",
+            "option_value": "uppercase",
+            "autoload": "off"
+        },
+        {
+            "option_id": "743",
+            "option_name": "options_profile_btn_font_weight",
+            "option_value": "600",
+            "autoload": "off"
+        },
+        {
+            "option_id": "744",
+            "option_name": "options_profile_color",
+            "option_value": "#323232",
+            "autoload": "off"
+        },
+        {
+            "option_id": "745",
+            "option_name": "options_profile_color_dark",
+            "option_value": "#e0e0e0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "829",
+            "option_name": "options_profile_subtitle_color",
+            "option_value": "#798080",
+            "autoload": "off"
+        },
+        {
+            "option_id": "833",
+            "option_name": "options_profile_subtitle_color_dark",
+            "option_value": "#a5a5a5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "746",
+            "option_name": "options_ryan_cursor",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "747",
+            "option_name": "options_scroll_type",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25782",
+            "option_name": "options_sidebar_btn_logo",
+            "option_value": "4408",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3673",
+            "option_name": "options_sidebar_btn_text",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "17684",
+            "option_name": "options_sidebar_btn_url",
+            "option_value": "/",
+            "autoload": "off"
+        },
+        {
+            "option_id": "748",
+            "option_name": "options_sidebar_disable",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "17682",
+            "option_name": "options_sidebar_disable_copy",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25780",
+            "option_name": "options_sidebar_disable_popup",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "749",
+            "option_name": "options_simple_vcard",
+            "option_value": "0",
+            "autoload": "no"
+        },
+        {
+            "option_id": "831",
+            "option_name": "options_social_color",
+            "option_value": "#474747",
+            "autoload": "off"
+        },
+        {
+            "option_id": "835",
+            "option_name": "options_social_color_dark",
+            "option_value": "#A5A5A5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "750",
+            "option_name": "options_social_share",
+            "option_value": "a:5:{i:0;s:8:\"facebook\";i:1;s:7:\"twitter\";i:2;s:8:\"linkedin\";i:3;s:6:\"reddit\";i:4;s:9:\"pinterest\";}",
+            "autoload": "no"
+        },
+        {
+            "option_id": "751",
+            "option_name": "options_social_size",
+            "option_value": "16",
+            "autoload": "off"
+        },
+        {
+            "option_id": "752",
+            "option_name": "options_sticky_menu",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "753",
+            "option_name": "options_subtitles_font_letter",
+            "option_value": "1.5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "754",
+            "option_name": "options_subtitles_font_size",
+            "option_value": "12",
+            "autoload": "off"
+        },
+        {
+            "option_id": "755",
+            "option_name": "options_subtitles_font_transform",
+            "option_value": "uppercase",
+            "autoload": "no"
+        },
+        {
+            "option_id": "756",
+            "option_name": "options_subtitles_font_weight",
+            "option_value": "700",
+            "autoload": "off"
+        },
+        {
+            "option_id": "757",
+            "option_name": "options_switcher_ui",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "758",
+            "option_name": "options_text_color",
+            "option_value": "#798080",
+            "autoload": "off"
+        },
+        {
+            "option_id": "759",
+            "option_name": "options_text_color_dark",
+            "option_value": "#a5a5a5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "760",
+            "option_name": "options_text_font_family",
+            "option_value": "Outfit",
+            "autoload": "off"
+        },
+        {
+            "option_id": "2512",
+            "option_name": "options_text_font_family_custom",
+            "option_value": "Clesmont",
+            "autoload": "off"
+        },
+        {
+            "option_id": "761",
+            "option_name": "options_text_font_line",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "762",
+            "option_name": "options_text_font_size",
+            "option_value": "14",
+            "autoload": "no"
+        },
+        {
+            "option_id": "2500",
+            "option_name": "options_text_font_type",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "763",
+            "option_name": "options_text_font_weight",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "764",
+            "option_name": "options_theme_animation",
+            "option_value": "6",
+            "autoload": "off"
+        },
+        {
+            "option_id": "765",
+            "option_name": "options_theme_bg",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "8562",
+            "option_name": "options_theme_bg_abstract_three_bgcolor",
+            "option_value": "#000000",
+            "autoload": "off"
+        },
+        {
+            "option_id": "8564",
+            "option_name": "options_theme_bg_abstract_three_bgcolor_d",
+            "option_value": "#000000",
+            "autoload": "off"
+        },
+        {
+            "option_id": "8560",
+            "option_name": "options_theme_bg_abstract_three_color",
+            "option_value": "#869195",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22525",
+            "option_name": "options_theme_bg_blured_bgcolor",
+            "option_value": "#3e1e68",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22533",
+            "option_name": "options_theme_bg_blured_bgcolor_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22527",
+            "option_name": "options_theme_bg_blured_figure_color1",
+            "option_value": "#583c87",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22535",
+            "option_name": "options_theme_bg_blured_figure_color1_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22529",
+            "option_name": "options_theme_bg_blured_figure_color2",
+            "option_value": "#ffacac",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22537",
+            "option_name": "options_theme_bg_blured_figure_color2_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22531",
+            "option_name": "options_theme_bg_blured_figure_color3",
+            "option_value": "#e45a84",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22539",
+            "option_name": "options_theme_bg_blured_figure_color3_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24534",
+            "option_name": "options_theme_bg_boxes_bgcolor",
+            "option_value": "#08be88",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24538",
+            "option_name": "options_theme_bg_boxes_bgcolor_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24536",
+            "option_name": "options_theme_bg_boxes_color",
+            "option_value": "#079e71",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24540",
+            "option_name": "options_theme_bg_boxes_color_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1265",
+            "option_name": "options_theme_bg_color",
+            "option_value": "#a0cfb9",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1267",
+            "option_name": "options_theme_bg_color_dark",
+            "option_value": "#26262d",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3827",
+            "option_name": "options_theme_bg_cyber_bgcolor",
+            "option_value": "#222222",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3831",
+            "option_name": "options_theme_bg_cyber_bgcolor_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3829",
+            "option_name": "options_theme_bg_cyber_linecolor",
+            "option_value": "#f6b846",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3833",
+            "option_name": "options_theme_bg_cyber_linecolor_dark",
+            "option_value": "#f6b846",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1461",
+            "option_name": "options_theme_bg_cybergrid_color1",
+            "option_value": "#e0e9f5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1469",
+            "option_name": "options_theme_bg_cybergrid_color1_dark",
+            "option_value": "#111112",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1463",
+            "option_name": "options_theme_bg_cybergrid_color2",
+            "option_value": "#FFFFFF",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1471",
+            "option_name": "options_theme_bg_cybergrid_color2_dark",
+            "option_value": "#2b2b2a",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1465",
+            "option_name": "options_theme_bg_cybergrid_color3",
+            "option_value": "#d8e2ef",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1473",
+            "option_name": "options_theme_bg_cybergrid_color3_dark",
+            "option_value": "#202124",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1467",
+            "option_name": "options_theme_bg_cybergrid_color4",
+            "option_value": "#92c3f4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1475",
+            "option_name": "options_theme_bg_cybergrid_color4_dark",
+            "option_value": "#202123",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1477",
+            "option_name": "options_theme_bg_cybergrid_color5_dark",
+            "option_value": "#f2e900",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22847",
+            "option_name": "options_theme_bg_cybergrid_three_color1",
+            "option_value": "#d0e1e5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22849",
+            "option_name": "options_theme_bg_cybergrid_three_color1_dark",
+            "option_value": "#121212",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1443",
+            "option_name": "options_theme_bg_cybergrid_two_color_lines",
+            "option_value": "#dba91c",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1449",
+            "option_name": "options_theme_bg_cybergrid_two_color_lines_dark",
+            "option_value": "#dba91c",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1439",
+            "option_name": "options_theme_bg_cybergrid_two_color1",
+            "option_value": "#070707",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1445",
+            "option_name": "options_theme_bg_cybergrid_two_color1_dark",
+            "option_value": "#070707",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1441",
+            "option_name": "options_theme_bg_cybergrid_two_color2",
+            "option_value": "#020103",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1447",
+            "option_name": "options_theme_bg_cybergrid_two_color2_dark",
+            "option_value": "#020103",
+            "autoload": "off"
+        },
+        {
+            "option_id": "15177",
+            "option_name": "options_theme_bg_digital_bgcolor",
+            "option_value": "#000000",
+            "autoload": "off"
+        },
+        {
+            "option_id": "15179",
+            "option_name": "options_theme_bg_digital_bgcolor_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "15181",
+            "option_name": "options_theme_bg_digital_color",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "5952",
+            "option_name": "options_theme_bg_image",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3836",
+            "option_name": "options_theme_bg_matrix_bgcolor",
+            "option_value": "#000000",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3840",
+            "option_name": "options_theme_bg_matrix_bgcolor_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3838",
+            "option_name": "options_theme_bg_matrix_color",
+            "option_value": "#f4427d",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3842",
+            "option_name": "options_theme_bg_matrix_color_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22554",
+            "option_name": "options_theme_bg_ocean_color",
+            "option_value": "#ffffff",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22558",
+            "option_name": "options_theme_bg_ocean_color_dark",
+            "option_value": "#2d3a45",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22556",
+            "option_name": "options_theme_bg_ocean_color2",
+            "option_value": "#00da00",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22560",
+            "option_name": "options_theme_bg_ocean_color2_dark",
+            "option_value": "#00da00",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22543",
+            "option_name": "options_theme_bg_perspective_color1",
+            "option_value": "#003073",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22547",
+            "option_name": "options_theme_bg_perspective_color1_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22545",
+            "option_name": "options_theme_bg_perspective_color2",
+            "option_value": "#029797",
+            "autoload": "off"
+        },
+        {
+            "option_id": "22549",
+            "option_name": "options_theme_bg_perspective_color2_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24925",
+            "option_name": "options_theme_bg_planet_bgcolor",
+            "option_value": "#d2d5dc",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24927",
+            "option_name": "options_theme_bg_planet_bgcolor_d",
+            "option_value": "#0e0e0e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27277",
+            "option_name": "options_theme_bg_planet_bgcolor2",
+            "option_value": "#c7dedf",
+            "autoload": "off"
+        },
+        {
+            "option_id": "27279",
+            "option_name": "options_theme_bg_planet_bgcolor2_d",
+            "option_value": "#0e0e0e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24929",
+            "option_name": "options_theme_bg_planet_color",
+            "option_value": "#c7dedf",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24931",
+            "option_name": "options_theme_bg_planet_lines_color",
+            "option_value": "#c4c6ce",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24690",
+            "option_name": "options_theme_bg_tetris_color",
+            "option_value": "#101823",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24692",
+            "option_name": "options_theme_bg_tetris_color_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24694",
+            "option_name": "options_theme_bg_tetris_color1",
+            "option_value": "#a33da5",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24696",
+            "option_name": "options_theme_bg_tetris_color2",
+            "option_value": "#5597f2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24698",
+            "option_name": "options_theme_bg_tetris_color3",
+            "option_value": "#e8105b",
+            "autoload": "off"
+        },
+        {
+            "option_id": "766",
+            "option_name": "options_theme_bg_type",
+            "option_value": "23",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25824",
+            "option_name": "options_theme_bg_vaporwave_bgcolor",
+            "option_value": "#0e0e0e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25826",
+            "option_name": "options_theme_bg_vaporwave_bgcolor_d",
+            "option_value": "#0e0e0e",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25828",
+            "option_name": "options_theme_bg_vaporwave_color1",
+            "option_value": "#303032",
+            "autoload": "off"
+        },
+        {
+            "option_id": "25830",
+            "option_name": "options_theme_bg_vaporwave_color2",
+            "option_value": "#3b3a3c",
+            "autoload": "off"
+        },
+        {
+            "option_id": "767",
+            "option_name": "options_theme_bg_video_bg",
+            "option_value": "2128",
+            "autoload": "off"
+        },
+        {
+            "option_id": "768",
+            "option_name": "options_theme_bg_video_bg_d",
+            "option_value": "2130",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24504",
+            "option_name": "options_theme_bg_waves_bgcolor",
+            "option_value": "#0e6cc4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24510",
+            "option_name": "options_theme_bg_waves_bgcolor_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24506",
+            "option_name": "options_theme_bg_waves_color1",
+            "option_value": "#6db7f2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24512",
+            "option_name": "options_theme_bg_waves_color1_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24508",
+            "option_name": "options_theme_bg_waves_color2",
+            "option_value": "#92dffc",
+            "autoload": "off"
+        },
+        {
+            "option_id": "24514",
+            "option_name": "options_theme_bg_waves_color2_dark",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "769",
+            "option_name": "options_theme_color",
+            "option_value": "#e03c41",
+            "autoload": "off"
+        },
+        {
+            "option_id": "770",
+            "option_name": "options_theme_container_height",
+            "option_value": "780",
+            "autoload": "off"
+        },
+        {
+            "option_id": "771",
+            "option_name": "options_theme_container_width",
+            "option_value": "1420",
+            "autoload": "off"
+        },
+        {
+            "option_id": "772",
+            "option_name": "options_theme_style",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "773",
+            "option_name": "options_theme_type",
+            "option_value": "3",
+            "autoload": "off"
+        },
+        {
+            "option_id": "774",
+            "option_name": "options_theme_type_size",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "775",
+            "option_name": "options_theme_ui",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "776",
+            "option_name": "options_theme_ui_dark",
+            "option_value": "#121212",
+            "autoload": "off"
+        },
+        {
+            "option_id": "777",
+            "option_name": "options_theme_ui_light",
+            "option_value": "#E9F1F4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "778",
+            "option_name": "options_title_font_letter",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "779",
+            "option_name": "options_title_font_size",
+            "option_value": "28",
+            "autoload": "off"
+        },
+        {
+            "option_id": "780",
+            "option_name": "options_title_font_transform",
+            "option_value": "uppercase",
+            "autoload": "off"
+        },
+        {
+            "option_id": "781",
+            "option_name": "options_title_font_weight",
+            "option_value": "400",
+            "autoload": "off"
+        },
+        {
+            "option_id": "782",
+            "option_name": "options_titles_circles",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "783",
+            "option_name": "options_vcard_bg",
+            "option_value": "4475",
+            "autoload": "off"
+        },
+        {
+            "option_id": "3794",
+            "option_name": "options_vcard_bg_blur",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1532",
+            "option_name": "options_vcard_bg_images",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "9783",
+            "option_name": "options_vcard_bg_light",
+            "option_value": "4464",
+            "autoload": "off"
+        },
+        {
+            "option_id": "784",
+            "option_name": "options_vcard_bg_type",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "785",
+            "option_name": "options_vcard_bts",
+            "option_value": "2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "786",
+            "option_name": "options_vcard_bts_0_icon",
+            "option_value": "21",
+            "autoload": "off"
+        },
+        {
+            "option_id": "787",
+            "option_name": "options_vcard_bts_0_text",
+            "option_value": "Download CV",
+            "autoload": "no"
+        },
+        {
+            "option_id": "788",
+            "option_name": "options_vcard_bts_0_url",
+            "option_value": "a:3:{s:5:\"title\";s:5:\"My CV\";s:3:\"url\";s:98:\"https://ryancv.bslthemes.com/default/wp-content/uploads/sites/29/2026/07/cv-example-file.pdf\";s:6:\"target\";s:6:\"_blank\";}",
+            "autoload": "off"
+        },
+        {
+            "option_id": "789",
+            "option_name": "options_vcard_bts_1_icon",
+            "option_value": "157",
+            "autoload": "off"
+        },
+        {
+            "option_id": "790",
+            "option_name": "options_vcard_bts_1_text",
+            "option_value": "Contact Me",
+            "autoload": "off"
+        },
+        {
+            "option_id": "791",
+            "option_name": "options_vcard_bts_1_url",
+            "option_value": "a:3:{s:5:\"title\";s:10:\"Contact Me\";s:3:\"url\";s:8:\"#contact\";s:6:\"target\";s:0:\"\";}",
+            "autoload": "off"
+        },
+        {
+            "option_id": "792",
+            "option_name": "options_vcard_bts_glitch",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "793",
+            "option_name": "options_vcard_bts_style",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "1853",
+            "option_name": "options_vcard_description",
+            "option_value": "Thank you very much for your attention ❤️ ! Follow me on social media and don't forget to visit my <a href=\"https://medium.com/\" target=\"_blank\" rel=\"noopener\">blog</a>. I post a lot of interesting things about design and not only.",
+            "autoload": "off"
+        },
+        {
+            "option_id": "794",
+            "option_name": "options_vcard_img_layout",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "795",
+            "option_name": "options_vcard_layout",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "796",
+            "option_name": "options_vcard_photo",
+            "option_value": "4410",
+            "autoload": "off"
+        },
+        {
+            "option_id": "797",
+            "option_name": "options_vcard_photo_radius",
+            "option_value": "100",
+            "autoload": "no"
+        },
+        {
+            "option_id": "798",
+            "option_name": "options_vcard_photo_size",
+            "option_value": "",
+            "autoload": "off"
+        },
+        {
+            "option_id": "799",
+            "option_name": "options_vcard_social",
+            "option_value": "4",
+            "autoload": "off"
+        },
+        {
+            "option_id": "800",
+            "option_name": "options_vcard_social_0_icon",
+            "option_value": "fab fa-dribbble",
+            "autoload": "off"
+        },
+        {
+            "option_id": "801",
+            "option_name": "options_vcard_social_0_url",
+            "option_value": "https://dribbble.com/",
+            "autoload": "off"
+        },
+        {
+            "option_id": "802",
+            "option_name": "options_vcard_social_1_icon",
+            "option_value": "fab fa-behance",
+            "autoload": "off"
+        },
+        {
+            "option_id": "803",
+            "option_name": "options_vcard_social_1_url",
+            "option_value": "https://behance.com/",
+            "autoload": "off"
+        },
+        {
+            "option_id": "804",
+            "option_name": "options_vcard_social_2_icon",
+            "option_value": "fab fa-twitter",
+            "autoload": "no"
+        },
+        {
+            "option_id": "805",
+            "option_name": "options_vcard_social_2_url",
+            "option_value": "https://twitter.com/",
+            "autoload": "no"
+        },
+        {
+            "option_id": "806",
+            "option_name": "options_vcard_social_3_icon",
+            "option_value": "fab fa-linkedin-in",
+            "autoload": "off"
+        },
+        {
+            "option_id": "807",
+            "option_name": "options_vcard_social_3_url",
+            "option_value": "https://www.linkedin.com/",
+            "autoload": "off"
+        },
+        {
+            "option_id": "808",
+            "option_name": "options_vcard_social_style",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "809",
+            "option_name": "options_vcard_subtitle",
+            "option_value": "",
+            "autoload": "no"
+        },
+        {
+            "option_id": "810",
+            "option_name": "options_vcard_subtitle_cursor",
+            "option_value": "1",
+            "autoload": "off"
+        },
+        {
+            "option_id": "811",
+            "option_name": "options_vcard_subtitle_glitch",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "812",
+            "option_name": "options_vcard_subtitle_pos",
+            "option_value": "0",
+            "autoload": "off"
+        },
+        {
+            "option_id": "813",
+            "option_name": "options_vcard_subtitle_type",
+            "option_value": "2",
+            "autoload": "off"
+        },
+        {
+            "option_id": "814",
+            "option_name": "options_vcard_subtitles",
+            "option_value": "3",
+            "autoload": "off"
+        },
+        {
+            "option_id": "815",
+            "option_name": "options_vcard_subtitles_0_text",
+            "option_value": "I'm a Lead Product Designer",
+            "autoload": "off"
+        },
+        {
+            "option_id": "816",
+            "option_name": "options_vcard_subtitles_1_text",
+            "option_value": "I'm a UX / UI Designer",
+            "autoload": "off"
+        },
+        {
+            "option_id": "817",
+            "option_name": "options_vcard_subtitles_2_text",
+            "option_value": "I'm a Product Design Manager",
+            "autoload": "off"
+        },
+        {
+            "option_id": "819",
+            "option_name": "options_vcard_title",
+            "option_value": "Wendy Ryan",
+            "autoload": "off"
+        }
+    ]
+}
