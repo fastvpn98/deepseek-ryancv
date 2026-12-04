@@ -283,6 +283,15 @@
 	fetch('data/site.json', { cache: 'no-cache' })
 		.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
 		.then(function (data) {
+			/* اولویت با محتوای ذخیره‌شده در پنل (همان مرورگر) است */
+			try {
+				var saved = localStorage.getItem('rc-content');
+				if (saved) {
+					var over = JSON.parse(saved);
+					if (over && over.sections && over.sections.length) data = over;
+				}
+			} catch (e) { /* دادهٔ خراب: نسخهٔ فایل */ }
+
 			document.documentElement.lang = data.lang || 'fa';
 			document.documentElement.dir = data.dir || 'rtl';
 			/* اگر تمی انتخاب شده باشد، رنگ فقط از فایل تم می‌آید؛ site.json تنها برای حالت بدون تم است */

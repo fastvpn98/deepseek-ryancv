@@ -84,3 +84,9 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | بستهٔ انتقال | `HANDOFF.md` نوشته شد + تگ `v1.4` |
 
 **قدم بعدی در چت جدید:** F3 — اتصال `/panel` به موتور v2 (ویرایش `data/site.json` + rerender `/v2/`).
+
+## ۷) به‌روزرسانی ۲۰۲۶-۱۲-۰۴ (۱۷:۰۹ ایران)
+- پوش به گیت‌هاب انجام شد: `main` = `78020ca` · تگ‌های `v1.1 v1.2 v1.3 v1.4` همه روی ریموت.
+- تأیید زنده (همه ۲۰۰): `/` · `/v2/` · `/v2/themes/` · تم `app-developer.css` · `/panel` · `/rtl/` · `site.json`.
+- وضعیت: F0+F1+F2 تمام · F3 (پنل v2) شروع نشده.
+- گیت‌هاب برای این بات در دسترس نیست؛ برای پوش از توکن Vault ("GitHub token") با `git push https://x-access-token:$TOKEN@...` استفاده شد.

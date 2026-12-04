@@ -1,302 +1,152 @@
 [
- {
-  "slug": "app-developer",
-  "name": {
-   "fa": "توسعه‌دهندهٔ اپ",
-   "en": "App Developer"
-  },
-  "accent": "#4caf51",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 3,
-  "font": "Playfair Display"
- },
- {
-  "slug": "business",
-  "name": {
-   "fa": "مشاور کسب‌وکار",
-   "en": "Business Consultant"
-  },
-  "accent": "#143aaa",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": "0",
-  "font": "927"
- },
- {
-  "slug": "crypto",
-  "name": {
-   "fa": "رمزارز",
-   "en": "Cryptocurrency"
-  },
-  "accent": "#efb90b",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": "1",
-  "font": "1034"
- },
- {
-  "slug": "cyberpunk",
-  "name": {
-   "fa": "سایبرپانک",
-   "en": "Cyberpunk"
-  },
-  "accent": "#f2e900",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 0,
-  "font": 965
- },
- {
-  "slug": "cybersecurity",
-  "name": {
-   "fa": "امنیت سایبری",
-   "en": "Cybersecurity"
-  },
-  "accent": "#f2e900",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 0,
-  "font": 965
- },
- {
-  "slug": "dark",
-  "name": {
-   "fa": "تاریک",
-   "en": "Dark"
-  },
-  "accent": "#ff9800",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": "1",
-  "font": "0"
- },
- {
-  "slug": "dataops",
-  "name": {
-   "fa": "داده‌مدار",
-   "en": "DataOps"
-  },
-  "accent": "#78cc6d",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 4,
-  "font": "Plus Jakarta Sans"
- },
- {
-  "slug": "default",
-  "name": {
-   "fa": "پیش‌فرض",
-   "en": "Default"
-  },
-  "accent": "#78cc6d",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": "0",
-  "font": "0"
- },
- {
-  "slug": "designer-2",
-  "name": {
-   "fa": "طراح ۲",
-   "en": "Designer 2"
-  },
-  "accent": "#a1c568",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 2,
-  "font": 924
- },
- {
-  "slug": "designer",
-  "name": {
-   "fa": "طراح",
-   "en": "Designer"
-  },
-  "accent": "#edff20",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": "0",
-  "font": "0"
- },
- {
-  "slug": "developer",
-  "name": {
-   "fa": "برنامه‌نویس",
-   "en": "Developer"
-  },
-  "accent": "#f6b846",
-  "bg": "#85898a",
-  "ui": "dark",
-  "style": "1",
-  "font": "533"
- },
- {
-  "slug": "digital-2",
-  "name": {
-   "fa": "دیجیتال ۲",
-   "en": "Digital 2"
-  },
-  "accent": "#caf029",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 0,
-  "font": 965
- },
- {
-  "slug": "digital",
-  "name": {
-   "fa": "دیجیتال",
-   "en": "Digital"
-  },
-  "accent": "#00d390",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": 2,
-  "font": "313"
- },
- {
-  "slug": "game-developer",
-  "name": {
-   "fa": "توسعه‌دهندهٔ بازی",
-   "en": "Game Developer"
-  },
-  "accent": "#ff4191",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 4,
-  "font": "Plus Jakarta Sans"
- },
- {
-  "slug": "lawyer",
-  "name": {
-   "fa": "وکیل",
-   "en": "Lawyer"
-  },
-  "accent": "#b59c62",
-  "bg": "#252121",
-  "ui": "light",
-  "style": "0",
-  "font": "488"
- },
- {
-  "slug": "marketing",
-  "name": {
-   "fa": "مدیر بازاریابی",
-   "en": "Marketing Manager"
-  },
-  "accent": "#0bbbb4",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": "0",
-  "font": "499"
- },
- {
-  "slug": "ml-engineer",
-  "name": {
-   "fa": "مهندس یادگیری ماشین",
-   "en": "ML Engineer"
-  },
-  "accent": "#77c642",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 5,
-  "font": "Plus Jakarta Sans"
- },
- {
-  "slug": "product-designer",
-  "name": {
-   "fa": "طراح محصول",
-   "en": "Product Designer"
-  },
-  "accent": "#dba91c",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": "0",
-  "font": ""
- },
- {
-  "slug": "product-manager",
-  "name": {
-   "fa": "مدیر محصول",
-   "en": "Product Manager"
-  },
-  "accent": "#e03c41",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": "0",
-  "font": ""
- },
- {
-  "slug": "project-manager",
-  "name": {
-   "fa": "مدیر پروژه",
-   "en": "Project Manager"
-  },
-  "accent": "#f7bf04",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 5,
-  "font": "Poppins"
- },
- {
-  "slug": "seo-specialist",
-  "name": {
-   "fa": "متخصص سئو",
-   "en": "SEO Specialist"
-  },
-  "accent": "#caf029",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 0,
-  "font": 965
- },
- {
-  "slug": "streamer",
-  "name": {
-   "fa": "تولیدکنندهٔ محتوا",
-   "en": "Content Creator"
-  },
-  "accent": "#a33da5",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": "1",
-  "font": "728"
- },
- {
-  "slug": "sysadmin",
-  "name": {
-   "fa": "مدیر سیستم",
-   "en": "System Engineer"
-  },
-  "accent": "#a4ff91",
-  "bg": "#50a3a2",
-  "ui": "dark",
-  "style": "1",
-  "font": "929"
- },
- {
-  "slug": "ui-ux-designer",
-  "name": {
-   "fa": "طراح رابط و تجربه",
-   "en": "UI/UX Designer"
-  },
-  "accent": "#a1c568",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": 2,
-  "font": 924
- },
- {
-  "slug": "writer",
-  "name": {
-   "fa": "نویسنده",
-   "en": "Copywriter"
-  },
-  "accent": "#f6a98f",
-  "bg": "#50a3a2",
-  "ui": "light",
-  "style": "0",
-  "font": "896"
- }
+{
+"slug": "app-developer",
+"accent": "#4caf51",
+"accent2": "#4caf51",
+"bg": "#50a3a2"
+},
+{
+"slug": "business",
+"accent": "#143aaa",
+"accent2": "#143aaa",
+"bg": "#50a3a2"
+},
+{
+"slug": "crypto",
+"accent": "#efb90b",
+"accent2": "#efb90b",
+"bg": "#50a3a2"
+},
+{
+"slug": "cyberpunk",
+"accent": "#f2e900",
+"accent2": "#f2e900",
+"bg": "#50a3a2"
+},
+{
+"slug": "cybersecurity",
+"accent": "#f2e900",
+"accent2": "#f2e900",
+"bg": "#50a3a2"
+},
+{
+"slug": "dark",
+"accent": "#ff9800",
+"accent2": "#ff9800",
+"bg": "#50a3a2"
+},
+{
+"slug": "dataops",
+"accent": "#78cc6d",
+"accent2": "#78cc6d",
+"bg": "#50a3a2"
+},
+{
+"slug": "default",
+"accent": "#78cc6d",
+"accent2": "#78cc6d",
+"bg": "#50a3a2"
+},
+{
+"slug": "designer-2",
+"accent": "#a1c568",
+"accent2": "#a1c568",
+"bg": "#50a3a2"
+},
+{
+"slug": "designer",
+"accent": "#edff20",
+"accent2": "#edff20",
+"bg": "#50a3a2"
+},
+{
+"slug": "developer",
+"accent": "#f6b846",
+"accent2": "#f6b846",
+"bg": "#85898a"
+},
+{
+"slug": "digital-2",
+"accent": "#caf029",
+"accent2": "#caf029",
+"bg": "#50a3a2"
+},
+{
+"slug": "digital",
+"accent": "#00d390",
+"accent2": "#00d390",
+"bg": "#50a3a2"
+},
+{
+"slug": "game-developer",
+"accent": "#ff4191",
+"accent2": "#ff4191",
+"bg": "#50a3a2"
+},
+{
+"slug": "lawyer",
+"accent": "#b59c62",
+"accent2": "#b59c62",
+"bg": "#252121"
+},
+{
+"slug": "marketing",
+"accent": "#0bbbb4",
+"accent2": "#0bbbb4",
+"bg": "#50a3a2"
+},
+{
+"slug": "ml-engineer",
+"accent": "#77c642",
+"accent2": "#77c642",
+"bg": "#50a3a2"
+},
+{
+"slug": "product-designer",
+"accent": "#dba91c",
+"accent2": "#dba91c",
+"bg": "#50a3a2"
+},
+{
+"slug": "product-manager",
+"accent": "#e03c41",
+"accent2": "#e03c41",
+"bg": "#50a3a2"
+},
+{
+"slug": "project-manager",
+"accent": "#f7bf04",
+"accent2": "#f7bf04",
+"bg": "#50a3a2"
+},
+{
+"slug": "seo-specialist",
+"accent": "#caf029",
+"accent2": "#caf029",
+"bg": "#50a3a2"
+},
+{
+"slug": "streamer",
+"accent": "#a33da5",
+"accent2": "#a33da5",
+"bg": "#50a3a2"
+},
+{
+"slug": "sysadmin",
+"accent": "#a4ff91",
+"accent2": "#a4ff91",
+"bg": "#50a3a2"
+},
+{
+"slug": "ui-ux-designer",
+"accent": "#a1c568",
+"accent2": "#a1c568",
+"bg": "#50a3a2"
+},
+{
+"slug": "writer",
+"accent": "#f6a98f",
+"accent2": "#f6a98f",
+"bg": "#50a3a2"
+}
 ]

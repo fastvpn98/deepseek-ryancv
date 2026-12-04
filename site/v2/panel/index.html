@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت — RyanCV</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">R</span>
+    <div class="brand-txt">
+      <strong>پنل مدیریت رزومه</strong>
+      <small id="status">در حال بارگذاری…</small>
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn ghost" href="../" target="_blank" rel="noopener">مشاهدهٔ سایت ↗</a>
+    <button class="btn ghost" id="btnReset" type="button">بازنشانی</button>
+    <button class="btn solid" id="btnSave" type="button">ذخیره</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="themes" class="on" type="button">تم‌ها</button>
+  <button data-tab="content" type="button">محتوا</button>
+  <button data-tab="data" type="button">داده و خروجی</button>
+</nav>
+
+<main class="wrap">
+
+  <section class="pane on" id="pane-themes">
+    <div class="pane-head">
+      <h2>انتخاب تم</h2>
+      <p>۲۵ پریست واقعی قالب. با کلیک، رنگ سایت همان لحظه عوض می‌شود.</p>
+    </div>
+    <div class="theme-grid" id="themeGrid"></div>
+  </section>
+
+  <section class="pane" id="pane-content">
+    <div class="pane-head">
+      <h2>محتوا</h2>
+      <p>همهٔ متن‌ها از اینجا ویرایش می‌شوند. تغییرات با «ذخیره» اعمال می‌شود.</p>
+    </div>
+    <div id="editor"></div>
+  </section>
+
+  <section class="pane" id="pane-data">
+    <div class="pane-head">
+      <h2>داده و خروجی</h2>
+      <p>فایل JSON کامل را بگیر یا نسخهٔ قبلی را برگردان.</p>
+    </div>
+    <div class="row">
+      <button class="btn solid" id="btnDownload" type="button">دانلود site.json</button>
+      <label class="btn ghost file">
+        بارگذاری فایل JSON
+        <input type="file" id="fileInput" accept="application/json">
+      </label>
+    </div>
+    <p class="hint" id="sizeInfo"></p>
+    <details class="raw">
+      <summary>نمایش خام JSON</summary>
+      <textarea id="rawJson" spellcheck="false"></textarea>
+    </details>
+  </section>
+
+  <aside class="preview">
+    <div class="preview-head">
+      <span>پیش‌نمایش زنده</span>
+      <div class="devices">
+        <button data-w="390" type="button" title="موبایل">📱</button>
+        <button data-w="768" type="button" title="تبلت">▭</button>
+        <button data-w="0" class="on" type="button" title="دسکتاپ">🖥</button>
+      </div>
+    </div>
+    <div class="frame-box">
+      <iframe id="preview" src="../" title="پیش‌نمایش"></iframe>
+    </div>
+  </aside>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="panel.js"></script>
+</body>
+</html>
