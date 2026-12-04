@@ -92,6 +92,15 @@ textarea:focus-visible {
 	* { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 
+/* عنوان کارت به‌صورت h1 است (تنها h1 صفحه) — بقیهٔ استایل از .title قالب می‌آید.
+   فقط حاشیهٔ پیش‌فرض h1 بازنویسی می‌شود و همان حاشیهٔ اصلی قالب (۵px پایین) حفظ می‌گردد. */
+.header .profile h1.title {
+	margin: 0;
+}
+.card-started .profile h1.title {
+	margin: 0 0 5px 0;
+}
+
 /* ---------- توکن‌های پیش‌فرض پالت (قالب اصلی) ---------- */
 :root{
   --accent:#78cc6d;

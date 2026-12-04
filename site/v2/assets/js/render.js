@@ -16,11 +16,34 @@
 		return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
 	};
 
+	/* نام خوانا برای صفحه‌خوان از روی کلاس آیکون (fa-github → GitHub) */
+	var SOCIAL_NAMES = {
+		github: 'GitHub', twitter: 'توییتر', dribbble: 'دریبل', spotify: 'اسپاتیفای',
+		linkedin: 'لینکدین', 'linkedin-in': 'لینکدین', instagram: 'اینستاگرام',
+		telegram: 'تلگرام', 'telegram-plane': 'تلگرام', whatsapp: 'واتساپ',
+		facebook: 'فیسبوک', youtube: 'یوتیوب', behance: 'بیهنس', pinterest: 'پینترست',
+		skype: 'اسکایپ', vk: 'وی‌کی', medium: 'مدیوم', stack: 'استک اورفلو',
+		'stack-overflow': 'استک اورفلو', gitlab: 'گیت‌لب', bitbucket: 'بیت‌باکت',
+		discord: 'دیسکورد', reddit: 'ردیت', tumblr: 'تامبلر', flickr: 'فلیکر',
+		vimeo: 'ویمیو', soundcloud: 'ساندکلاد', xing: 'زینگ', slack: 'اسلک'
+	};
+	function socialName(icon) {
+		/* آخرین توکن کلاس را برمی‌داریم: "fab fa-linkedin-in" → "linkedin-in"
+		   و پیشوندهای آیکون را جدا می‌کنیم: fa-/fas-/ion-/social- */
+		var parts = String(icon || '').trim().toLowerCase().split(/\s+/);
+		var key = (parts[parts.length - 1] || '')
+			.replace(/^(fa[bsrl]?|ion|icon|ionicons)[-:]/, '')
+			.replace(/^social[-:]/, '');
+		return SOCIAL_NAMES[key] || 'شبکهٔ اجتماعی';
+	}
+
 	function renderHeader(data) {
 		var v = data.vcard;
 
 		/* مطابق header.php قالب: پروفایل سایدبار فقط عکس، عنوان و زیرعنوان دارد.
-		   شبکه‌های اجتماعی و دکمه‌ها فقط در کارت شروع (#home-card) هستند. */
+		   شبکه‌های اجتماعی و دکمه‌ها فقط در کارت شروع (#home-card) هستند.
+		   سایدبار در این چیدمان به ریل باریک جمع می‌شود، پس h1 آن دیده نمی‌شد؛
+		   تنها h1 صفحه در کارت شروع است. */
 		el('header-profile').innerHTML =
 			(v.photo ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
 			'<div class="title">' + esc(v.title) + '</div>' +
@@ -37,7 +60,7 @@
 	function renderVcard(data) {
 		var v = data.vcard;
 		var social = (v.social || []).map(function (s) {
-			return '<a href="' + esc(s.url) + '" aria-label="social"><i class="' + esc(s.icon) + '"></i></a>';
+			return '<a href="' + esc(s.url) + '" aria-label="' + esc(socialName(s.icon)) + '" title="' + esc(socialName(s.icon)) + '"><i class="' + esc(s.icon) + '" aria-hidden="true"></i></a>';
 		}).join('');
 		var buttons = (v.buttons || []).map(function (b) {
 			return '<a class="lnk' + (b.style === 'solid' ? ' solid-style' : '') + '" href="' + esc(b.url) + '">' +
@@ -49,7 +72,7 @@
 			'<div class="profile-content">' +
 				(v.background ? '<div class="slide"><img class="slide-img" src="' + esc(v.background) + '" alt="' + esc(v.title) + '"></div>' : '') +
 				(v.photo && !v.background ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
-				'<div class="title">' + esc(v.title) + '</div>' +
+				'<h1 class="title">' + esc(v.title) + '</h1>' +
 				'<div class="subtitle subtitle-typed"><div class="typing-title">' +
 					v.subtitles.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
 				'</div><span class="r-typed"></span></div>' +
