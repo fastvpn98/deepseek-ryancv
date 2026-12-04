@@ -3,7 +3,10 @@
   "dir": "ltr",
   "seo": {
     "title": "Arash Nikpour — Product Designer & Front-end Developer",
-    "description": "Portfolio of Arash Nikpour: product design, front-end engineering and real case studies. Experience, skills and ways to get in touch."
+    "description": "Portfolio of Arash Nikpour: product design, front-end engineering and real case studies. Experience, skills and ways to get in touch.",
+    "image": "assets/img/man5_big.jpeg",
+    "url": "https://deepseek-ryancv.javad98pn.workers.dev/v2/",
+    "index": true
   },
   "vcard": {
     "title": "Arash Nikpour",
@@ -23,6 +26,30 @@
         "text": "Contact me",
         "icon": "ion ion-ios-email",
         "url": "#contact"
+      }
+    ],
+    "photo": "assets/img/man5_big.jpeg",
+    "background": "assets/img/man5_big.jpeg",
+    "social": [
+      {
+        "icon": "fab fa-dribbble",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-twitter",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-github",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-spotify",
+        "url": "#"
+      },
+      {
+        "icon": "fab fa-linkedin-in",
+        "url": "#"
       }
     ]
   },
@@ -400,7 +427,8 @@
       "more": {
         "text": "All posts",
         "url": "post/?p=design-system"
-      }
+      },
+      "cols": 6
     },
     {
       "type": "testimonials",
@@ -484,7 +512,8 @@
       "more": {
         "text": "All products",
         "url": "#products"
-      }
+      },
+      "columns": 2
     },
     {
       "type": "text",

@@ -303,3 +303,12 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | robots.txt | Allow همه · Disallow panel و api · Sitemap |
 | sitemap.xml | ۵ نشانی (خانه، گالری تم، ۳ تک‌مطلب) · application/xml |
 | تست | هر دو ۲۰۰ با content-type درست |
+
+## ۲۰۲۶-۱۲-۰۵ ۰۳:۴۵ ایران — v1.30: CSP سخت‌گیرانه
+| مورد | مقدار |
+|---|---|
+| قبل | `script-src 'self' 'unsafe-inline'` |
+| بعد | **`script-src 'self'`** (بدون unsafe-inline) |
+| کار | ۵ اسکریپت درون‌صفحه به فایل: `index-early.js` · `index-early2.js` · `post-early.js` · `post-early2.js` · `themes-early.js` |
+| تست | `/v2/` (۱۴ بخش، dir=rtl، rtl.css) · `?theme=cyberpunk` (اکسنت #f2e900) · پنل (۷ تب، iframe ۱۴ بخش) · `/rtl/` · `/` — **۰ نقض** |
+| باقی‌مانده | `style-src 'unsafe-inline'` عمداً مانده چون استایل درون‌خطی (`style="width:80%"`) زیاد است |
