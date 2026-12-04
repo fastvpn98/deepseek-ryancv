@@ -12,7 +12,16 @@
 			.replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 	};
 	var el = function (id) { return document.getElementById(id); };
-	var fa = function (n) {
+	 /* تصاویر: srcset با نسخه‌های WebP (۸۰٪ سبک‌تر). اگر نسخه‌ای نبود، همان src اصلی می‌ماند. */
+  function attrs(url) {
+    var m = /assets\/img\/([^\/]+)\.(?:jpe?g|png)$/i.exec(url || '');
+    var set = window.__IMGSET;
+    if (!m || !set || !set[m[1]]) return 'src="' + esc(url) + '"';
+    var w = set[m[1]], base = 'assets/img/opt/' + m[1];
+    return 'src="' + esc(url) + '" srcset="' + w.map(function (x) { return base + '-' + x + '.webp ' + x + 'w'; }).join(', ') +
+      '" sizes="(max-width: 680px) 92vw, 46vw"';
+  }
+var fa = function (n) {
 		return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
 	};
 
@@ -74,7 +83,7 @@
 		   سایدبار در این چیدمان به ریل باریک جمع می‌شود، پس h1 آن دیده نمی‌شد؛
 		   تنها h1 صفحه در کارت شروع است. */
 		el('header-profile').innerHTML =
-			(v.photo ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></a></div>' : '') +
+			(v.photo ? '<div class="image"><a href="#home-card"><img ' + attrs(v.photo) + ' alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></a></div>' : '') +
 			'<div class="title">' + esc(v.title) + '</div>' +
 			'<div class="subtitle">' + esc(v.subtitles[0]) + '</div>';
 
@@ -99,8 +108,8 @@
 
 		el('vcard').innerHTML =
 			'<div class="profile-content">' +
-				(v.background ? '<div class="slide"><img class="slide-img" src="' + esc(v.background) + '" alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></div>' : '') +
-				(v.photo && !v.background ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></a></div>' : '') +
+				(v.background ? '<div class="slide"><img class="slide-img" ' + attrs(v.background) + ' alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></div>' : '') +
+				(v.photo && !v.background ? '<div class="image"><a href="#home-card"><img ' + attrs(v.photo) + ' alt="' + esc(v.title) + '" fetchpriority="high" decoding="async"></a></div>' : '') +
 				'<h1 class="title">' + esc(v.title) + '</h1>' +
 				'<div class="subtitle subtitle-typed"><div class="typing-title">' +
 					v.subtitles.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
@@ -193,7 +202,7 @@
 			return '<div class="col col-d-6 col-t-6 col-m-12 border-line-h grid-item" data-cat="' + esc(it.category) + '">' +
 				'<div class="box-item">' +
 					'<div class="image"><a href="' + esc(it.image) + '" class="has-popup-image">' +
-						'<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
+						'<img ' + attrs(it.image) + ' alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
 						'<span class="info"><span class="ion ion-ios-eye"></span></span></a></div>' +
 					'<div class="desc"><div class="category">' + esc(it.category) + '</div>' +
 						'<div class="name">' + esc(it.title) + '</div></div>' +
@@ -211,7 +220,7 @@
 			return '<div class="swiper-slide">' +
 				'<div class="col col-d-12 col-t-12 col-m-12 border-line-v">' +
 				'<div class="revs-item"><div class="text"><p>' + esc(t.text) + '</p></div>' +
-				'<div class="info">' + (t.image ? '<div class="img"><img src="' + esc(t.image) + '" alt="' + esc(t.name) + '" width="92" height="92" loading="lazy" decoding="async"></div>' : '<div class="img"></div>') +
+				'<div class="info">' + (t.image ? '<div class="img"><img ' + attrs(t.image) + ' alt="' + esc(t.name) + '" width="92" height="92" loading="lazy" decoding="async"></div>' : '<div class="img"></div>') +
 				'<div class="name">' + esc(t.name) + '</div>' +
 				'<div class="company">' + esc(t.role) + '</div></div></div></div></div>';
 		}).join('');
@@ -303,7 +312,7 @@
 			var slug = 'bf-' + (p.slug || ('post-' + i));
 			return '<div class="col ' + cols + ' grid-item ' + esc(slug) + '">' +
 				'<div class="box-item"><div id="post-' + (i + 1) + '" class="post">' +
-				'<div class="image"><a href="' + esc(p.url || '#') + '"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a></div>' +
+				'<div class="image"><a href="' + esc(p.url || '#') + '"><img ' + attrs(p.image) + ' alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a></div>' +
 				'<div class="desc">' +
 				'<a href="' + esc(p.url || '#') + '"><span class="date">' + esc(p.date) + '</span></a>' +
 				'<a href="' + esc(p.url || '#') + '" class="name">' + esc(p.title) + '</a>' +
@@ -323,7 +332,7 @@
 		var items = (s.items || []).map(function (p) {
 			return '<li class="product">' +
 				'<a href="' + esc(p.url || '#') + '" class="woocommerce-LoopProduct-link">' +
-				(p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '') +
+				(p.image ? '<img ' + attrs(p.image) + ' alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '') +
 				'<h2 class="woocommerce-loop-product__title">' + esc(p.name) + '</h2>' +
 				'<span class="price"><span class="woocommerce-Price-amount amount"><bdi>' + esc(p.price) + '</bdi></span></span>' +
 				'</a>' +
@@ -395,7 +404,7 @@
 		} else {
 			body.innerHTML = a.map(function (it, i) {
 				return '<div class="rc-cart-item">' +
-					(it.image ? '<img src="' + esc(it.image) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' : '<span class="rc-cart-ph"></span>') +
+					(it.image ? '<img ' + attrs(it.image) + ' alt="" width="56" height="56" loading="lazy" decoding="async">' : '<span class="rc-cart-ph"></span>') +
 					'<div class="rc-cart-info">' +
 					'<strong>' + esc(it.name) + '</strong>' +
 					'<span class="rc-cart-price">' + esc(it.price) + '</span>' +

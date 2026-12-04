@@ -186,3 +186,14 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | تست | EN: About/Resume/Works/Blog/Contact/Products ✓ · `$12`/`$16` ✓ · Cart/Place order/12 USD ✓ |
 | بازگشت | «فا» → RTL و فارسی سالم ✓ |
 | کش | `?v=116` روی CSS و JS برای شکستن کش |
+
+## ۲۰۲۶-۱۲-۰۵ ۰۰:۴۰ ایران — v1.17: پوشش ماژول‌ها ۱۰۰٪
+| مورد | مقدار |
+|---|---|
+| کامیت | `d626bf2` (main = origin/main) |
+| تگ | **v1.17** |
+| بخش‌های صفحه | **۱۴** (about, services, facts, pricing, history, skills, portfolio, quote, clients, blog, testimonials, contact, products, text) |
+| ماژول‌های قالب | **۱۵ از ۱۵** (contact + contact-form در یک بخش) → ۱۰۰٪ |
+| لایت‌باکس | `#rcLb` با کلاس‌های mfp قالب — تست: باز/بسته ✓ تصویر `work1.jpeg` ✓ |
+| کاروسل نظرات | swiper با ۳ اسلاید و transform فعال ✓ |
+| باندل CSS | ۱۰ فایل → ۴۸۴KB (۷۶KB brotli) |
