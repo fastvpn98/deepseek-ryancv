@@ -115,6 +115,16 @@
       <h2>داده و خروجی</h2>
       <p>فایل JSON کامل را بگیر یا نسخهٔ قبلی را برگردان.</p>
     </div>
+    <div class="grp open">
+      <div class="g-head"><span class="g-icon">⬇</span><span class="g-title">بستهٔ کامل سایت (ZIP)</span></div>
+      <div class="g-body">
+        <p class="hint">همهٔ فایل‌های سایت — HTML، CSS، JS، فونت، تصویر و data/site.json — در یک فایل ZIP. روی هر میزبانی قابل انتشار است.</p>
+        <div class="row">
+          <button class="btn solid" id="btnZip" type="button">ساخت و دانلود ZIP</button>
+        </div>
+        <p class="hint" id="zipInfo">—</p>
+      </div>
+    </div>
     <div class="row">
       <button class="btn solid" id="btnDownload" type="button">دانلود site.json</button>
       <label class="btn ghost file">
@@ -167,5 +177,6 @@
 
 <script src="panel.js"></script>
 <script src="panel-media.js"></script>
+<script src="panel-export.js"></script>
 </body>
 </html>
