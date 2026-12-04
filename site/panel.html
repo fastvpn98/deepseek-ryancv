@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-skin="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت — RyanCV</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/panel.css">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="panel-body">
+
+<header class="panel-top">
+  <div class="brand">
+    <span class="brand-mark">R</span>
+    <div>
+      <strong>RyanCV</strong>
+      <small>پنل مدیریت قالب</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="pill" id="activePill">—</span>
+    <a class="btn btn-ghost" href="/">مشاهدهٔ سایت</a>
+  </div>
+</header>
+
+<div class="panel-wrap">
+  <nav class="panel-tabs" id="tabs">
+    <button data-tab="demos" class="on">دموها <b id="demoCount">۲۳</b></button>
+    <button data-tab="profile">اطلاعات</button>
+    <button data-tab="settings">تنظیمات</button>
+  </nav>
+
+  <section class="panel-tab is-active" data-panel="demos">
+    <div class="panel-head">
+      <h2>همهٔ قالب‌ها</h2>
+      <p>یکی را انتخاب کن تا کل سایت با همان چیدمان، رنگ و محتوا بالا بیاید. ۲۳ دمو، دو زبانه.</p>
+      <input id="demoSearch" class="search" placeholder="جستجوی دمو…">
+    </div>
+    <div class="demo-grid" id="demoGrid"></div>
+  </section>
+
+  <section class="panel-tab" data-panel="profile">
+    <div class="panel-head">
+      <h2>اطلاعات شخصی</h2>
+      <p>این مقادیر روی محتوای دمو می‌نشیند و در سایت و فایل رزومه استفاده می‌شود.</p>
+    </div>
+    <form class="panel-card" id="profileForm">
+      <div class="two">
+        <label>نام<input name="name" placeholder="آرش نیک‌پور"></label>
+        <label>عنوان شغلی<input name="role" placeholder="طراح محصول"></label>
+      </div>
+      <label>معرفی کوتاه<textarea name="bio" rows="3"></textarea></label>
+      <div class="two">
+        <label>ایمیل<input name="email" type="email"></label>
+        <label>تلفن<input name="phone"></label>
+      </div>
+      <div class="two">
+        <label>موقعیت<input name="location"></label>
+        <label>وضعیت همکاری<input name="freelance" placeholder="در دسترس"></label>
+      </div>
+      <div class="two">
+        <label>حروف نشان (آواتار)<input name="initials" maxlength="3"></label>
+        <label>آدرس تصویر آواتار<input name="avatar" placeholder="https://…"></label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-accent" type="submit">ذخیره</button>
+        <button class="btn btn-ghost" type="button" id="clearProfile">بازگشت به محتوای دمو</button>
+        <span class="saved" id="savedNote"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel-tab" data-panel="settings">
+    <div class="panel-head">
+      <h2>تنظیمات ظاهری</h2>
+      <p>زبان پیش‌فرض فارسی است؛ انگلیسی کامل پشتیبانی می‌شود.</p>
+    </div>
+    <div class="panel-card">
+      <div class="setting-row">
+        <div><strong>زبان</strong><small>فارسی (راست‌به‌چپ) یا انگلیسی</small></div>
+        <div class="seg" id="langSeg">
+          <button data-lang="fa">فارسی</button>
+          <button data-lang="en">English</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><strong>تم</strong><small>تاریک یا روشن</small></div>
+        <div class="seg" id="skinSeg">
+          <button data-skin="dark">تاریک</button>
+          <button data-skin="light">روشن</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><strong>رنگ اصلی</strong><small>روی دکمه‌ها، لینک‌ها و جزئیات اثر می‌گذارد</small></div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="setting-row">
+        <div><strong>پشتیبان‌گیری</strong><small>تنظیمات در همین مرورگر ذخیره می‌شود</small></div>
+        <div class="row-actions">
+          <button class="btn btn-ghost" id="exportBtn">خروجی JSON</button>
+          <label class="btn btn-ghost">ورود JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+          <button class="btn btn-ghost" id="resetBtn">بازنشانی کامل</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="/assets/js/demos.js"></script>
+<script src="/assets/js/panel.js"></script>
+</body>
+</html>

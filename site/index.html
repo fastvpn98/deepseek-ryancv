@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-skin="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RyanCV — قالب رزومه و پورتفولیو</title>
+<meta name="description" content="بازسازی کامل قالب RyanCV — رزومه و پورتفولیوی شخصی با ۲۳ دمو، دو زبانه (فارسی/انگلیسی) و پنل مدیریت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@300;400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar"></div>
+        <span class="status-dot"></span>
+      </div>
+      <div class="identity">
+        <h1 class="name" id="name">—</h1>
+        <p class="role" id="role">—</p>
+      </div>
+      <nav class="nav" id="nav" aria-label="navigation"></nav>
+      <div class="socials" id="socials"></div>
+      <div class="sidebar-actions">
+        <a class="btn btn-accent" id="cvBtn" href="#" download>—</a>
+        <a class="btn btn-ghost" id="contactBtn" href="#contact">—</a>
+      </div>
+      <p class="sidebar-foot" id="sidebarFoot">© <span id="year"></span></p>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button class="icon-btn burger" id="burger" aria-label="menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="topbar-spacer"></div>
+      <div class="tools">
+        <button class="icon-btn lang-btn" id="langBtn" title="Language"><span id="langLabel">EN</span></button>
+        <button class="icon-btn" id="skinBtn" title="Theme">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        </button>
+        <button class="icon-btn" id="accentBtn" title="Accent"><span class="accent-dot" id="accentDot"></span></button>
+        <a class="icon-btn" href="/panel" title="Panel">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="accent-tray" id="accentTray" hidden></div>
+
+    <div class="pages">
+      <section class="page is-active" id="page-about" data-page="about"></section>
+      <section class="page" id="page-resume" data-page="resume"></section>
+      <section class="page" id="page-works" data-page="works"></section>
+      <section class="page" id="page-blog" data-page="blog"></section>
+      <section class="page" id="page-contact" data-page="contact"></section>
+      <section class="page" id="page-products" data-page="products"></section>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/demos.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
