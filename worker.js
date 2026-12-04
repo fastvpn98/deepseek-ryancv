@@ -163,6 +163,71 @@ async function handleStatus(request, env) {
   return json({ claimed: Boolean(owner), updatedAt: updatedAt || null });
 }
 
+// ---------- فرم تماس: پیام‌ها در KV ----------
+const KEY_MSGS = 'contact:index';
+const MSG_MAX = 40;           // سقف پیام‌های نگه‌داری‌شده
+const MSG_BODY_MAX = 4000;
+
+function clean(v, max) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+}
+
+async function readMsgs(env) {
+  const raw = await env.CONTENT.get(KEY_MSGS);
+  if (!raw) return [];
+  try { const a = JSON.parse(raw); return Array.isArray(a) ? a : []; } catch { return []; }
+}
+
+async function handleContact(request, env) {
+  const url = new URL(request.url);
+
+  // خواندن پیام‌ها: فقط با کلید انتشار
+  if (request.method === 'GET') {
+    const ok = await ownerOk(request, env);
+    if (!ok.ok) return json({ error: ok.reason }, 401);
+    const list = await readMsgs(env);
+    return json({ items: list, count: list.length });
+  }
+
+  if (request.method === 'DELETE') {
+    const ok = await ownerOk(request, env);
+    if (!ok.ok) return json({ error: ok.reason }, 401);
+    const id = (url.searchParams.get('id') || '').trim();
+    if (!id) return json({ error: 'شناسه لازم است' }, 400);
+    const list = (await readMsgs(env)).filter((m) => m.id !== id);
+    await env.CONTENT.put(KEY_MSGS, JSON.stringify(list));
+    return json({ ok: true, count: list.length });
+  }
+
+  if (request.method !== 'POST') return json({ error: 'متد مجاز نیست' }, 405);
+
+  // ارسال: عمومی (بازدیدکننده)
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'بدنهٔ نامعتبر' }, 400); }
+
+  const name = clean(body.name, 80);
+  const email = clean(body.email, 160);
+  const message = clean(body.message, MSG_BODY_MAX);
+  const trap = clean(body.company, 80); // تلهٔ ربات: بازدیدکنندهٔ واقعی این را پر نمی‌کند
+  if (trap) return json({ ok: true, stored: false });
+  if (!name || !message) return json({ error: 'نام و متن پیام لازم است' }, 400);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return json({ error: 'ایمیل نامعتبر است' }, 400);
+
+  // نرخ‌محدودی ساده: حداکثر ۵ پیام در ۱۰ دقیقه از یک هش IP
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const ipHash = (await sha256(ip + '|' + (env.SALT || 'rc'))).slice(0, 12);
+  const rlKey = 'rl:' + ipHash;
+  const hits = Number(await env.CONTENT.get(rlKey) || 0);
+  if (hits >= 5) return json({ error: 'تعداد پیام‌ها زیاد است؛ کمی بعد تلاش کن' }, 429);
+  await env.CONTENT.put(rlKey, String(hits + 1), { expirationTtl: 600 });
+
+  const list = await readMsgs(env);
+  const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, email, message, at: new Date().toISOString(), read: false };
+  list.unshift(item);
+  await env.CONTENT.put(KEY_MSGS, JSON.stringify(list.slice(0, MSG_MAX)));
+  return json({ ok: true, stored: true, count: Math.min(list.length, MSG_MAX) });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -187,6 +252,13 @@ export default {
         return await serveMedia(decodeURIComponent(path.slice(7)), env);
       } catch (err) {
         return json({ error: 'خطای سرور' }, 500);
+      }
+    }
+    if (path === '/api/contact' || path === '/api/contact/') {
+      try {
+        return await handleContact(request, env);
+      } catch (err) {
+        return json({ error: 'خطای سرور تماس', detail: String(err).slice(0, 200) }, 500);
       }
     }
     if (path === '/api/status') {

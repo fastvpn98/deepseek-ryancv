@@ -17986,6 +17986,9 @@ body.theme-style-dark, body.body-style-dark { --accent-text: var(--accent); }
 /* فیلتر فعال: رنگ تنها نشانه نباشد */
 .content.works .filter-menu .f_btn.active { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
+/* تلهٔ ربات: برای کاربر نامرئی، برای ربات پرکردنی */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
 
 /* ===== wc-custom.css ===== */
 /*

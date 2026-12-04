@@ -33,7 +33,7 @@ var fa = function (n) {
 			empty: 'سبد خرید خالی است.', remove: 'حذف', order: 'ثبت سفارش',
 			orderSubject: 'سفارش از سایت', total: 'جمع کل', currency: 'تومان',
 			fillAll: 'همهٔ فیلدها را کامل کنید.',
-			sent: 'پیام ثبت شد (نسخهٔ آزمایشی — ارسال واقعی در فاز بک‌اند).',
+			sent: 'پیامت رسید — ممنون از تماس.', sending: 'در حال ارسال…', sendFail: 'ارسال نشد؛ کمی بعد تلاش کن.',
 			langBtn: 'EN', langTitle: 'تغییر زبان به انگلیسی'
 		},
 		en: {
@@ -42,7 +42,7 @@ var fa = function (n) {
 			empty: 'Your cart is empty.', remove: 'Remove', order: 'Place order',
 			orderSubject: 'Order from the website', total: 'Total', currency: 'USD',
 			fillAll: 'Please fill in all fields.',
-			sent: 'Message recorded (demo — real delivery comes with the backend).',
+			sent: 'Thanks — your message was received.', sending: 'Sending…', sendFail: 'Could not send; please try again.',
 			langBtn: 'فا', langTitle: 'Switch language to Persian'
 		}
 	};
@@ -298,6 +298,7 @@ var fa = function (n) {
 									'<textarea id="cf-msg" name="message" rows="5" required></textarea></div>' +
 							'</div>' +
 							'<button type="submit" class="button">' + esc(T('send')) + '</button>' +
+							'<input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">' +
 							'<p class="form-msg" id="formMsg" role="status"></p>' +
 						'</form>' +
 					'</div>' +
@@ -703,8 +704,27 @@ var fa = function (n) {
 			ev.preventDefault();
 			var msg = el('formMsg');
 			if (!form.checkValidity()) { msg.textContent = T('fillAll'); return; }
-			msg.textContent = T('sent');
-			form.reset();
+			var btn = form.querySelector('button[type=submit]');
+			var payload = {
+				name: (el('cf-name') || {}).value || '',
+				email: (el('cf-email') || {}).value || '',
+				message: (el('cf-msg') || {}).value || '',
+				company: (form.querySelector('input[name=company]') || {}).value || ''
+			};
+			if (btn) { btn.disabled = true; }
+			msg.textContent = T('sending') || 'در حال ارسال…';
+			fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify(payload)
+			})
+				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+				.then(function (res) {
+					if (res.ok && res.j.ok) { msg.textContent = T('sent'); form.reset(); }
+					else { msg.textContent = (res.j && res.j.error) ? res.j.error : (T('sendFail') || 'ارسال نشد'); }
+				})
+				.catch(function () { msg.textContent = T('sendFail') || 'ارسال نشد'; })
+				.then(function () { if (btn) { btn.disabled = false; } });
 		});
 	}
 

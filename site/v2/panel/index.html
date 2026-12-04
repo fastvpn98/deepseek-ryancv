@@ -32,6 +32,7 @@
   <button data-tab="content" type="button">محتوا</button>
   <button data-tab="look" type="button">ظاهر و SEO</button>
   <button data-tab="media" type="button">رسانه</button>
+        <button data-tab="inbox" type="button">پیام‌ها</button>
   <button data-tab="history" type="button">تاریخچه</button>
   <button data-tab="data" type="button">داده و خروجی</button>
 </nav>
@@ -100,6 +101,17 @@
     <div class="media-grid" id="mediaGrid"></div>
   </section>
 
+  <section class="pane" id="pane-inbox">
+    <div class="pane-head">
+      <h2>پیام‌های فرم تماس</h2>
+      <p>پیام‌هایی که بازدیدکنندگان از فرم سایت فرستاده‌اند.</p>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="btnInboxReload" type="button">به‌روزرسانی</button>
+      <span class="hint" id="inboxMsg">—</span>
+    </div>
+    <div id="inboxList" class="inbox"></div>
+  </section>
   <section class="pane" id="pane-history">
     <div class="pane-head">
       <h2>تاریخچهٔ نسخه‌ها</h2>
@@ -176,5 +188,6 @@
 <script src="panel.js"></script>
 <script src="panel-media.js"></script>
 <script src="panel-export.js"></script>
+    <script src="panel-inbox.js"></script>
 </body>
 </html>
