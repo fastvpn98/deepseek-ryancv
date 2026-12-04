@@ -1,0 +1,119 @@
+
+/* ============================================================
+   سبد خرید — روشی که قالب ندارد (ووکامرس داشت)
+   ============================================================ */
+
+.rc-cart-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
+
+.rc-cart-btn {
+	position: fixed;
+	inset-block-end: 22px;
+	inset-inline-start: 22px;
+	width: 48px; height: 48px;
+	border: 0; border-radius: 50%;
+	background: var(--accent);
+	color: #fff;
+	font-size: 19px;
+	display: flex; align-items: center; justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+	pointer-events: auto;
+}
+.rc-cart-btn:hover { filter: brightness(1.06); }
+.rc-cart-btn b {
+	position: absolute;
+	inset-block-start: -4px; inset-inline-end: -4px;
+	min-width: 19px; height: 19px;
+	border-radius: 99px;
+	background: #31313a; color: #fff;
+	font-size: 11px; line-height: 19px;
+	text-align: center;
+	padding: 0 4px;
+}
+
+.rc-cart-back {
+	position: fixed; inset: 0;
+	background: rgba(0, 0, 0, .35);
+	pointer-events: auto;
+}
+
+.rc-cart {
+	position: fixed;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: 340px; max-width: 90vw;
+	background: #fff;
+	display: flex; flex-direction: column;
+	box-shadow: -8px 0 30px rgba(0, 0, 0, .16);
+	transform: translateX(100%);
+	transition: transform .28s ease;
+	pointer-events: auto;
+}
+[dir="rtl"] .rc-cart { transform: translateX(-100%); }
+.rc-cart.open { transform: translateX(0) !important; }
+
+.rc-cart header {
+	display: flex; align-items: center; justify-content: space-between;
+	padding: 16px 18px;
+	border-bottom: 1px solid #eef1f3;
+	font-size: 15px;
+	color: #31313a;
+}
+.rc-cart-x {
+	border: 0; background: none; cursor: pointer;
+	font-size: 15px; color: #8b949e; padding: 4px;
+}
+.rc-cart-body { flex: 1; overflow-y: auto; padding: 12px 18px; }
+.rc-cart-empty { color: #8b949e; font-size: 13px; text-align: center; padding: 30px 0; }
+
+.rc-cart-item {
+	display: flex; align-items: center; gap: 10px;
+	padding: 10px 0;
+	border-bottom: 1px solid #f4f6f7;
+}
+.rc-cart-item img, .rc-cart-ph {
+	width: 56px; height: 56px; border-radius: 6px; object-fit: cover;
+	background: #f4f6f7; flex: none;
+}
+.rc-cart-info { flex: 1; min-width: 0; }
+.rc-cart-info strong {
+	display: block; font-size: 13px; font-weight: 500; color: #31313a;
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rc-cart-price { font-size: 12px; color: var(--accent); }
+.rc-cart-qty { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.rc-cart-qty button {
+	width: 22px; height: 22px; border-radius: 4px;
+	border: 1px solid #e3e7e9; background: #fff;
+	cursor: pointer; font-size: 13px; line-height: 1; color: #31313a;
+}
+.rc-cart-qty span { font-size: 12px; min-width: 16px; text-align: center; }
+.rc-cart-del {
+	border: 0; background: none; cursor: pointer;
+	color: #c9ced2; font-size: 13px; padding: 4px;
+}
+.rc-cart-del:hover { color: #e0565b; }
+
+.rc-cart footer {
+	padding: 14px 18px 18px;
+	border-top: 1px solid #eef1f3;
+	font-size: 13px;
+	color: #5a6672;
+}
+.rc-cart footer b { color: #31313a; font-size: 15px; }
+.rc-cart footer .button {
+	display: block; width: 100%; margin-top: 12px;
+	text-align: center;
+}
+
+/* حالت تاریک قالب */
+.theme-style-dark .rc-cart { background: #31313a; }
+.theme-style-dark .rc-cart header,
+.theme-style-dark .rc-cart footer,
+.theme-style-dark .rc-cart-item { border-color: #3d3d47; }
+.theme-style-dark .rc-cart header,
+.theme-style-dark .rc-cart-info strong,
+.theme-style-dark .rc-cart footer b { color: #e7e9ec; }
+.theme-style-dark .rc-cart-qty button { background: #3d3d47; border-color: #4a4a55; color: #e7e9ec; }
+.theme-style-dark .rc-cart-item img,
+.theme-style-dark .rc-cart-ph { background: #3d3d47; }

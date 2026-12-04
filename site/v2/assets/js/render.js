@@ -248,7 +248,10 @@
 				'<h2 class="woocommerce-loop-product__title">' + esc(p.name) + '</h2>' +
 				'<span class="price"><span class="woocommerce-Price-amount amount"><bdi>' + esc(p.price) + '</bdi></span></span>' +
 				'</a>' +
-				'<a href="' + esc(p.url || '#') + '" class="button product_type_simple add_to_cart_button">' + esc(p.cta || 'افزودن به سبد') + '</a>' +
+				'<button type="button" class="button product_type_simple add_to_cart_button" data-cart' +
+					' data-id="' + esc(p.id || p.name) + '" data-name="' + esc(p.name) + '"' +
+					' data-price="' + esc(p.price) + '" data-image="' + esc(p.image || '') + '">' +
+					esc(p.cta || 'افزودن به سبد') + '</button>' +
 				'</li>';
 		}).join('');
 		return '<div class="content shops woocommerce" id="' + esc(s.id) + '">' +
@@ -256,6 +259,184 @@
 			'<ul class="products columns-' + (s.columns || 2) + ' row border-line-v">' + items + '<div class="clear"></div></ul>' +
 			(s.more ? '<div class="bts bts-center"><a class="button" href="' + esc(s.more.url) + '">' + esc(s.more.text) + '</a></div>' : '') +
 			'</div>';
+	}
+
+	/* ---------- سبد خرید (بدون سرور: localStorage + ثبت سفارش با ایمیل) ---------- */
+	var CART_KEY = 'rc-cart';
+
+	function faDigits(n) {
+		return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+	}
+	function money(n) {
+		/* جداکنندهٔ هزارگان روی رقم‌های لاتین زده می‌شود، بعد به فارسی تبدیل می‌شود */
+		return faDigits(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+	}
+	function priceNum(s) {
+		var t = String(s == null ? '' : s)
+			.replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+			.replace(/[^\d]/g, '');
+		return t ? parseInt(t, 10) : 0;
+	}
+	function cartRead() {
+		try {
+			var a = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+			return Array.isArray(a) ? a : [];
+		} catch (e) { return []; }
+	}
+	function cartSave(a) {
+		try { localStorage.setItem(CART_KEY, JSON.stringify(a)); } catch (e) { }
+		cartPaint();
+	}
+	function cartCount() {
+		return cartRead().reduce(function (n, it) { return n + (it.q || 0); }, 0);
+	}
+	function cartBadge() {
+		var b = el('rcCartCount');
+		if (!b) return;
+		var n = cartCount();
+		b.textContent = faDigits(n);
+		b.hidden = n === 0;
+	}
+
+	function cartPaint() {
+		var a = cartRead();
+		var body = el('rcCartBody');
+		var total = el('rcCartTotal');
+		var badge = el('rcCartCount');
+		if (badge) {
+			var n = cartCount();
+			badge.textContent = faDigits(n);
+			badge.hidden = n === 0;
+		}
+		if (!body) return;
+		if (!a.length) {
+			body.innerHTML = '<p class="rc-cart-empty">سبد خرید خالی است.</p>';
+		} else {
+			body.innerHTML = a.map(function (it, i) {
+				return '<div class="rc-cart-item">' +
+					(it.image ? '<img src="' + esc(it.image) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' : '<span class="rc-cart-ph"></span>') +
+					'<div class="rc-cart-info">' +
+					'<strong>' + esc(it.name) + '</strong>' +
+					'<span class="rc-cart-price">' + esc(it.price) + '</span>' +
+					'<div class="rc-cart-qty">' +
+					'<button type="button" data-q="-1" data-i="' + i + '" aria-label="کاهش">−</button>' +
+					'<span>' + faDigits(it.q) + '</span>' +
+					'<button type="button" data-q="1" data-i="' + i + '" aria-label="افزایش">+</button>' +
+					'</div></div>' +
+					'<button type="button" class="rc-cart-del" data-del="' + i + '" aria-label="حذف">✕</button>' +
+					'</div>';
+			}).join('');
+		}
+		var sum = a.reduce(function (n, it) { return n + (it.priceNum || 0) * (it.q || 0); }, 0);
+		if (total) total.innerHTML = money(sum) + ' تومان';
+	}
+
+	function cartOpen(open) {
+		var d = el('rcCart'), b = el('rcCartBack');
+		if (!d) return;
+		var isOpen = typeof open === 'boolean' ? open : !d.classList.contains('open');
+		d.classList.toggle('open', isOpen);
+		if (b) b.hidden = !isOpen;
+		d.hidden = false;
+		if (isOpen) cartPaint();
+	}
+
+	function cartAdd(p) {
+		var a = cartRead();
+		var hit = null;
+		for (var i = 0; i < a.length; i++) if (a[i].id === p.id) hit = a[i];
+		if (hit) hit.q = (hit.q || 0) + 1;
+		else a.push({ id: p.id, name: p.name, price: p.price, priceNum: priceNum(p.price), image: p.image, q: 1 });
+		cartSave(a);
+		cartOpen(true);
+	}
+
+	function cartOrder() {
+		var a = cartRead();
+		if (!a.length) return;
+		var sum = a.reduce(function (n, it) { return n + (it.priceNum || 0) * (it.q || 0); }, 0);
+		var lines = a.map(function (it) {
+			return '• ' + it.name + ' × ' + faDigits(it.q) + ' — ' + it.price;
+		});
+		lines.push('', 'مجموع: ' + money(sum) + ' تومان');
+		var to = '';
+		var d = window.__rcData;
+		if (d) {
+			if (d.vcard && d.vcard.email) to = d.vcard.email;
+			/* قالب ایمیل را در آیتم‌های بخش تماس نگه می‌دارد: { icon: ion-ios-email, label: "hello@..." } */
+			if (!to && d.sections) {
+				d.sections.forEach(function (s) {
+					if (to || s.type !== 'contact' || !s.items) return;
+					s.items.forEach(function (it) {
+						if (!to && it && typeof it.label === 'string' && it.label.indexOf('@') > 0) to = it.label.trim();
+					});
+				});
+			}
+		}
+		/* encodeURI نه encodeURIComponent: @ باید در نشانی mailto خام بماند */
+		var href = 'mailto:' + encodeURI(to) +
+			'?subject=' + encodeURIComponent('سفارش از سایت') +
+			'&body=' + encodeURIComponent(lines.join('\n'));
+		/* برای بررسی و اشکال‌زدایی، آخرین سفارش ساخته‌شده روی خود دکمه می‌ماند */
+		var btn = el('rcCartOrder');
+		if (btn) btn.setAttribute('data-last-order', href);
+		window.location.href = href;
+	}
+
+	function cartMount() {
+		if (el('rcCart')) return;
+		var wrap = document.createElement('div');
+		wrap.className = 'rc-cart-wrap';
+		wrap.innerHTML =
+			'<button type="button" class="rc-cart-btn" id="rcCartBtn" aria-label="سبد خرید">' +
+			'<span class="ion ion-ios-cart"></span><b id="rcCartCount" hidden>۰</b></button>' +
+			'<div class="rc-cart-back" id="rcCartBack" hidden></div>' +
+			'<aside class="rc-cart" id="rcCart" aria-label="سبد خرید" hidden>' +
+			'<header><strong>سبد خرید</strong>' +
+			'<button type="button" class="rc-cart-x" id="rcCartClose" aria-label="بستن">✕</button></header>' +
+			'<div class="rc-cart-body" id="rcCartBody"></div>' +
+			'<footer><div>مجموع: <b id="rcCartTotal">۰ تومان</b></div>' +
+			'<button type="button" class="button" id="rcCartOrder">ثبت سفارش</button></footer>' +
+			'</aside>';
+		document.body.appendChild(wrap);
+
+		el('rcCartBtn').addEventListener('click', function () { cartOpen(); });
+		el('rcCartClose').addEventListener('click', function () { cartOpen(false); });
+		el('rcCartBack').addEventListener('click', function () { cartOpen(false); });
+		el('rcCartOrder').addEventListener('click', cartOrder);
+
+		el('rcCartBody').addEventListener('click', function (ev) {
+			var t = ev.target.closest('[data-q],[data-del]');
+			if (!t) return;
+			var a = cartRead();
+			if (t.hasAttribute('data-del')) {
+				a.splice(Number(t.getAttribute('data-del')), 1);
+			} else {
+				var i = Number(t.getAttribute('data-i'));
+				if (!a[i]) return;
+				a[i].q = (a[i].q || 1) + Number(t.getAttribute('data-q'));
+				if (a[i].q < 1) a.splice(i, 1);
+			}
+			cartSave(a);
+		});
+
+		document.addEventListener('keydown', function (ev) {
+			if (ev.key === 'Escape') cartOpen(false);
+		});
+
+		document.addEventListener('click', function (ev) {
+			var b = ev.target.closest('[data-cart]');
+			if (!b) return;
+			ev.preventDefault();
+			cartAdd({
+				id: b.getAttribute('data-id') || b.getAttribute('data-name'),
+				name: b.getAttribute('data-name'),
+				price: b.getAttribute('data-price'),
+				image: b.getAttribute('data-image')
+			});
+		});
+
+		cartBadge();
 	}
 
 	var RENDER = {
@@ -431,6 +612,8 @@
 
 	/* ---------- رنگ‌آمیزی صفحه با دادهٔ نهایی ---------- */
 	function paint(data) {
+		/* دادهٔ نهایی برای ماژول‌های دیگر (سبد خرید: ایمیل سفارش) */
+		window.__rcData = data;
 		renderHeader(data);
 		renderVcard(data);
 		el('sections').innerHTML = data.sections.map(function (s) {
@@ -442,6 +625,7 @@
 		initMode();
 		initForm();
 		initNav();
+		cartMount();
 	}
 
 	/* ---------- ادغام پرسونای دمو با محتوا ---------- */
