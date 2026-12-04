@@ -1,0 +1,12 @@
+/* theme: digital-2 — از پریست واقعی قالب */
+:root{
+  --accent:#caf029;
+  --rc-accent:#caf029;
+  --accent-rgb:202, 240, 41;
+  --accent2:#caf029;
+  --accent2-rgb:202, 240, 41;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

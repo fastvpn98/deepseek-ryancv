@@ -4,7 +4,8 @@
    ============================================================ */
 
 :root {
-	--rc-accent: #78cc6d;
+	/* رنگ اکسنت فقط یک منبع دارد: --accent (هر تم آن را ست می‌کند) */
+	--rc-accent: var(--accent);
 	--rc-font-fa: "Vazirmatn", "Poppins", Tahoma, sans-serif;
 	--rc-font-en: "Poppins", "Vazirmatn", sans-serif;
 }
@@ -89,4 +90,59 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
 	* { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* ---------- توکن‌های پیش‌فرض پالت (قالب اصلی) ---------- */
+:root{
+  --accent:#78cc6d;
+  --accent-rgb:120, 204, 109;
+  --accent2:#2eca7f;
+  --accent2-rgb:46, 202, 127;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#2e7f7e;
+  --bg-tint2-rgb:46, 127, 126;
+}
+
+/* پس‌زمینه: قالب این را با رنگ۱→رنگ۲ به‌صورت گرادیان می‌سازد (همان رفتار گزینهٔ theme) */
+.background{
+  background-color: var(--bg-tint);
+  background-image: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-tint2) 100%);
+}
+
+/* ---------- گالری تم‌ها ---------- */
+.themes-wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px;font-family:'Vazirmatn',system-ui,sans-serif}
+.themes-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.themes-head h1{font-size:26px;margin:0;font-weight:700}
+.themes-head p{margin:0;color:#7d8580;font-size:13.5px}
+.themes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.theme-card{position:relative;display:block;text-decoration:none;color:#22282b;background:#fff;border:1px solid #e6e9e7;border-radius:12px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.theme-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,30,25,.12)}
+.theme-swatch{height:74px;display:flex;align-items:flex-end;padding:10px;gap:6px}
+.theme-swatch i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.72);flex:1}
+.theme-swatch i:first-child{flex:2.2}
+.theme-body{padding:11px 13px 13px}
+.theme-body strong{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.theme-body span{font-size:11.5px;color:#7d8580;direction:ltr;unicode-bidi:isolate;display:block}
+.theme-dot{position:absolute;top:10px;inset-inline-start:10px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.themes-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.themes-bar a,.themes-bar button{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:99px;border:1px solid #dfe4e1;background:#fff;color:#31313a;text-decoration:none;cursor:pointer}
+.themes-bar .on{background:#31313a;color:#fff;border-color:#31313a}
+
+/* ---------- کارت پروفایل با عکس بزرگ ----------
+   قالب وقتی عکس بزرگ (slide) دارد، متن را باید زیر عکس ۵۲٪ بگذارد؛
+   در نسخهٔ وردپرسی این با کلاس وضعیت انجام می‌شود، اینجا با :has */
+.card-started .profile .profile-content:has(.slide){
+  justify-content: flex-end;
+  padding-bottom: 46px;
+}
+.card-started .profile .profile-content:has(.slide) .title{
+  color: #323232;
+}
+.card-started .profile .profile-content:has(.slide) .social{
+  margin-top: 14px;
+}
+/* عکس بدون برش دایره‌ای */
+.card-started .profile .image img{
+  border-radius: 6px;
 }

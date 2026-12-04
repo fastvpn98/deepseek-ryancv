@@ -1,0 +1,14 @@
+/* theme: app-developer — از پریست واقعی قالب */
+:root{
+  --accent:#4caf51;
+  --rc-accent:#4caf51;
+  --accent-rgb:76, 175, 81;
+  --accent2:#4caf51;
+  --accent2-rgb:76, 175, 81;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}
+h1,h2,h3,h4,h5,h6,.title,.heading-font{font-family:'Playfair Display','Vazirmatn',sans-serif;}
+body{font-family:'Playfair Display','Vazirmatn',sans-serif;}

@@ -1,0 +1,12 @@
+/* theme: crypto — از پریست واقعی قالب */
+:root{
+  --accent:#efb90b;
+  --rc-accent:#efb90b;
+  --accent-rgb:239, 185, 11;
+  --accent2:#efb90b;
+  --accent2-rgb:239, 185, 11;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

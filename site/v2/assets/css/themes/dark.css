@@ -1,0 +1,12 @@
+/* theme: dark — از پریست واقعی قالب */
+:root{
+  --accent:#ff9800;
+  --rc-accent:#ff9800;
+  --accent-rgb:255, 152, 0;
+  --accent2:#ff9800;
+  --accent2-rgb:255, 152, 0;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

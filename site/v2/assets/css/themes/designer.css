@@ -1,0 +1,12 @@
+/* theme: designer — از پریست واقعی قالب */
+:root{
+  --accent:#edff20;
+  --rc-accent:#edff20;
+  --accent-rgb:237, 255, 32;
+  --accent2:#edff20;
+  --accent2-rgb:237, 255, 32;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#2e8588;
+  --bg-tint2-rgb:46, 133, 136;
+}

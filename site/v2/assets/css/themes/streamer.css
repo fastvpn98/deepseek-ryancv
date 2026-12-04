@@ -1,0 +1,12 @@
+/* theme: streamer — از پریست واقعی قالب */
+:root{
+  --accent:#a33da5;
+  --rc-accent:#a33da5;
+  --accent-rgb:163, 61, 165;
+  --accent2:#a33da5;
+  --accent2-rgb:163, 61, 165;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

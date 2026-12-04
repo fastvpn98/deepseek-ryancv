@@ -1,0 +1,12 @@
+/* theme: business — از پریست واقعی قالب */
+:root{
+  --accent:#143aaa;
+  --rc-accent:#143aaa;
+  --accent-rgb:20, 58, 170;
+  --accent2:#143aaa;
+  --accent2-rgb:20, 58, 170;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

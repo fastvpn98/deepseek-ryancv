@@ -1,0 +1,13 @@
+/* theme: product-manager — از پریست واقعی قالب */
+:root{
+  --accent:#e03c41;
+  --rc-accent:#e03c41;
+  --accent-rgb:224, 60, 65;
+  --accent2:#e03c41;
+  --accent2-rgb:224, 60, 65;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#2e8588;
+  --bg-tint2-rgb:46, 133, 136;
+}
+body{font-family:'Outfit','Vazirmatn',sans-serif;}

@@ -1,0 +1,12 @@
+/* theme: default — از پریست واقعی قالب */
+:root{
+  --accent:#78cc6d;
+  --rc-accent:#78cc6d;
+  --accent-rgb:120, 204, 109;
+  --accent2:#78cc6d;
+  --accent2-rgb:120, 204, 109;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

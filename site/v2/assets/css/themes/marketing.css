@@ -1,0 +1,12 @@
+/* theme: marketing — از پریست واقعی قالب */
+:root{
+  --accent:#0bbbb4;
+  --rc-accent:#0bbbb4;
+  --accent-rgb:11, 187, 180;
+  --accent2:#0bbbb4;
+  --accent2-rgb:11, 187, 180;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

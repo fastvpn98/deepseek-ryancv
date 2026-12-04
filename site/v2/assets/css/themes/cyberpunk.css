@@ -1,0 +1,12 @@
+/* theme: cyberpunk — از پریست واقعی قالب */
+:root{
+  --accent:#f2e900;
+  --rc-accent:#f2e900;
+  --accent-rgb:242, 233, 0;
+  --accent2:#f2e900;
+  --accent2-rgb:242, 233, 0;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}

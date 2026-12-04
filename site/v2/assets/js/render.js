@@ -55,8 +55,8 @@
 
 		el('vcard').innerHTML =
 			'<div class="profile-content">' +
-				(v.background ? '<div class="slide"><img class="slide-img" src="' + esc(v.background) + '" alt=""></div>' : '') +
-				(v.photo ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
+				(v.background ? '<div class="slide"><img class="slide-img" src="' + esc(v.background) + '" alt="' + esc(v.title) + '"></div>' : '') +
+				(v.photo && !v.background ? '<div class="image"><a href="#home-card"><img src="' + esc(v.photo) + '" alt="' + esc(v.title) + '"></a></div>' : '') +
 				'<div class="title">' + esc(v.title) + '</div>' +
 				'<div class="subtitle subtitle-typed"><div class="typing-title">' +
 					v.subtitles.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
@@ -285,7 +285,9 @@
 		.then(function (data) {
 			document.documentElement.lang = data.lang || 'fa';
 			document.documentElement.dir = data.dir || 'rtl';
-			if (data.accent) document.documentElement.style.setProperty('--rc-accent', data.accent);
+			/* اگر تمی انتخاب شده باشد، رنگ فقط از فایل تم می‌آید؛ site.json تنها برای حالت بدون تم است */
+			var themed = !!document.querySelector('link[href*="assets/css/themes/"]');
+			if (data.accent && !themed) document.documentElement.style.setProperty('--rc-accent', data.accent);
 			if (data.vcard && data.vcard.title) document.title = data.vcard.title + ' — ' + (data.vcard.subtitles[0] || '');
 
 			renderHeader(data);

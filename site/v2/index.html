@@ -16,6 +16,20 @@
 <link rel="stylesheet" href="assets/css/rtl.css">
 <link rel="stylesheet" href="assets/css/extra.css">
 <link rel="stylesheet" href="assets/css/rail.css">
+<script>
+/* تم فعال: ?theme=slug یا انتخاب قبلی کاربر — قبل از رنگ‌آمیزی اعمال می‌شود */
+(function(){
+  try{
+    var m = location.search.match(/[?&]theme=([a-z0-9-]+)/);
+    var t = m ? m[1] : localStorage.getItem('rc-theme');
+    if(t && /^[a-z0-9-]+$/.test(t)){
+      document.write('<link rel="stylesheet" href="assets/css/themes/'+t+'.css">');
+      if(!m) localStorage.setItem('rc-theme', t);
+      else localStorage.setItem('rc-theme', t);
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="page page_wrap">

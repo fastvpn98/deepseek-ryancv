@@ -1,0 +1,14 @@
+/* theme: ml-engineer — از پریست واقعی قالب */
+:root{
+  --accent:#77c642;
+  --rc-accent:#77c642;
+  --accent-rgb:119, 198, 66;
+  --accent2:#77c642;
+  --accent2-rgb:119, 198, 66;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#2e8588;
+  --bg-tint2-rgb:46, 133, 136;
+}
+h1,h2,h3,h4,h5,h6,.title,.heading-font{font-family:'Plus Jakarta Sans','Vazirmatn',sans-serif;}
+body{font-family:'Poppins','Vazirmatn',sans-serif;}

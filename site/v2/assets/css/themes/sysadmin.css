@@ -1,0 +1,12 @@
+/* theme: sysadmin — از پریست واقعی قالب */
+:root{
+  --accent:#a4ff91;
+  --rc-accent:#a4ff91;
+  --accent-rgb:164, 255, 145;
+  --accent2:#a4ff91;
+  --accent2-rgb:164, 255, 145;
+  --bg-tint:#50a3a2;
+  --bg-tint-rgb:80, 163, 162;
+  --bg-tint2:#78cc6d;
+  --bg-tint2-rgb:120, 204, 109;
+}
