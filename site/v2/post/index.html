@@ -7,13 +7,15 @@
 <meta name="description" content="">
 <link rel="stylesheet" href="../assets/css/bundle.css">
 <link rel="stylesheet" href="post.css">
+<script>/* جهت را قبل از رندر ست کن تا پرش نداشته باشیم */
+(function(){try{var l=localStorage.getItem('rc-lang')||'fa';document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';if(l==='fa'){var k=document.createElement('link');k.id='rtlCss';k.rel='stylesheet';k.href='../assets/css/rtl.css?v=3';document.head.appendChild(k);}}catch(e){}})();</script>
 </head>
 <body class="rtl">
 
 <div class="post-page">
   <div class="post-bar">
-    <a class="lnk" href="../"><span class="ion ion-ios-arrow-forward"></span><span class="text">بازگشت به رزومه</span></a>
-    <a class="lnk solid-style" href="../#blog"><span class="text">همهٔ نوشته‌ها</span></a>
+    <a class="lnk" href="../"><span class="ion ion-ios-arrow-forward"></span><span class="text" data-fa="بازگشت به رزومه" data-en="Back to resume">بازگشت به رزومه</span></a>
+    <a class="lnk solid-style" href="../#blog"><span class="text" data-fa="همهٔ نوشته‌ها" data-en="All posts">همهٔ نوشته‌ها</span></a>
   </div>
 
   <div class="card-started card-post">
@@ -30,5 +32,6 @@
 </div>
 
 <script src="post.js"></script>
+<script>(function(){try{var l=localStorage.getItem('rc-lang')||'fa';document.querySelectorAll('[data-fa][data-en]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)||e.textContent;});}catch(e){}})();</script>
 </body>
 </html>
