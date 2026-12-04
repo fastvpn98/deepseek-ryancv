@@ -154,3 +154,13 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 - `render.js`: `applyDemo()` — با `rc-theme` پرسونا و رنگ با هم عوض می‌شوند؛ کلیدها: services→`items{icon,title,text}`، skills→`groups[].items{name,value}`، portfolio→`items{title,category,image}` + بازسازی `filters`.
 - حذف swiper بی‌استفاده (۰ عنصر) → ۲ درخواست کمتر؛ همهٔ تصاویر `decoding=async`، ۱۳ از ۱۵ `loading=lazy`، هیرو `fetchpriority=high`.
 - تست: cybersecurity → «رها سپهری» + `#f2e900` ✓ · dataops → ۳ خدمت/۴ مهارت/۳ کار با دسته‌های نو ✓ · فیلتر DataOps: ۱ نمایش/۲ پنهان ✓ · بازگشت به default سالم ✓.
+
+## ۲۰۲۶-۱۲-۰۴ · ۲۳:۱۰ ایران — سبد خرید (v1.13)
+| مورد | مقدار |
+|---|---|
+| کامیت / تگ | `c2dc4fb` · **v1.13** (پوش شد) |
+| فایل‌ها | `assets/css/cart.css` · بخش «سبد خرید» در `render.js` (بعد از products) |
+| رفتار | افزودن/ادغام تعداد · ± · حذف · مجموع با جداکنندهٔ فارسی · ماندگاری در `rc-cart` · Escape می‌بندد |
+| ثبت سفارش | `mailto:` با ایمیل بخش تماس + متن سفارش (بدون سرور) |
+| تأیید زنده | ۴ دکمه فعال · مجموع ۸۷۶٬۰۰۰ درست · حذف و کاهش تا صفر · ایمیل `hello@example.com` ✓ |
+| باگ رفع‌شده | `money()` جداکننده نمی‌زد (regex روی رقم فارسی کار نمی‌کند) · `@` در mailto با encodeURIComponent خراب می‌شد · دکمه‌های سبد لینک مرده بودند |
