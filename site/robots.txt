@@ -1,0 +1,7 @@
+# RyanCV — نسخهٔ استاتیک
+User-agent: *
+Allow: /
+Disallow: /v2/panel/
+Disallow: /api/
+
+Sitemap: https://deepseek-ryancv.javad98pn.workers.dev/sitemap.xml

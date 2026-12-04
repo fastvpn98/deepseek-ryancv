@@ -288,3 +288,11 @@ grep -n "\.card-wrap\|\.lnks" site/v2/assets/css/style.css | head
 | انگلیسی | `../data/en.json` · dir=ltr · بدون rtl.css · h1 «How to build a design system from scratch» · ۴ پاراگراف · عنوان و ناوبری انگلیسی |
 | برچسب‌های ثابت | «بازگشت به رزومه / Back to resume» و «همهٔ نوشته‌ها / All posts» با `data-fa`/`data-en` |
 | استثنا | در حالت انگلیسی از API سرور استفاده نمی‌شود چون محتوای منتشرشده فارسی است |
+
+## ۲۰۲۶-۱۲-۰۵ ۰۳:۱۵ ایران — v1.28: هدرهای امنیتی
+| مورد | مقدار |
+|---|---|
+| CSP | `default-src 'self'` + script/style 'unsafe-inline' (برای اسکریپت‌های درون‌صفحه) · img data:/blob: · frame 'self' |
+| بقیه | nosniff · strict-origin-when-cross-origin · SAMEORIGIN · Permissions-Policy خالی |
+| تست | سایت (۱۴ بخش، ۲۱ تصویر، ۳۹ آیکون) · پنل (۷ تب، ۲۵ تم، iframe) · تک‌مطلب — **۰ نقض** |
+| API | `/api/status` ۲۰۰ · `/api/media` ۲۰۰ · `/api/contact` ۴۰۱ بدون کلید (درست) |

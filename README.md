@@ -72,6 +72,16 @@ node /data/work/.tools/imgsrcset.js # ساخت data/imgset.js
 node /data/work/.tools/subset-ion.js # زیرمجموعهٔ فونت آیکون
 ```
 
+
+## SEO
+
+| مورد | مقدار |
+|---|---|
+| `robots.txt` | Allow همه · Disallow `/v2/panel/` و `/api/` · ارجاع به sitemap |
+| `sitemap.xml` | ۵ نشانی: خانه، گالری تم، سه تک‌مطلب |
+| متا | title · description · og:image · canonical · `schema.org/Person` |
+| پنل | `noindex` |
+
 ## نسخه‌بندی
 
 نسخه = تگ گیت: `v1.1 … v1.100` سپس `v2.1`. هر انتشار یک تگ. نسخهٔ منتشرشده دست‌نخورده می‌ماند.
