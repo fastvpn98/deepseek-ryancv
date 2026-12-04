@@ -51,7 +51,7 @@
       },
       {
         "text": "تماس با من",
-        "icon": "ion ion-ios-send",
+        "icon": "ion ion-paper-airplane",
         "url": "#contact",
         "style": "border"
       }
@@ -81,7 +81,7 @@
     {
       "label": "تماس",
       "href": "#contact",
-      "icon": "ion-ios-mail"
+      "icon": "ion-ios-email"
     },
     {
       "label": "محصولات",
