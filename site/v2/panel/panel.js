@@ -61,6 +61,46 @@
   function status(msg) { $('#status').textContent = msg; }
 
   /* ---------- کنترل‌ها ---------- */
+  /* ---------- انتخاب تصویر از کتابخانهٔ رسانه ---------- */
+  function isImgKey(key) { return /image|photo|background|avatar|logo|thumb|img/i.test(key); }
+
+  function picker(cb) {
+    var back = el('div', 'pick-back');
+    var box = el('div', 'pick-box');
+    var head = el('div', 'pick-head');
+    head.appendChild(el('strong', null, 'کتابخانهٔ رسانه'));
+    var x = el('button', 'mini', 'بستن');
+    x.type = 'button';
+    x.addEventListener('click', function () { back.remove(); });
+    head.appendChild(x);
+    box.appendChild(head);
+    var gridbox = el('div', 'pick-grid');
+    gridbox.innerHTML = '<p class="hint">در حال بارگذاری…</p>';
+    box.appendChild(gridbox);
+    var foot = el('p', 'hint', 'تصویر جدید را از تب «رسانه» بارگذاری کن، بعد همین‌جا انتخابش کن.');
+    box.appendChild(foot);
+    back.appendChild(box);
+    document.body.appendChild(back);
+    back.addEventListener('click', function (e) { if (e.target === back) back.remove(); });
+
+    fetch('/api/media', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var items = (j && j.items) || [];
+        if (!items.length) { gridbox.innerHTML = '<p class="hint">هنوز تصویری بارگذاری نشده است.</p>'; return; }
+        gridbox.innerHTML = '';
+        items.forEach(function (m) {
+          var url = '/media/' + m.id;
+          var b = el('button', 'pick-item');
+          b.type = 'button';
+          b.innerHTML = '<img src="' + url + '" alt="' + (m.name || '') + '" loading="lazy"><span>' + (m.name || '') + '</span>';
+          b.addEventListener('click', function () { cb(url); back.remove(); });
+          gridbox.appendChild(b);
+        });
+      })
+      .catch(function () { gridbox.innerHTML = '<p class="hint">کتابخانه خوانده نشد.</p>'; });
+  }
+
   function control(key, val, path) {
     if (typeof val === 'number') {
       var n = el('input');
@@ -71,6 +111,22 @@
         set(path, n.value === '' ? 0 : Number(n.value));
       });
       return n;
+    }
+
+    if (typeof val === 'string' && isImgKey(key)) {
+      var wrap = el('div', 'img-row');
+      var inp = el('input');
+      inp.type = 'text';
+      inp.value = val;
+      inp.addEventListener('input', function () { set(path, inp.value); });
+      var pick = el('button', 'mini', 'انتخاب');
+      pick.type = 'button';
+      pick.addEventListener('click', function () {
+        picker(function (url) { inp.value = url; set(path, url); });
+      });
+      wrap.appendChild(inp);
+      wrap.appendChild(pick);
+      return wrap;
     }
 
     if (typeof val === 'string') {
