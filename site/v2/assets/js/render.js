@@ -686,9 +686,12 @@ var fa = function (n) {
 		var radio = el('mode-switch-radio');
 		if (!radio) return;
 		var saved = localStorage.getItem('rc-mode');
-		if (saved === 'dark') { document.body.classList.add('body-style-dark'); radio.checked = true; }
+		/* حالت ذخیره‌شده باید خودِ dark.css را هم بارگذاری کند، نه فقط کلاس را */
+		if (saved === 'dark') { radio.checked = true; try { localStorage.setItem('rc-skin', 'dark'); } catch (e) {} applySkin('dark'); }
 		radio.addEventListener('change', function () {
-			document.body.classList.toggle('body-style-dark', radio.checked);
+			var skin = radio.checked ? 'dark' : 'light';
+			try { localStorage.setItem('rc-skin', skin); } catch (e) {}
+			applySkin(skin);
 			localStorage.setItem('rc-mode', radio.checked ? 'dark' : 'light');
 		});
 	}
