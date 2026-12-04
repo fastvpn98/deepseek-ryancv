@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رایان ادلارد — طراح وب</title>
+<meta name="description" content="رزومه و پورتفولیوی رایان ادلارد، طراح وب، وبلاگ‌نویس، فریلنسر و عکاس — بازسازی فارسی دموی RTL قالب RyanCV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/rtl.css">
+<link rel="icon" href="/assets/img/favicon.svg">
+</head>
+<body>
+
+<aside class="rail" aria-label="ناوبری اصلی">
+  <button class="rail-btn" id="menuBtn" aria-label="منو" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <button class="rail-btn" id="themeBtn" aria-label="حالت تاریک">
+    <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <a class="rail-btn rail-cart" href="#products" aria-label="سبد خرید">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 11.2h11.2L21 7H6"/></svg>
+    <span class="cart-count" id="cartCount">0</span>
+  </a>
+  <nav class="rail-nav" id="railNav">
+    <a href="#about" class="rail-link on" data-sec="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>درباره</span></a>
+    <a href="#resume" class="rail-link" data-sec="resume"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg><span>رزومه</span></a>
+    <a href="#works" class="rail-link" data-sec="works"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>نمونه‌کار</span></a>
+    <a href="#blog" class="rail-link" data-sec="blog"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>بلاگ</span></a>
+    <a href="#contact" class="rail-link" data-sec="contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>تماس</span></a>
+    <a href="#products" class="rail-link" data-sec="products"><svg viewBox="0 0 24 24"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>محصولات</span></a>
+  </nav>
+</aside>
+
+<main class="layout">
+
+  <aside class="vcard">
+    <div class="vcard-photo">
+      <img src="/assets/img/rtl/man5_big.jpeg" alt="رایان ادلارد">
+    </div>
+    <div class="vcard-body">
+      <h1 class="vcard-name">رایان ادلارد</h1>
+      <p class="vcard-role"><span class="typed" id="typed">طراح وب</span><span class="caret"></span></p>
+      <div class="socials">
+        <a href="#" aria-label="دریبل"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 8c5 1 9 4 11 9M8 3.5c3 4 4.5 8 4 15M20.5 13c-6-1-10 .5-13 4"/></svg></a>
+        <a href="#" aria-label="توییتر"><svg viewBox="0 0 24 24"><path d="M22 5.9c-.7.3-1.5.6-2.3.7a4 4 0 0 0 1.8-2.2c-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.9 3.6A11.4 11.4 0 0 1 3.7 4.7a4 4 0 0 0 1.2 5.4c-.6 0-1.2-.2-1.8-.5a4 4 0 0 0 3.2 4 4 4 0 0 1-1.8.1 4 4 0 0 0 3.7 2.8A8 8 0 0 1 2 18.3a11.3 11.3 0 0 0 6.1 1.8c7.4 0 11.5-6.2 11.3-11.7.8-.6 1.5-1.3 2-2.1z"/></svg></a>
+        <a href="#" aria-label="گیت‌هاب"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2.2-5.6-2.7M15 21v-3.4c0-1 .1-1.4-.5-2 2.3-.2 4.5-1.1 4.5-5a3.9 3.9 0 0 0-1-2.7 3.6 3.6 0 0 0-.1-2.7s-.9-.3-2.9 1a10 10 0 0 0-5 0c-2-1.3-2.9-1-2.9-1a3.6 3.6 0 0 0-.1 2.7 3.9 3.9 0 0 0-1 2.7c0 3.9 2.2 4.8 4.5 5-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        <a href="#" aria-label="اسپاتیفای"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 9.5c3.5-1 7-.6 10 1M7.5 13c2.8-.8 5.5-.4 8 .9M8 16c2.2-.6 4.3-.3 6.3.7"/></svg></a>
+        <a href="#" aria-label="استک‌اورفلو"><svg viewBox="0 0 24 24"><path d="M17 17v3H7v-3M7 13l10-1M7.5 9.5l9.5 2M9 6l8.5 4M11.5 3l7 5.5"/></svg></a>
+      </div>
+      <div class="vcard-actions">
+        <a class="btn btn-ghost" href="#contact">تماس با من</a>
+        <a class="btn btn-solid" href="#" id="cvBtn">دانلود رزومه</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+
+    <section class="card" id="about">
+      <h2 class="sec-title"><span>درباره</span> من</h2>
+      <div class="about">
+        <div class="about-text">
+          <p class="lead">سلام! من <b>رایان ادلارد</b> هستم.</p>
+          <p>طراح وب از آمریکا، کالیفرنیا. تجربهٔ زیادی در طراحی و ساخت وب‌سایت دارم و در وردپرس هم خوب هستم. دوست دارم دربارهٔ ایدهٔ منحصربه‌فرد شما با هم حرف بزنیم.</p>
+        </div>
+        <ul class="facts">
+          <li><span>سن:</span><b>۲۴</b></li>
+          <li><span>محل اقامت:</span><b>آمریکا</b></li>
+          <li><span>فریلنس:</span><b>در دسترس</b></li>
+          <li><span>آدرس:</span><b>کالیفرنیا، آمریکا</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="services">
+      <h2 class="sec-title"><span>خدمات</span> من</h2>
+      <div class="services">
+        <div class="service">
+          <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+          <h3>توسعهٔ وب</h3>
+          <p>وب‌سایت مدرن و موبایل‌پسند که به شما کمک می‌کند به تمام بازار هدف‌تان برسید.</p>
+        </div>
+        <div class="service">
+          <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>
+          <h3>ساخت موسیقی</h3>
+          <p>کپی، نگارش، آفرینش، پیاده‌سازی، تنظیم و آهنگسازی موسیقی.</p>
+        </div>
+        <div class="service">
+          <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 11v3l14 5V6L3 11z"/><path d="M17 8a4 4 0 0 1 0 8"/><path d="M7 15v4h3v-3"/></svg></span>
+          <h3>تبلیغات</h3>
+          <p>خدمات تبلیغاتی شامل تلویزیون، رادیو، چاپ، پست مستقیم و اپلیکیشن‌های وب.</p>
+        </div>
+        <div class="service">
+          <span class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 12h2M8 11v2M15 11.5h.01M17.5 13h.01"/></svg></span>
+          <h3>توسعهٔ بازی</h3>
+          <p>ساخت بازی‌های موبایل و ویدیویی اندروید و iOS، ماندگار و بی‌همتا.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="pricing">
+      <h2 class="sec-title"><span>تعرفه</span> خدمات</h2>
+      <div class="pricing">
+        <div class="price-card">
+          <span class="badge">محبوب</span>
+          <div class="price"><small>$</small>۲۲ <em>/ ساعت</em></div>
+          <ul>
+            <li>توسعهٔ وب</li>
+            <li>تبلیغات</li>
+            <li>توسعهٔ بازی</li>
+            <li>ساخت موسیقی</li>
+            <li>عکاسی</li>
+          </ul>
+          <a class="btn btn-solid wide" href="#contact">سفارش دهید</a>
+        </div>
+        <div class="price-card featured">
+          <span class="badge alt">ویژه</span>
+          <div class="price"><small>$</small>۴۸ <em>/ ساعت</em></div>
+          <ul>
+            <li>توسعهٔ وب</li>
+            <li>تبلیغات</li>
+            <li>توسعهٔ بازی</li>
+            <li>ساخت موسیقی <i class="new">جدید</i></li>
+            <li>عکاسی <i class="new">جدید</i></li>
+          </ul>
+          <a class="btn btn-solid wide" href="#contact">سفارش دهید</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="facts">
+      <h2 class="sec-title"><span>دانستنی‌های</span> جالب</h2>
+      <div class="facts-grid">
+        <div class="fact"><b data-count="80">۰</b><span>آلبوم شنیده‌شده</span></div>
+        <div class="fact"><b data-count="15">۰</b><span>جایزهٔ کسب‌شده</span></div>
+        <div class="fact"><b data-count="1000">۰</b><span>فنجان قهوه</span></div>
+        <div class="fact"><b data-count="10">۰</b><span>کشور دیده‌شده</span></div>
+      </div>
+    </section>
+
+    <section class="card quote-card" id="quote">
+      <h2 class="sec-title"><span>نقل</span> قول</h2>
+      <blockquote>
+        <p>«طراحی خوب آن است که کاربر بدون فکر کردن به آن، کارش را انجام دهد؛ و زیبایی، چیزی است که در همان لحظه حس می‌شود.»</p>
+        <footer><b>رایان ادلارد</b><span>طراح وب</span></footer>
+      </blockquote>
+    </section>
+
+    <section class="card" id="clients">
+      <h2 class="sec-title"><span>مشتریان</span></h2>
+      <div class="clients">
+        <img src="/assets/img/rtl/brand1_d.png" alt="مشتری ۱">
+        <img src="/assets/img/rtl/brand2_d.png" alt="مشتری ۲">
+        <img src="/assets/img/rtl/brand3_d.png" alt="مشتری ۳">
+        <img src="/assets/img/rtl/brand1_d.png" alt="مشتری ۴">
+      </div>
+    </section>
+
+    <section class="card" id="resume">
+      <h2 class="sec-title"><span>رزومه</span></h2>
+      <div class="resume-cols">
+        <div class="resume-col">
+          <h3 class="sub-title">سابقهٔ کاری</h3>
+          <div class="timeline">
+            <article class="tl">
+              <span class="tl-date">۲۰۱۳ — امروز</span>
+              <h4>مدیر هنری</h4>
+              <p class="tl-org">گوگل</p>
+              <p>همکاری با تیم‌های خلاق و توسعه در اجرای ایده‌ها.</p>
+            </article>
+            <article class="tl">
+              <span class="tl-date">۲۰۱۱ — ۲۰۱۲</span>
+              <h4>توسعه‌دهندهٔ فرانت‌اند</h4>
+              <p class="tl-org">آپ‌ورک</p>
+              <p>نظارت فنی بر تحویل بخش فرانت‌اند پروژه‌ها.</p>
+            </article>
+            <article class="tl">
+              <span class="tl-date">۲۰۰۹ — ۲۰۱۰</span>
+              <h4>توسعه‌دهندهٔ ارشد</h4>
+              <p class="tl-org">انواتو</p>
+              <p>بهینه‌سازی سرعت وب‌سایت و اپلیکیشن‌ها با جدیدترین فناوری.</p>
+            </article>
+          </div>
+        </div>
+        <div class="resume-col">
+          <h3 class="sub-title">تحصیلات</h3>
+          <div class="timeline">
+            <article class="tl">
+              <span class="tl-date">۲۰۰۶ — ۲۰۰۸</span>
+              <h4>دانشگاه هنر</h4>
+              <p class="tl-org">نیویورک</p>
+              <p>کارشناسی علوم کامپیوتر، مؤسسهٔ فنی ABC، جفرسون، میسوری.</p>
+              <a class="cert" href="#" data-cert="1">گواهی</a>
+            </article>
+            <article class="tl">
+              <span class="tl-date">۲۰۰۵ — ۲۰۰۶</span>
+              <h4>دورهٔ برنامه‌نویسی</h4>
+              <p class="tl-org">پاریس</p>
+              <p>سرفصل‌ها: گیت، وردپرس، جاوااسکریپت، iOS و اندروید.</p>
+              <a class="cert" href="#" data-cert="2">گواهی</a>
+            </article>
+            <article class="tl">
+              <span class="tl-date">۲۰۰۴ — ۲۰۰۵</span>
+              <h4>دورهٔ طراحی وب</h4>
+              <p class="tl-org">لندن</p>
+              <p>تبدیل طرح‌های فتوشاپ به صفحهٔ وب با HTML، CSS و جاوااسکریپت.</p>
+              <a class="cert" href="#" data-cert="3">گواهی</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="skills">
+      <h2 class="sec-title"><span>مهارت</span>ها</h2>
+      <div class="skills-grid">
+        <div>
+          <h3 class="sub-title">طراحی</h3>
+          <div class="tags"><span>طراحی وب</span><span>ساخت موسیقی</span><span>فتوشاپ</span><span>طراحی گرافیک</span></div>
+        </div>
+        <div>
+          <h3 class="sub-title">زبان‌ها</h3>
+          <div class="tags"><span>انگلیسی</span><span>آلمانی</span><span>ایتالیایی</span><span>فرانسوی</span></div>
+        </div>
+        <div class="bars-col">
+          <h3 class="sub-title">کدنویسی</h3>
+          <div class="bar-row"><span>وردپرس</span><b>۹۰٪</b><i class="bar"><u style="--v:90%"></u></i></div>
+          <div class="bar-row"><span>PHP / MySQL</span><b>۷۵٪</b><i class="bar"><u style="--v:75%"></u></i></div>
+          <div class="bar-row"><span>Angular / JavaScript</span><b>۸۵٪</b><i class="bar"><u style="--v:85%"></u></i></div>
+          <div class="bar-row"><span>HTML / CSS</span><b>۹۵٪</b><i class="bar"><u style="--v:95%"></u></i></div>
+        </div>
+        <div>
+          <h3 class="sub-title">دانش</h3>
+          <ul class="dots">
+            <li>میزبانی وب‌سایت</li>
+            <li>اپلیکیشن‌های iOS و اندروید</li>
+            <li>طراحی لوگو</li>
+            <li>طراحی برای چاپ</li>
+            <li>مدرن و موبایل‌پسند</li>
+            <li>خدمات تبلیغاتی</li>
+            <li>گرافیک و انیمیشن</li>
+            <li>بازاریابی موتور جستجو</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="testimonials">
+      <h2 class="sec-title"><span>نظرات</span> مشتریان</h2>
+      <div class="testis">
+        <figure class="testi">
+          <img src="/assets/img/rtl/testi1-184x184.jpg" alt="رابرت چیس">
+          <blockquote>همکاری با رایان تجربهٔ بی‌نظیری بود؛ ایده‌ها را دقیق فهمید و خروجی از انتظار ما بهتر شد.</blockquote>
+          <figcaption><b>رابرت چیس</b><span>مدیرعامل</span></figcaption>
+        </figure>
+        <figure class="testi">
+          <img src="/assets/img/rtl/testi2-184x184.jpg" alt="هلن فلوید">
+          <blockquote>دقتش در جزئیات طراحی و تحویل به‌موقع پروژه، کار با او را برای تیم ما آسان کرد.</blockquote>
+          <figcaption><b>هلن فلوید</b><span>مدیر هنری</span></figcaption>
+        </figure>
+        <figure class="testi">
+          <img src="/assets/img/rtl/avatar2-184x184.png" alt="اریکا اندرسون">
+          <blockquote>از ایده تا اجرا همراه ما بود؛ نتیجه، سایتی سریع و زیبا بود که مشتری‌ها هم دوستش دارند.</blockquote>
+          <figcaption><b>اریکا اندرسون</b><span>مدیر هنری</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="works">
+      <h2 class="sec-title"><span>نمونه</span>کارها</h2>
+      <div class="filters" id="workFilters">
+        <button class="on" data-f="all">همه</button>
+        <button data-f="video">ویدیو</button>
+        <button data-f="music">موسیقی</button>
+        <button data-f="link">لینک</button>
+        <button data-f="image">تصویر</button>
+        <button data-f="gallery">گالری</button>
+        <button data-f="content">محتوا</button>
+      </div>
+      <div class="works" id="worksGrid">
+        <a class="work" href="#" data-cat="link" style="--img:url('/assets/img/rtl/work6.jpeg')"><span class="work-t">وب‌سایت اجتماعی</span><span class="work-c">لینک</span></a>
+        <a class="work" href="#" data-cat="gallery" style="--img:url('/assets/img/rtl/work1.jpeg')"><span class="work-t">معماری</span><span class="work-c">گالری</span></a>
+        <a class="work" href="#" data-cat="gallery" style="--img:url('/assets/img/rtl/work2.jpeg')"><span class="work-t">کلاه ایمنی موتورسیکلت</span><span class="work-c">گالری</span></a>
+        <a class="work" href="#" data-cat="video" style="--img:url('/assets/img/rtl/work3.jpeg')"><span class="work-t">اشکال مینیمال</span><span class="work-c">ویدیو</span></a>
+        <a class="work" href="#" data-cat="music" style="--img:url('/assets/img/rtl/work4.jpeg')"><span class="work-t">راه‌پله</span><span class="work-c">موسیقی</span></a>
+        <a class="work" href="#" data-cat="image" style="--img:url('/assets/img/rtl/work5.jpeg')"><span class="work-t">اپلیکیشن موبایل</span><span class="work-c">تصویر</span></a>
+        <a class="work" href="#" data-cat="image" style="--img:url('/assets/img/rtl/work7.jpeg')"><span class="work-t">سفرهای گرال</span><span class="work-c">تصویر</span></a>
+        <a class="work" href="#" data-cat="content" style="--img:url('/assets/img/rtl/work8.jpeg')"><span class="work-t">ورودی روز</span><span class="work-c">محتوا</span></a>
+      </div>
+    </section>
+
+    <section class="card" id="blog">
+      <h2 class="sec-title"><span>بلاگ</span></h2>
+      <div class="filters" id="blogFilters">
+        <button class="on" data-f="all">همه</button>
+        <button data-f="music">موسیقی</button>
+        <button data-f="design">طراحی</button>
+        <button data-f="code">کد</button>
+      </div>
+      <div class="posts" id="posts">
+        <article class="post" data-cat="design">
+          <img src="/assets/img/rtl/blog1.jpeg" alt="">
+          <div>
+            <time>۲۸ آوریل ۲۰۲۰</time>
+            <h3>به خاطر لطف، اجازه بده</h3>
+            <p>شنوندهٔ سلیم به دنبال معنای والاست؛ آن‌قدر که جزئیات کوچک هم برایش مهم می‌شود…</p>
+          </div>
+        </article>
+        <article class="post" data-cat="music">
+          <img src="/assets/img/rtl/blog2.jpeg" alt="">
+          <div>
+            <time>۲۸ آوریل ۲۰۲۰</time>
+            <h3>یک آهنگ و یک رقص</h3>
+            <p>هر ملودی یک روایت است؛ وقتی ریتم با کلام همراه می‌شود، شنونده خودش را در آن می‌بیند…</p>
+          </div>
+        </article>
+        <article class="post" data-cat="code">
+          <img src="/assets/img/rtl/blog3.jpeg" alt="">
+          <div>
+            <time>۲۸ آوریل ۲۰۲۰</time>
+            <h3>طراحی پخش‌کنندهٔ موسیقی</h3>
+            <p>رابط کاربری پخش‌کننده باید نامرئی باشد؛ کاربر فقط باید موسیقی را حس کند…</p>
+          </div>
+        </article>
+        <article class="post" data-cat="design">
+          <img src="/assets/img/rtl/bg.jpeg" alt="">
+          <div>
+            <time>۲۸ آوریل ۲۰۲۰</time>
+            <h3>طراحی بی‌نقص</h3>
+            <p>بی‌نقصی در سادگی است: حذف هر چیزی که به کار نمی‌آید، تا آن‌چه می‌ماند بهتر دیده شود…</p>
+          </div>
+        </article>
+      </div>
+      <a class="btn btn-ghost wide load-more" href="#" id="loadMore">بیشتر بخوانید</a>
+    </section>
+
+    <section class="card" id="contact">
+      <h2 class="sec-title"><span>در</span> تماس باشیم</h2>
+      <div class="contact">
+        <ul class="contact-info">
+          <li><span>آدرس:</span><b>کالیفرنیا، آمریکا</b></li>
+          <li><span>ایمیل:</span><b><a href="mailto:ryan@example.com">ryan@example.com</a></b></li>
+          <li><span>تلفن:</span><b><a href="tel:+12365478900" dir="ltr">+123 654 78900</a></b></li>
+          <li><span>فریلنس:</span><b>در دسترس</b></li>
+        </ul>
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3 class="sub-title">فرم تماس</h3>
+          <div class="row">
+            <label>نام<input name="name" required autocomplete="name"></label>
+            <label>ایمیل<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <label>پیام<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn btn-solid" type="submit">ارسال پیام</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="products">
+      <h2 class="sec-title"><span>محصولات</span></h2>
+      <div class="products">
+        <article class="product">
+          <img src="/assets/img/rtl/hoodie-with-zipper-2-300x300.jpg" alt="هودی با زیپ">
+          <h3>هودی با لوگو</h3>
+          <p class="p-price">۴۵٫۰۰ دلار</p>
+          <button class="btn btn-solid add-cart" data-p="هودی با لوگو">افزودن به سبد</button>
+        </article>
+        <article class="product">
+          <img src="/assets/img/rtl/beanie-with-logo-1-300x300.jpg" alt="کلاه بافت">
+          <h3>کلاه بافت</h3>
+          <p class="p-price"><s>۲۰٫۰۰ دلار</s> ۱۸٫۰۰ دلار</p>
+          <button class="btn btn-solid add-cart" data-p="کلاه بافت">افزودن به سبد</button>
+        </article>
+        <article class="product">
+          <img src="/assets/img/rtl/polo-2-300x300.jpg" alt="پولوشرت">
+          <h3>پولوشرت</h3>
+          <p class="p-price">۲۰٫۰۰ دلار</p>
+          <button class="btn btn-solid add-cart" data-p="پولوشرت">افزودن به سبد</button>
+        </article>
+        <article class="product">
+          <img src="/assets/img/rtl/t-shirt-with-logo-1-300x300.jpg" alt="تی‌شرت با لوگو">
+          <h3>تی‌شرت با لوگو</h3>
+          <p class="p-price">۱۸٫۰۰ دلار</p>
+          <button class="btn btn-solid add-cart" data-p="تی‌شرت با لوگو">افزودن به سبد</button>
+        </article>
+      </div>
+      <a class="btn btn-ghost wide load-more" href="#products">دیدن همه</a>
+    </section>
+
+    <footer class="foot">
+      © ۲۰۲۶ RyanCV — ساخته‌شده با افتخار توسط <a href="#">bslthemes</a>
+    </footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/js/rtl.js"></script>
+</body>
+</html>
